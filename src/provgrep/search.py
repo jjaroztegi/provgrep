@@ -270,6 +270,7 @@ class Index:
             tantivy.Index.open(str(path / "partitions" / str(n) / "lexical")).searcher()
             for n in range(self.partitions)
         ]
+        random_reads(path)  # before _firsts reads documents: their pages, not the 31 around
         # A partition's segments hold its snippets in id order (build.py): a document's snippet is
         # its segment's first one plus its address there, with no read of the document.
         self._firsts = [_firsts(n, s) for n, s in enumerate(self._searchers)]
@@ -282,7 +283,7 @@ class Index:
             self.vectors = dense.Vectors(path, self.manifest["built"], self.partitions)
             # A query asked again (another filter, the next page) is not embedded again
             self._meaning = lru_cache(maxsize=1024)(dense.Encoder(queries=True).query)
-        random_reads(path)
+            random_reads(path)  # and the vectors' map
 
     def search(
         self,
