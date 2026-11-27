@@ -1,8 +1,10 @@
 import json
 import os
+import sqlite3
 from compression import zstd
 from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
+from typing import Any
 
 import pytest
 
@@ -221,3 +223,51 @@ def test_index_is_readable_by_every_user(index: search.Index) -> None:
     locks = list(index.path.glob("partitions/*/lexical/.tantivy-meta.lock"))
     assert locks
     assert all(p.stat().st_mode & 0o002 for p in locks)
+
+
+def _searches(index: search.Index) -> list[search.Page]:
+    asked: list[dict[str, Any]] = [
+        {"query": "render picture", "licenses": "any"},
+        {"query": "fill picture render own window", "licenses": "any", "limit": 2, "offset": 1},
+        {"query": "fill", "licenses": "any", "levels": ["A", "B"]},
+        {"query": "fill rectangle", "licenses": ["GPL-2.0-or-later", "MIT"]},
+        {"query": "XRender fill", "licenses": "any", "languages": ["c", "go"]},
+        {"query": "render", "licenses": "any", "require": ["XSync.epoll_wait|XRenderColor"]},
+        {"query": "fill picture", "licenses": "any", "project": "GPL-2.0-or-later"},
+        {"query": "", "licenses": "any", "require": ["epoll_wait"]},
+        {"query": "nothing here"},
+    ]
+    return [index.search(a.pop("query"), **a) for a in asked]
+
+
+def test_sources_of_an_index_built_before_texts_read_the_same(
+    index: search.Index, tmp_path: Path
+) -> None:
+    """sources.sqlite with each file's JSON in its row, as built before the texts table."""
+    old = tmp_path / "old"
+    old.mkdir()
+    for entry in index.path.iterdir():
+        if entry.name != "sources.sqlite":
+            (old / entry.name).symlink_to(entry)
+    db = sqlite3.connect(old / "sources.sqlite")
+    db.execute("ATTACH DATABASE ? AS new", (str(index.path / "sources.sqlite"),))
+    db.execute("CREATE TABLE repos AS SELECT * FROM new.repos")
+    db.execute(
+        "CREATE TABLE files AS SELECT f.id, f.repo, f.path, f.language, f.vendored, f.license,"
+        " f.level, f.conflict, f.permissive, f.shareable, c.json AS choices, e.json AS evidence,"
+        " n.json AS notices FROM new.files f JOIN new.texts c ON c.id = f.choices"
+        " JOIN new.texts e ON e.id = f.evidence JOIN new.texts n ON n.id = f.notices"
+    )
+    rows = db.execute("SELECT id, path, evidence FROM files").fetchall()
+    for id, path, evidence in rows:  # as written then: every evidence with its path
+        full = [{"kind": e["kind"], "path": path, **e} for e in json.loads(evidence)]
+        db.execute("UPDATE files SET evidence = ? WHERE id = ?", (json.dumps(full), id))
+    db.commit()
+    db.close()
+    before = search.Index(old)
+    assert not before._texts
+    assert _searches(before) == _searches(index)
+    picture = index.search("picture").results[0].id
+    assert before.snippet(picture) == index.snippet(picture)
+    header = index.search("picture").results[0].location.license.evidence[0]
+    assert header == {"kind": "header", "path": "src/pic.c", "expression": "MIT"}

@@ -95,9 +95,17 @@ CREATE TABLE files (
     conflict INTEGER NOT NULL,
     permissive INTEGER NOT NULL,
     shareable INTEGER NOT NULL,  -- whether the code may be shown (licenses.shareable)
-    choices TEXT NOT NULL,  -- JSON: the ways to comply, each a list of SPDX ids
-    evidence TEXT NOT NULL,  -- JSON
-    notices TEXT NOT NULL  -- JSON: copyright statements
+    choices INTEGER NOT NULL REFERENCES texts,  -- the ways to comply, each a list of SPDX ids
+    -- a file's own header is evidence without a path: most files have one, and most files'
+    -- evidence was unique only for naming them
+    evidence INTEGER NOT NULL REFERENCES texts,
+    notices INTEGER NOT NULL REFERENCES texts  -- copyright statements
+);
+-- Each JSON value once: 4.66 M files had 3,383 distinct choices, 57,753 evidence and 161,306
+-- notices, and sources.sqlite went from 2,015 to 520 MB.
+CREATE TABLE texts (
+    id INTEGER PRIMARY KEY,
+    json TEXT NOT NULL
 );
 """
 RECORDS = """
@@ -273,6 +281,15 @@ def _route(
     pick = random.Random(0)
     file_id = routed = 0
     staged = 0
+    texts: dict[str, int] = {}
+
+    def text(value: Any) -> int:
+        key = json.dumps(value)
+        if key not in texts:
+            texts[key] = len(texts) + 1
+            db.execute("INSERT INTO texts VALUES (?, ?)", (texts[key], key))
+        return texts[key]
+
     left_out: Counter[str] = Counter()
     for repo_id, repo in enumerate(repos, 1):
         staged_path = stage.path(staging, repo)
@@ -318,9 +335,9 @@ def _route(
                         f["conflict"],
                         permissive(expression),
                         shareable(expression),
-                        json.dumps(ways),
-                        json.dumps(f["evidence"]),
-                        json.dumps(f["notices"]),
+                        text(ways),
+                        text([_relative(e, f["path"]) for e in f["evidence"]]),
+                        text(f["notices"]),
                     ),
                 )
                 units: dict[int, list[tuple[Any, ...]]] = {}
@@ -363,6 +380,11 @@ def _route(
         (out / "code.zdict").write_bytes(dictionary)
     counts = {"repos": staged, "skipped": skipped, "files": dict(kinds), "locations": routed}
     return counts | {"removed": dict(left_out)}, sizes
+
+
+def _relative(evidence: dict[str, str], path: str) -> dict[str, str]:
+    """Evidence without its path when it is the file's own (search.py puts it back)."""
+    return {k: v for k, v in evidence.items() if not (k == "path" and v == path)}
 
 
 @dataclass(frozen=True)
