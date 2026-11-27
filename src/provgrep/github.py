@@ -6,37 +6,106 @@ with at least a number of stars. A corpus grows by tiers, each pinned when it wa
 repository keeps the commit it was first pinned at. The pinned file is the corpus: building
 from it needs no API and no token, only each commit's tarball, and the commit id that `git archive`
 writes into the tarball's pax header shows the tarball is that commit.
+
+Stars pick projects, not code. Of the 10,916 repositories pinned by 2026-10-29, 213 were
+collections (lists of links, books, courses, interview practice) and 123 had almost no code
+(relevance): a search result like them is left out and the next one taken. And 65 were mostly
+another, more-starred one again, the Linux kernel's tree four times among them (a board vendor's,
+a cloud's): 270,881 functions near copies of others, 3.4 M of the 45.8 M places functions are
+found. A copy shows only once its tarball is staged (shadows), so it is left out after a build,
+for the next. The corpus lists what it left out and why, and a tier added later does not take it
+back.
 """
 
+import gzip
 import json
+import re
 import tarfile
 import time
 import urllib.error
 import urllib.request
-from collections.abc import Callable
+from collections.abc import Callable, Iterable
 from dataclasses import asdict, dataclass
 from datetime import UTC, datetime
 from pathlib import Path, PurePosixPath
 from typing import Any
+
+import numpy as np
 
 from provgrep.fetch import USER_AGENT, download, unpack
 
 GRAPHQL = "https://api.github.com/graphql"
 # Larger repositories are mostly assets or data; they are left out of a build and listed.
 MAX_TARBALL = 400 << 20
+# A page of 100 with each one's topics and languages takes search past its 10 s (a 502 every
+# time, 2026-11-27); 25 take about 6 s.
 _SEARCH = """
 query($q: String!, $after: String) {
-  search(query: $q, type: REPOSITORY, first: 100, after: $after) {
+  search(query: $q, type: REPOSITORY, first: 25, after: $after) {
     pageInfo { hasNextPage endCursor }
     nodes { ... on Repository {
-      nameWithOwner stargazerCount
+      nameWithOwner stargazerCount description
       primaryLanguage { name }
       licenseInfo { spdxId }
+      repositoryTopics(first: 10) { nodes { topic { name } } }
+      languages(first: 5, orderBy: {field: SIZE, direction: DESC}) { edges { size node { name } } }
       defaultBranchRef { target { ... on Commit { oid committedDate } } }
     } }
   }
 }
 """
+
+# Collections rather than a project's code: lists of links, books, courses, interview practice,
+# personal configuration. Their functions are exercises or none, and each takes a library's place
+# in its language's count. Told by the words of the name (`free-programming-books`: books), the
+# description, and the few topics only such repositories take: generic ones (tutorial, list,
+# ebooks) are on games and libraries too.
+_COLLECTION_WORDS = {
+    *("book", "books", "course", "courses", "tutorial", "tutorials", "handbook", "roadmap"),
+    *("interview", "interviews", "leetcode", "cheatsheet", "cheatsheets", "dotfiles"),
+}
+_COLLECTION_TOPICS = {
+    *("awesome", "awesome-list", "awesome-lists", "cheatsheet", "cheatsheets"),
+    *("interview", "interview-preparation", "interview-questions", "coding-interview"),
+    *("leetcode", "leetcode-solutions"),
+}
+_COLLECTION_TEXT = re.compile(
+    r"\b(curated|awesome) list|\blist of (awesome|useful|free|curated)|interview questions"
+    r"|cheat ?sheets?\b",
+    re.IGNORECASE,
+)
+# Languages GitHub counts that hold no functions to search: markup and notebooks (whose cells
+# are not staged).
+_NOT_CODE = frozenset(
+    {"HTML", "CSS", "SCSS", "Sass", "Less", "Stylus", "TeX", "Jupyter Notebook", "Roff", "MDX"}
+)
+# Bytes of code (GitHub's count, of its five largest languages) under which a repository is left
+# out. Of the 10,903 repositories pinned by 2026-10-29, the 123 under it gave the index 263
+# functions in all; at 20,000 bytes, 468 gave 6,528, tiny libraries among them.
+MIN_CODE = 5_000
+# Two repositories are one again when this share of each one's own functions (not vendored) are
+# the other's. At 0.6, 65 of the corpus pinned by 2026-10-29 (270,881 functions of their own); at
+# 0.5, 95 (518,150), but among them v8/v8 and SynEdit, libraries more-starred applications hold
+# whole (node, HeidiSQL).
+COPY_SHARE = 0.6
+
+
+def relevance(node: dict[str, Any]) -> str | None:
+    """Why a search result is not a project's code to index (a collection, little code), or None
+    if it is. Mirrors are kept: GitHub's are of projects hosted elsewhere (gcc, Blender, Wine)."""
+    topics = {t["topic"]["name"] for t in (node.get("repositoryTopics") or {}).get("nodes", ())}
+    words = re.findall(r"[a-z0-9]+", node["nameWithOwner"].split("/")[1].lower())
+    if (
+        topics & _COLLECTION_TOPICS
+        or (words[0] == "awesome" and len(words) > 1)  # awesome-go, not awesomeWM's awesome
+        or _COLLECTION_WORDS.intersection(words)
+        or _COLLECTION_TEXT.search(node.get("description") or "")
+    ):
+        return "collection"
+    # Some repositories have no languages: GitHub did not count them, not none.
+    edges = (node.get("languages") or {}).get("edges") or ()
+    code = sum(e["size"] for e in edges if e["node"]["name"] not in _NOT_CODE)
+    return "little code" if edges and code < MIN_CODE else None
 
 
 @dataclass(frozen=True)
@@ -69,50 +138,128 @@ def pin(
     add: bool = False,
 ) -> int:
     """Write the `count` most-starred repositories of each language (all of them with None)
-    that have at least min_stars stars, each at its default branch's head, most-starred first;
-    return how many. With add, as a tier added to the corpus in out: the repositories it has
-    keep their commits and are not counted."""
-    tiers: list[dict[str, Any]] = []
-    repos: dict[str, dict[str, Any]] = {}
+    that have at least min_stars stars and are a project's code (relevance), each at its default
+    branch's head, most-starred first; return how many. With add, as a tier added to the corpus
+    in out: the repositories it has keep their commits and are not counted, and those it left out
+    stay out."""
+    corpus: dict[str, Any] = {"tiers": [], "repos": [], "left_out": {}}
     if add and out.exists():
-        corpus = json.loads(out.read_text(encoding="utf-8"))
-        tiers = corpus["tiers"]
-        repos = {r["name"].lower(): r for r in corpus["repos"]}
+        corpus |= json.loads(out.read_text(encoding="utf-8"))
+    repos = {r["name"].lower(): r for r in corpus["repos"]}
+    left_out: dict[str, str] = corpus["left_out"]
     before = len(repos)
+    skipped: dict[str, int] = {}
     for language in languages:
-        for repo in _top(language, count, min_stars, token):
-            repos.setdefault(repo.name.lower(), asdict(repo))
-    tiers.append(
+        found, left = _top(language, count, min_stars, token)
+        for repo in found:
+            if repo.name.lower() not in left_out:
+                repos.setdefault(repo.name.lower(), asdict(repo))
+        for name, reason in left.items():
+            if name.lower() not in repos:
+                left_out.setdefault(name.lower(), reason)
+                skipped[reason] = skipped.get(reason, 0) + 1
+    corpus["tiers"].append(
         {
             "pinned": datetime.now(UTC).strftime("%Y-%m-%dT%H:%M:%SZ"),
             "languages": languages,
             "per_language": count,
             "min_stars": min_stars,
             "repos": len(repos) - before,
+            "left_out": dict(sorted(skipped.items())),
         }
     )
-    pinned = {
-        "tiers": tiers,
-        "repos": sorted(repos.values(), key=lambda r: (-r["stars"], r["name"].lower())),
-    }
-    out.parent.mkdir(parents=True, exist_ok=True)
-    out.write_text(json.dumps(pinned, indent=1) + "\n", encoding="utf-8")
+    _write(out, corpus["tiers"], repos.values(), left_out)
     return len(repos) - before
 
 
-def _top(language: str, count: int | None, min_stars: int, token: str) -> list[Repo]:
-    """Search returns at most 1000 results per query, so it is asked again at or below the fewest
-    stars seen, until enough repositories are found or there are no more."""
+def _write(
+    out: Path, tiers: list[Any], repos: Iterable[dict[str, Any]], left_out: dict[str, str]
+) -> None:
+    pinned = {
+        "tiers": tiers,
+        "repos": sorted(repos, key=lambda r: (-r["stars"], r["name"].lower())),
+        "left_out": dict(sorted(left_out.items())),
+    }
+    out.parent.mkdir(parents=True, exist_ok=True)
+    out.write_text(json.dumps(pinned, indent=1) + "\n", encoding="utf-8")
+
+
+def leave_out(path: Path, reasons: dict[str, str]) -> int:
+    """Move the corpus' repositories named in reasons to what it leaves out; return how many."""
+    corpus = json.loads(path.read_text(encoding="utf-8"))
+    wanted = {name.lower(): reason for name, reason in reasons.items()}
+    kept = [r for r in corpus["repos"] if r["name"].lower() not in wanted]
+    left_out = corpus.get("left_out", {})
+    for r in corpus["repos"]:
+        if (name := r["name"].lower()) in wanted:
+            left_out[name] = wanted[name]
+    _write(path, corpus["tiers"], kept, left_out)
+    return len(corpus["repos"]) - len(kept)
+
+
+def shadows(repos: list[Repo], staging: Path, jobs: int | None = None) -> dict[str, str]:
+    """The repositories, of the corpus' staged ones, that are mostly another, more-starred one
+    again: COPY_SHARE of the functions each has as its own (not vendored) are the other's, both
+    ways. One way only is a library's code held, undetected as vendored, by an application with
+    more stars (spdlog in node), not a copy. repos are in corpus order, the most starred first;
+    name -> why."""
+    from multiprocessing import Pool
+
+    from provgrep import stage
+
+    if not repos:
+        return {}
+    with Pool(jobs) as pool:
+        staged = pool.map(_own_hashes, [str(stage.path(staging, repo)) for repo in repos], 4)
+    hashes = np.concatenate(staged)
+    ranks = np.repeat(np.arange(len(repos), dtype=np.int64), [len(h) for h in staged])
+    order = np.lexsort((ranks, hashes))
+    hashes, ranks = hashes[order], ranks[order]
+    starts = np.flatnonzero(np.r_[True, hashes[1:] != hashes[:-1]])
+    first = np.repeat(ranks[starts], np.diff(np.r_[starts, len(hashes)]))  # who had it first
+    copied = first < ranks
+    pairs, shared = np.unique(ranks[copied] * len(repos) + first[copied], return_counts=True)
+    copy, original = np.divmod(pairs, len(repos))
+    own = np.bincount(ranks, minlength=len(repos))
+    mostly = (shared >= COPY_SHARE * own[copy]) & (shared >= COPY_SHARE * own[original])
+    return {
+        repos[c].name: f"copy of {repos[o].name} ({n / own[c]:.0%} of its functions)"
+        for c, o, n in zip(copy[mostly], original[mostly], shared[mostly], strict=True)
+    }
+
+
+def _own_hashes(path: str) -> Any:
+    """The distinct hashes (first 8 bytes) of a staged repository's functions outside vendored
+    files; none if it was not staged."""
+    found: set[int] = set()
+    if Path(path).exists():
+        with gzip.open(path, "rt", encoding="utf-8") as lines:
+            for line in lines:  # a file each, then the count of files by kind
+                if not (f := json.loads(line)).get("vendored"):
+                    found.update(int(u["hash"][:16], 16) for u in f.get("units", ()))
+    return np.array(sorted(found), dtype=np.uint64)
+
+
+def _top(
+    language: str, count: int | None, min_stars: int, token: str
+) -> tuple[list[Repo], dict[str, str]]:
+    """The `count` most-starred relevant repositories, and the ones left out above the fewest
+    stars kept, with why. Search returns at most 1000 results per query, so it is asked again at
+    or below the fewest stars seen, until enough repositories are found or there are no more."""
     found: dict[str, Repo] = {}
+    left: dict[str, tuple[int, str]] = {}
     stars = f"stars:>={min_stars}"
     name = f'"{language}"' if " " in language else language  # "Common Lisp"
     while count is None or len(found) < count:
-        before = len(found)
+        before = len(found) + len(left)
         query = f"language:{name} fork:false {stars} sort:stars-desc"
         for node in _search(query, token):
             target = (node.get("defaultBranchRef") or {}).get("target")
-            if not target or node["nameWithOwner"] in found:
+            if not target or node["nameWithOwner"] in found or node["nameWithOwner"] in left:
                 continue  # an empty repository has no commit to pin
+            if reason := relevance(node):
+                left[node["nameWithOwner"]] = (node["stargazerCount"], reason)
+                continue
             found[node["nameWithOwner"]] = Repo(
                 node["nameWithOwner"],
                 target["oid"],
@@ -121,10 +268,13 @@ def _top(language: str, count: int | None, min_stars: int, token: str) -> list[R
                 (node.get("primaryLanguage") or {}).get("name") or language,
                 (node.get("licenseInfo") or {}).get("spdxId") or None,
             )
-        if len(found) == before:
+        if len(found) + len(left) == before:
             break
-        stars = f"stars:{min_stars}..{min(r.stars for r in found.values())}"
-    return sorted(found.values(), key=lambda r: (-r.stars, r.name.lower()))[:count]
+        fewest = min([r.stars for r in found.values()] + [s for s, _ in left.values()])
+        stars = f"stars:{min_stars}..{fewest}"
+    kept = sorted(found.values(), key=lambda r: (-r.stars, r.name.lower()))[:count]
+    cut = kept[-1].stars if kept and count is not None and len(kept) == count else min_stars
+    return kept, {n: why for n, (s, why) in left.items() if s >= cut}
 
 
 def load(path: Path) -> list[Repo]:
