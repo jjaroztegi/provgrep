@@ -63,7 +63,9 @@ TASKS_PER_WORKER = 8
 # Locations (copies of functions) per partition. T1, the 500 most-starred repositories of each
 # language, has 26.5 M in 21.3 M functions: 8 partitions of 2.7 M functions, searched in 20 ms.
 PARTITION_SIZE = 3_400_000
-DICTIONARY_SIZE = 64 << 10  # 2.9 times smaller code at level 9, against 2.3 without one
+# 2.9 times smaller code at level 9 than without one at 64 KB; at 1 MB, 6.9% smaller again than
+# 64 KB at level 19 (25,600 functions of a partition of the 35 GB index), read as fast (26 us)
+DICTIONARY_SIZE = 1 << 20
 SAMPLES = 20_000  # functions the dictionary is trained on
 # A block of functions at 19 is 4% smaller than at 9, and as fast to read; it takes the build 5
 # times as long to write, minutes a partition.
