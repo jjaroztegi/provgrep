@@ -284,6 +284,14 @@ class Index:
         self._firsts = [_firsts(n, s) for n, s in enumerate(self._searchers)]
         self._schema = schema()
         self._documents = sum(searcher.num_docs for searcher in self._searchers)
+        # Documents with a term, by field and term: each count is a lookup in every partition's
+        # term dictionary, and a query is typed a word at a time, each search the words before.
+        # A closure over the searchers, not a bound method: that would make a cycle, and the
+        # index (its maps, which Windows will not let a file be replaced under) outlive its use.
+        searchers = self._searchers
+        self._doc_freq = lru_cache(maxsize=1 << 16)(
+            lambda field, token: sum(s.doc_freq(field, token) for s in searchers)
+        )
         self._pool = ThreadPoolExecutor(self.partitions)  # tantivy-py releases the GIL
         self._compatible: dict[str, list[str]] = {}  # license terms, by project license
         self.vectors = None
@@ -424,7 +432,7 @@ class Index:
             term, _, weight = word.partition("^")
             for token in _ANALYZER.analyze(term):
                 for field, boost in FIELDS.items():
-                    documents = sum(s.doc_freq(field, token) for s in self._searchers)
+                    documents = self._doc_freq(field, token)
                     if not documents:
                         continue
                     found = Query.term_query(self._schema, field, token, index_option="freq")
