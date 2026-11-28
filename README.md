@@ -23,9 +23,11 @@ up, became one of provgrep's test suites, and the index grew for them: every C r
 
 ## What it found
 
-The index holds 32,474,882 distinct functions from 10,915 GitHub repositories, each pinned to a
+The index holds 33,627,912 distinct functions from 10,942 GitHub repositories, each pinned to a
 commit: the 500 most-starred of each of C, C++, Go, Java, JavaScript, Python, Rust and TypeScript,
 every C repository with 1,000 stars or more, and the 300 most-starred of each of 19 more languages.
+Collections (lists of links, books, interview practice) and repositories with almost no code are
+left out for the next one, and so are copies of more-starred repositories.
 
 Licenses were checked against what Debian's maintainers record for 300 Python packages. Of the
 15,555 files a permissive filter would show, Debian records 74 under a license that is not
@@ -37,21 +39,21 @@ the calls a right answer makes. Counting only code under a permissive license:
 
 | suite | questions | an answer first | an answer in the top 10 |
 |---|---:|---:|---:|
-| APIs: common tasks in 8 languages | 89 | 44 | 77 |
-| Languages: common tasks in 19 more | 40 | 12 | 31 |
+| APIs: common tasks in 8 languages | 89 | 43 | 75 |
+| Languages: common tasks in 19 more | 40 | 14 | 31 |
 | raylib: what a C program does with it | 15 | 7 | 12 |
 | XRender: what the live session needed | 19 | 4 | 13 |
 
-The same code can be under different licenses. 4,019,689 functions appear in more than one
-repository, and 177,696 of those are under a permissive license in one and a copyleft one in
-another, 23,202 of them 40 lines or longer: vendored copies, forks that relicensed, code moved
+The same code can be under different licenses. 3,477,759 functions appear in more than one
+repository, and 178,729 of those are under a permissive license in one and a copyleft one in
+another, 23,125 of them 40 lines or longer: vendored copies, forks that relicensed, code moved
 between projects.
 
-A search takes 17 ms at the median and 33 ms at the 95th percentile on an 8-core server, and
-serving the 35 GB index at full speed takes 2.5 GB of memory. Queries are embedded by
-[jina-v2-code-query-4l](https://huggingface.co/jjaroztegi/jina-v2-code-query-4l), a 4-layer
-distillation of jina-embeddings-v2-base-code made for provgrep, which embeds a query at a third of
-the full model's CPU.
+A search takes 15 ms at the median and 32 ms at the 95th percentile on an 8-core server, and
+serving the 36 GB index at full speed takes 2 GB of memory, its page cache included. Queries are
+embedded by [jina-v2-code-query-4l](https://huggingface.co/jjaroztegi/jina-v2-code-query-4l), a
+4-layer distillation of jina-embeddings-v2-base-code made for provgrep, which embeds a query at a
+third of the full model's CPU.
 
 Every number with the command, corpus and commit that reproduce it:
 [docs/results.md](docs/results.md).
@@ -63,7 +65,7 @@ Needs [uv](https://docs.astral.sh/uv/) and Python 3.14.
 ```sh
 uv run provgrep license PATH                # the license of every code file under PATH
 uv run provgrep evaluate licenses --jobs 8  # the Debian measurement: ~630 MB of downloads
-uv run provgrep build --jobs 8              # the pinned corpus: ~5 h on 16 threads, 35 GB of index
+uv run provgrep build --jobs 8              # the pinned corpus: ~5 h on 16 threads, 36 GB of index
 uv run provgrep serve                       # the website at http://127.0.0.1:8000, MCP at /mcp
 uv run provgrep search "parse an RTP header" --license any
 uv run provgrep evaluate search             # the suites in truth/intents/
@@ -76,7 +78,7 @@ uv run provgrep copies                      # functions whose copies disagree on
 
 - [Search](docs/search.md): what a result is, the license filters, notices, queries, and what a
   result does not say
-- [Results](docs/results.md): what was measured, and how serving fits in 2.5 GB
+- [Results](docs/results.md): what was measured, and how serving fits in 2 GB
 - [Building and serving an index](docs/build.md): caches, several machines, embeddings, removals
 
 ## Removal
