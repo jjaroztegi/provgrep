@@ -72,8 +72,11 @@ SAMPLES = 20_000  # functions the dictionary is trained on
 CODE_LEVEL = 19
 # A partition's lexical index is written by one thread into one segment: 16% smaller than the
 # dozen segments 8 threads and 512 MB made, and searched as well. The heap is how much it may
-# take before it starts another; a partition of 2.3 M functions stayed in one.
-LEXICAL_HEAP = 3 << 30
+# take before it starts another: 3 GB held 2.3 M functions, and partitions of 2.6 M (a corpus with
+# fewer copies, 2026-11-28) were two segments, whose term dictionaries a search under a memory cap
+# waited on (p95 113 -> 170 ms at 1.1 GB). This is the most tantivy allows a thread. More, smaller
+# partitions would fit too, but cost CPU: 16 took 38% more a search than 13.
+LEXICAL_HEAP = (4 << 30) - (1 << 20)
 SOURCES = """
 CREATE TABLE repos (
     id INTEGER PRIMARY KEY,  -- corpus order
@@ -474,6 +477,8 @@ def _reduce(
     db.close()
     writer.commit()
     writer.wait_merging_threads()
+    lexical.reload()
+    counts["lexical_segments"] = lexical.searcher().num_segments  # one, unless LEXICAL_HEAP ran out
     # tantivy writes these for their owner alone, and opens its lock to read an index too: a
     # server under another user (the container image's) reads the index and takes the lock only
     for name in ("meta.json", ".managed.json"):
