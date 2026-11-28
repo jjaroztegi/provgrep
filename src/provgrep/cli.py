@@ -66,6 +66,17 @@ def main(argv: list[str] | None = None) -> int:
         action="store_true",
         help="add them to the corpus in --out as a tier, the repositories it has kept as pinned",
     )
+    p.add_argument(
+        "--prune-irrelevant",
+        action="store_true",
+        help="leave out the corpus' collections and repositories with little code",
+    )
+    p.add_argument(
+        "--prune-shadows",
+        action="store_true",
+        help="leave out staged repositories that are mostly copies of more-starred ones",
+    )
+    p.add_argument("--jobs", type=int, default=4, help="workers for --prune-shadows (default: 4)")
     p.add_argument("--out", type=Path, default=Path("corpus/github.json"))
 
     p = commands.add_parser("build", help="build the search index of a pinned corpus")
@@ -148,13 +159,28 @@ def main(argv: list[str] | None = None) -> int:
     elif args.command == "corpus":
         from provgrep import github
 
-        token = os.environ.get("GITHUB_TOKEN")
-        if not token:
-            parser.error("corpus needs a GitHub token in GITHUB_TOKEN (search is API-only)")
-        languages = args.languages.split(",")
-        per_language = args.count if args.count or args.min_stars else 500
-        count = github.pin(languages, args.out, token, per_language, args.min_stars, args.add)
-        print(f"pinned {count} repositories in {args.out}")
+        if args.prune_shadows:
+            from provgrep import stage
+            from provgrep.fetch import cache_dir
+
+            staging = cache_dir() / "staging" / stage.key()
+            found = github.shadows(github.load(args.out), staging, args.jobs)
+            print(f"left out {github.leave_out(args.out, found)} shadows in {args.out}")
+        else:
+            token = os.environ.get("GITHUB_TOKEN")
+            if not token:
+                parser.error("corpus needs a GitHub token in GITHUB_TOKEN (search is API-only)")
+            if args.prune_irrelevant:
+                found = github.irrelevant(github.load(args.out), token)
+                removed = github.leave_out(args.out, found)
+                print(f"left out {removed} collections or repositories of little code")
+            else:
+                languages = args.languages.split(",")
+                per_language = args.count if args.count or args.min_stars else 500
+                count = github.pin(
+                    languages, args.out, token, per_language, args.min_stars, args.add
+                )
+                print(f"pinned {count} repositories in {args.out}")
     elif args.command == "build":
         from provgrep.build import build
 
