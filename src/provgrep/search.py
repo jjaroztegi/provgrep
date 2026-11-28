@@ -278,7 +278,12 @@ class Index:
         self._documents = sum(searcher.num_docs for searcher in self._searchers)
         # Documents with a term, by field and term: each count is a lookup in every partition's
         # term dictionary, and a query is typed a word at a time, each search the words before.
-        self._doc_freq = lru_cache(maxsize=1 << 16)(self._count)
+        # A closure over the searchers, not a bound method: that would make a cycle, and the
+        # index (its maps, which Windows will not let a file be replaced under) outlive its use.
+        searchers = self._searchers
+        self._doc_freq = lru_cache(maxsize=1 << 16)(
+            lambda field, token: sum(s.doc_freq(field, token) for s in searchers)
+        )
         self._pool = ThreadPoolExecutor(self.partitions)  # tantivy-py releases the GIL
         self._compatible: dict[str, list[str]] = {}  # license terms, by project license
         self.vectors = None
@@ -430,9 +435,6 @@ class Index:
         return Query.boolean_query(
             [(Occur.Must, Query.boolean_query(rare)), (Occur.Should, Query.boolean_query(common))]
         )
-
-    def _count(self, field: str, token: str) -> int:
-        return sum(s.doc_freq(field, token) for s in self._searchers)
 
     def _fits(self, project: str) -> list[str]:
         """The license terms in the index (a way to comply, its SPDX ids lower-cased, joined by
