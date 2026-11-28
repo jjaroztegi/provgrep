@@ -85,6 +85,7 @@ def test_relevance_tells_a_project_from_a_collection() -> None:
     assert github.relevance(node("o/storybook")) is None
     assert github.relevance(node("o/Font-Awesome")) is None
     assert github.relevance(node("awesomeWM/awesome")) is None
+    assert github.relevance(node("o/___")) is None  # a name of no letters or digits
     markup = {
         "edges": [
             {"size": 5_000_000, "node": {"name": "HTML"}},

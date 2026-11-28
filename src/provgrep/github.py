@@ -99,7 +99,7 @@ def relevance(node: dict[str, Any]) -> str | None:
     words = re.findall(r"[a-z0-9]+", node["nameWithOwner"].split("/")[1].lower())
     if (
         topics & _COLLECTION_TOPICS
-        or (words[0] == "awesome" and len(words) > 1)  # awesome-go, not awesomeWM's awesome
+        or (words[:1] == ["awesome"] and len(words) > 1)  # awesome-go, not awesomeWM's awesome
         or _COLLECTION_WORDS.intersection(words)
         or _COLLECTION_TEXT.search(node.get("description") or "")
     ):
