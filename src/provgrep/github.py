@@ -39,21 +39,23 @@ GRAPHQL = "https://api.github.com/graphql"
 MAX_TARBALL = 400 << 20
 # A page of 100 with each one's topics and languages takes search past its 10 s (a 502 every
 # time, 2026-11-27); 25 take about 6 s.
-_SEARCH = """
-query($q: String!, $after: String) {
-  search(query: $q, type: REPOSITORY, first: 25, after: $after) {
-    pageInfo { hasNextPage endCursor }
-    nodes { ... on Repository {
-      nameWithOwner stargazerCount description
-      primaryLanguage { name }
-      licenseInfo { spdxId }
-      repositoryTopics(first: 10) { nodes { topic { name } } }
-      languages(first: 5, orderBy: {field: SIZE, direction: DESC}) { edges { size node { name } } }
-      defaultBranchRef { target { ... on Commit { oid committedDate } } }
-    } }
-  }
-}
+_REPOSITORY = """
+  nameWithOwner stargazerCount description
+  primaryLanguage { name }
+  licenseInfo { spdxId }
+  repositoryTopics(first: 10) { nodes { topic { name } } }
+  languages(first: 5, orderBy: {field: SIZE, direction: DESC}) { edges { size node { name } } }
+  defaultBranchRef { target { ... on Commit { oid committedDate } } }
 """
+_SEARCH = f"""
+query($q: String!, $after: String) {{
+  search(query: $q, type: REPOSITORY, first: 25, after: $after) {{
+    pageInfo {{ hasNextPage endCursor }}
+    nodes {{ ... on Repository {{ {_REPOSITORY} }} }}
+  }}
+}}
+"""
+_LOOKUPS = 25  # repositories asked for at once by irrelevant()
 
 # Collections rather than a project's code: lists of links, books, courses, interview practice,
 # personal configuration. Their functions are exercises or none, and each takes a library's place
@@ -182,6 +184,25 @@ def _write(
     }
     out.parent.mkdir(parents=True, exist_ok=True)
     out.write_text(json.dumps(pinned, indent=1) + "\n", encoding="utf-8")
+
+
+def irrelevant(repos: list[Repo], token: str) -> dict[str, str]:
+    """The repositories, of a corpus pinned before relevance() was, that it would leave out as
+    GitHub has them now; name -> why. One GitHub no longer has is not judged: its pinned commit is
+    fetched or not at build time."""
+    found: dict[str, str] = {}
+    for start in range(0, len(repos), _LOOKUPS):
+        batch = repos[start : start + _LOOKUPS]
+        asks = (
+            f"r{i}: repository(owner: {json.dumps(owner)}, name: {json.dumps(name)})"
+            f" {{ {_REPOSITORY} }}"
+            for i, (owner, name) in enumerate(r.name.split("/", 1) for r in batch)
+        )
+        data = _graphql("query { " + " ".join(asks) + " }", {}, token)
+        for i, repo in enumerate(batch):
+            if (node := data.get(f"r{i}")) and (reason := relevance(node)):
+                found[repo.name] = reason
+    return found
 
 
 def leave_out(path: Path, reasons: dict[str, str]) -> int:
@@ -329,7 +350,8 @@ def _graphql(query: str, variables: dict[str, Any], token: str) -> dict[str, Any
                 raise
             time.sleep(2**attempt)
             continue
-        if reply.get("errors"):
+        # A repository asked for by name that is gone is a NOT_FOUND error beside the others' data
+        if any(e.get("type") != "NOT_FOUND" for e in reply.get("errors", ())):
             raise RuntimeError(f"GitHub: {reply['errors']}")
         data: dict[str, Any] = reply["data"]
         return data

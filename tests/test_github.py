@@ -149,3 +149,19 @@ def test_a_repository_of_copied_functions_is_a_shadow(tmp_path: Path) -> None:
     assert github.shadows(repos, tmp_path, 2) == {
         "vendor/kernel": "copy of o/kernel (82% of its functions)"
     }
+
+
+def test_a_pinned_collection_is_found_and_a_gone_repository_kept(
+    monkeypatch: pytest.MonkeyPatch,
+) -> None:
+    repos = [github.Repo(n, "c", "2026", 9, "C", None) for n in ("o/lib", "o/awesome-c", "o/gone")]
+    asked: list[str] = []
+
+    def graphql(query: str, variables: dict[str, Any], token: str) -> dict[str, Any]:
+        asked.append(query)
+        return {"r0": node("o/lib"), "r1": node("o/awesome-c"), "r2": None}
+
+    monkeypatch.setattr(github, "_graphql", graphql)
+    assert github.irrelevant(repos, "token") == {"o/awesome-c": "collection"}
+    assert len(asked) == 1
+    assert 'r2: repository(owner: "o", name: "gone")' in asked[0]
