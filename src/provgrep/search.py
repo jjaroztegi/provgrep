@@ -63,6 +63,7 @@ BUCKETS = 256  # by the first byte of the hash: a partition is a run of them
 # and a search scores a third of the documents.
 COMMON = 0.01
 RERANK = 100  # lexical results ordered by meaning, when the index has embeddings
+SQLITE_CACHE_KB = 64  # each database's own cache of its pages (see _open)
 # en_stem as tantivy defines it: the tokens the text fields hold.
 _ANALYZER = (
     tantivy.TextAnalyzerBuilder(tantivy.Tokenizer.simple())
@@ -261,10 +262,17 @@ class Index:
         self.path = path
         self.manifest = json.loads((path / "manifest.json").read_text(encoding="utf-8"))
         self.partitions = len(list((path / "partitions").iterdir()))
-        self._dbs = [connect(path, n) for n in range(self.partitions)]
+        self._dbs = [
+            _open(path / "partitions" / str(n) / "records.sqlite") for n in range(self.partitions)
+        ]
+        # Partitions name files by their id in sources, read through one connection of its own:
+        # attached to each partition's, it was opened, and cached, once per partition.
+        self._sources = _open(path / "sources.sqlite")
+        self._texts = _has_table(self._sources, "texts")  # deduplicated JSON (build.py)
         # A connection runs one statement at a time: two threads with the same query share its
         # prepared statement, and one's rows went missing from the other's (500s under load).
         self._locks = [threading.Lock() for _ in range(self.partitions)]
+        self._sources_lock = threading.Lock()
         self._code = [Code(path, n) for n in range(self.partitions)]
         self._searchers = [
             tantivy.Index.open(str(path / "partitions" / str(n) / "lexical")).searcher()
@@ -382,12 +390,12 @@ class Index:
         n, snippet = found
         listed = self._read(
             n,
-            f"SELECT {_LOCATION} FROM locations l JOIN files f ON f.id = l.file"
-            " JOIN repos r ON r.id = f.repo WHERE l.snippet = ? ORDER BY l.id LIMIT ?",
+            "SELECT file, start, end, symbol FROM locations WHERE snippet = ? ORDER BY id LIMIT ?",
             (snippet, max(0, min(copies, MAX_COPIES))),
         )
+        files = self._files({row[0] for row in listed})
         result = _result(self._rows([found])[found], 0.0)
-        return Snippet(result, [_location(c) for c in listed])
+        return Snippet(result, [_location(files[f], *rest) for f, *rest in listed])
 
     def code_of(self, id: str) -> str | None:
         """A snippet's code whatever its license: to measure search with, never to show."""
@@ -455,36 +463,55 @@ class Index:
         with self._locks[n]:
             return self._dbs[n].execute(sql, parameters).fetchall()
 
+    def _files(self, ids: set[int]) -> dict[int, tuple[Any, ...]]:
+        """The rows of files in sources, by id, with their repository's."""
+        texts = (
+            "c.json, f.permissive, f.shareable, f.level, f.conflict, e.json, n.json FROM files f"
+            " JOIN texts c ON c.id = f.choices JOIN texts e ON e.id = f.evidence"
+            " JOIN texts n ON n.id = f.notices"
+            if self._texts
+            else "f.choices, f.permissive, f.shareable, f.level, f.conflict, f.evidence, f.notices"
+            " FROM files f"
+        )
+        listed = sorted(ids)
+        with self._sources_lock:
+            rows = self._sources.execute(
+                f"SELECT f.id, r.name, r.commit_id, r.stars, f.path, f.vendored, f.license, {texts}"
+                f" JOIN repos r ON r.id = f.repo WHERE f.id IN ({','.join('?' * len(listed))})",
+                listed,
+            ).fetchall()
+        return {row[0]: (*row[1:], self._texts) for row in rows}
+
     def _rows(self, snippets: list[tuple[int, int]]) -> dict[tuple[int, int], tuple[Any, ...]]:
-        """The rows of snippets, by (partition, id), with their code decompressed."""
-        out = {}
+        """The rows of snippets, by (partition, id): its location's file row, the location, and
+        the snippet's own, with its code decompressed."""
+        found = []
         for n in {n for n, _ in snippets}:
             ids = [snippet for m, snippet in snippets if m == n]
             code = self._code[n](ids)
             rows = self._read(
                 n,
-                f"SELECT {_LOCATION}, s.id, s.hash, s.language, s.copies, s.repos, s.licenses"
-                " FROM snippets s JOIN locations l ON l.snippet = s.id AND l.id = s.location"
-                " JOIN files f ON f.id = l.file JOIN repos r ON r.id = f.repo"
+                "SELECT l.file, l.start, l.end, l.symbol, s.id, s.hash, s.language, s.copies,"
+                " s.repos, s.licenses FROM snippets s"
+                " JOIN locations l ON l.snippet = s.id AND l.id = s.location"
                 f" WHERE s.id IN ({','.join('?' * len(ids))})",
                 ids,
             )
-            for row in rows:
-                snippet = row[_LOCATION_COLUMNS]
-                out[(n, snippet)] = (*row[: _LOCATION_COLUMNS + 3], code[snippet], *row[-3:])
-        return out
+            found += [(n, row, code[row[4]]) for row in rows]
+        files = self._files({row[0] for _, row, _ in found})
+        return {
+            (n, row[4]): (files[row[0]], *row[1:4], *row[5:7], code, *row[7:])
+            for n, row, code in found
+        }
 
 
-_LOCATION = (
-    "r.name, r.commit_id, r.stars, f.path, l.start, l.end, l.symbol, f.vendored,"
-    " f.license, f.choices, f.permissive, f.shareable, f.level, f.conflict, f.evidence, f.notices"
-)
-_LOCATION_COLUMNS = 16
-
-
-def _location(row: tuple[Any, ...]) -> Location:
-    repo, commit, stars, path, start, end, symbol, vendored = row[:8]
-    expression, choices, permissive, shareable, level, conflict, evidence, notices = row[8:16]
+def _location(file: tuple[Any, ...], start: int, end: int, symbol: str) -> Location:
+    """A location from its file's row (Index._files) and its lines."""
+    repo, commit, stars, path, vendored, expression, choices = file[:7]
+    permissive, shareable, level, conflict, evidence, notices, own_path_left_out = file[7:]
+    evidence = json.loads(evidence)
+    if own_path_left_out:  # build.py writes no path for evidence found in the file itself
+        evidence = [e if "path" in e else {"kind": e["kind"], "path": path, **e} for e in evidence]
     return Location(
         repo,
         commit,
@@ -502,15 +529,15 @@ def _location(row: tuple[Any, ...]) -> Location:
             bool(shareable),
             level,
             bool(conflict),
-            json.loads(evidence),
+            evidence,
             json.loads(notices),
         ),
     )
 
 
 def _result(row: tuple[Any, ...], score: float, project: str | None = None) -> Result:
-    location = _location(row[:_LOCATION_COLUMNS])
-    hash_, language, code, copies, repos, licenses = row[_LOCATION_COLUMNS + 1 :]
+    location = _location(*row[:4])
+    hash_, language, code, copies, repos, licenses = row[4:]
     # No license that lets it be shared (none found means all rights reserved): linked, not shown.
     shown = code if location.license.shareable else None
     fits = compatibility.verdict(project, location.license.choices) if project else None
@@ -547,13 +574,26 @@ def partition(bucket: int, partitions: int) -> int:
 
 def connect(index: Path, n: int) -> sqlite3.Connection:
     """Partition n's records, read-only, with the index's sources attached as `sources`."""
+    db = _open(index / "partitions" / str(n) / "records.sqlite")
+    db.execute("ATTACH DATABASE ? AS sources", (_uri(index / "sources.sqlite"),))
+    return db
 
-    def uri(name: Path) -> str:
-        return f"{name.resolve().as_uri()}?mode=ro&immutable=1"
 
-    records = index / "partitions" / str(n) / "records.sqlite"
-    db = sqlite3.connect(uri(records), uri=True, check_same_thread=False)
-    db.execute("ATTACH DATABASE ? AS sources", (uri(index / "sources.sqlite"),))
+def _has_table(db: sqlite3.Connection, name: str) -> bool:
+    found = "SELECT 1 FROM sqlite_master WHERE type = 'table' AND name = ?"
+    return db.execute(found, (name,)).fetchone() is not None
+
+
+def _uri(path: Path) -> str:
+    return f"{path.resolve().as_uri()}?mode=ro&immutable=1"
+
+
+def _open(path: Path) -> sqlite3.Connection:
+    """A database of the index, read-only. Its own cache is kept small: a search reads a few rows
+    of each, and the pages are in the page cache already, so 2 MB a connection (SQLite's
+    default) was a second copy of them."""
+    db = sqlite3.connect(_uri(path), uri=True, check_same_thread=False)
+    db.execute(f"PRAGMA cache_size = -{SQLITE_CACHE_KB}")
     return db
 
 
