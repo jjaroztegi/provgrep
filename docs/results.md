@@ -5,7 +5,7 @@ it. Every timing comes from the same server, with 8 cores and 31 GB of memory.
 
 ## The index
 
-`corpus/github.json` (sha256 4da3293d763e, made by `provgrep corpus`) pins 10,915 GitHub
+`corpus/github.json` (sha256 0e789fbd9b13, made by `provgrep corpus`) pins 10,943 GitHub
 repositories, each to a commit:
 
 - the 500 most-starred of each of C, C++, Go, Java, JavaScript, Python, Rust and TypeScript,
@@ -14,8 +14,16 @@ repositories, each to a commit:
   each of Ada, C3, Common Lisp, D, Erlang, Fortran, GLSL, Haskell, Jai, Julia, Lua, Nim, OCaml,
   Odin, Pascal, Racket, Teal, Vala and Zig, pinned on 2026-10-29.
 
-`provgrep build`, with the code of 7e8a15f, made an index of 32,474,882 distinct functions in
-35 GB from it. The numbers below are over that index unless they say otherwise.
+On 2026-11-28 `provgrep corpus --prune-irrelevant` left out 213 collections (lists of links,
+books, interview practice) and 123 repositories with almost no code, the same tiers pinned again
+with `--add` took the next 459, and after they were staged `provgrep corpus --prune-shadows` left
+out 96 that are mostly a more-starred repository again (forks, and the old names of repositories
+GitHub has moved since). The corpus lists each with why, under `left_out`.
+
+`provgrep build`, with the build code of 7c84c6b, made an index of 33,627,912 distinct functions
+from 10,942 of them (one is private) in 36 GB: 13 partitions, each one lexical segment. The
+numbers below are over that index unless they say otherwise. Its manifest names efe3b31, a merge of
+the same build code before #54's last fix, which is in search only.
 
 ## Licenses, against Debian's records
 
@@ -40,20 +48,24 @@ the suites need no one to grade results by hand. A hit is not proof of the best 
 why the summary lists the hits for reading. "Answerable" counts the questions whose calls some
 function in the index makes at all, which tells a miss of the search from a gap in the corpus.
 
-Searched with the code of 5904e2f, queries embedded by the 4-layer distillation:
+Searched with the code of 7c84c6b, queries embedded by the 4-layer distillation:
 
 | suite | licenses | questions | a hit first | a hit in the top 10 | MRR@10 | answerable |
 |---|---|---:|---:|---:|---:|---:|
 | APIs: common tasks in 8 languages | any | 89 | 41 | 76 | 0.59 | 89 |
-| | permissive | 89 | 44 | 77 | 0.61 | 89 |
+| | permissive | 89 | 43 | 75 | 0.60 | 89 |
 | XRender: what a live session needed | any | 19 | 8 | 14 | 0.51 | 18 |
 | | permissive | 19 | 4 | 13 | 0.36 | 18 |
-| Languages: common tasks in 19 more | any | 40 | 16 | 29 | 0.50 | 40 |
-| | permissive | 40 | 12 | 31 | 0.43 | 40 |
-| raylib: what a C program does with it | any | 15 | 7 | 11 | 0.51 | 15 |
+| Languages: common tasks in 19 more | any | 40 | 16 | 30 | 0.51 | 40 |
+| | permissive | 40 | 14 | 31 | 0.47 | 40 |
+| raylib: what a C program does with it | any | 15 | 7 | 11 | 0.53 | 15 |
 | | permissive | 15 | 7 | 12 | 0.56 | 15 |
 
-Without the order by meaning (the same index without its `dense.json`), a hit came first for 31
+The totals, 140 hits first and 262 in the top 10, against 139 and 263 over the index of the
+corpus before it was pruned (4da3293d763e, the same code). Of the repositories the pruning left out,
+three had held a first hit (`py-image-resize` twice, `ocaml-read-lines`).
+
+Over that earlier index, without the order by meaning (without its `dense.json`), a hit came first for 31
 and 26 of the API questions (MRR 0.48 and 0.46) and for 10 and 8 of the languages ones, and was in
 the top 10 for 14 and 8 of the XRender ones.
 
@@ -81,19 +93,19 @@ MRR@10, with any license and with permissive ones).
 
 ## Speed
 
-`provgrep evaluate search truth/intents/apis.json truth/intents/xrender.json`, run a second time,
-takes 17 ms a search at the median and 33 ms at the 95th percentile, and 16 and 37 ms without the
-order by meaning (the middle of three runs each). It asks each question twice, with any license and
-with permissive ones, and the second time the question's embedding is remembered. The order costs
-little because the question is embedded by a small model, while the 14 partitions are searched on
-the same 8 cores.
+`provgrep evaluate search`, the four suites run a second time in the same cgroup, takes 15.1 ms a
+search at the median and 31.9 ms at the 95th percentile with the process and its page cache held
+to 2 GB, and 16.0 and 30.3 ms with no limit. It asks each question twice, with any license and with
+permissive ones, and the second time the question's embedding is remembered. The order by meaning
+costs little because the question is embedded by a small model, while the 13 partitions are
+searched on the same 8 cores.
 
 ## The same code under different licenses
 
-`provgrep copies` counts the functions whose copies disagree on the license. Of the 32.5 million,
-4,019,689 appear in more than one repository, and 177,696 of those are under a permissive license
+`provgrep copies` counts the functions whose copies disagree on the license. Of the 33.6 million,
+3,477,759 appear in more than one repository, and 178,729 of those are under a permissive license
 in one place and a copyleft one in another. Most are short helpers that many projects share, but
-23,202 are 40 lines or longer and identical apart from whitespace: vendored copies, forks that
+23,125 are 40 lines or longer and identical apart from whitespace: vendored copies, forks that
 relicensed, code moved between projects.
 
 One of them: the same 34 lines of `ConcurrentHashMap.clear` are detected as Apache-2.0 in IntelliJ
@@ -132,6 +144,29 @@ main at bf7cd5f with that change alone:
 Together, the four suites' second run went from 32.6 ms at the median and 69.0 at the 95th
 percentile (bf7cd5f) to 15.5 and 33.2 (the code of 5904e2f).
 
+A second round cut what the index leaves in memory under a limit. Each change was measured alone
+against main at 1223e1b, on a 16-core machine with an NVMe disk, the four suites' second run with
+the process held to 1.1 GB, where main took 45.0 ms at the median and 221.7 at the 95th percentile:
+
+- Counting a term's documents once (#54). Telling a rare word from a common one counted it in all
+  of each partition's term dictionaries on every search: 56 lookups a word. Kept in an LRU, the
+  p95 is 111.4 ms, and 18.2 with no limit against 23.3.
+- Advising tantivy's maps before the index reads its first documents (#55): opening the index left
+  176 MB of `.store` in the page cache, and now 59 MB.
+- One connection to the sources, and each JSON value of them kept once (#56): `sources.sqlite` is
+  494 MB instead of 1.9 GB, and the process 37 MB smaller.
+- A 1 MB dictionary for the code (#57): 7.2 GB of code for 33.6 million functions, against 7.4 GB
+  for 32.5 million.
+- One lexical segment a partition (#59). The pruned corpus has fewer copies of each function, and
+  13 partitions of 2.6 M functions each filled the writer's heap and were written in two segments,
+  whose term dictionaries a search under a limit waits on (p95 170 ms at 1.1 GB). With the most heap
+  tantivy allows a thread, each is one again (p95 119 ms). Smaller partitions did it too, but 16
+  took 38% more CPU a search than 13.
+
+On the 8-core server, whose disk is a SATA SSD, a limit below what the suites leave in the page
+cache (1.8 GB) costs more than on NVMe: at 1.5 GB the second run's p95 is 193 ms, at 1.1 GB 206.
+At 2 GB it runs at full speed, which is what the site is given.
+
 Measuring memory this way needs the index's pages out of the page cache first, with no other
 process mapping them, then two runs in one cgroup (Linux, cgroup v2), whose `memory.stat` says what
 the runs left: `file` is the page cache, `anon` the process's own.
@@ -141,7 +176,7 @@ find index/github -type f -exec python3 -c 'import os, sys
 for p in sys.argv[1:]:
     fd = os.open(p, os.O_RDONLY); os.posix_fadvise(fd, 0, 0, os.POSIX_FADV_DONTNEED); os.close(fd)
 ' {} +
-systemd-run --user --wait --pipe --same-dir -E PATH -p MemoryHigh=2.5G -p MemorySwapMax=0 sh -c '
+systemd-run --user --wait --pipe --same-dir -E PATH -p MemoryHigh=2G -p MemorySwapMax=0 sh -c '
     provgrep evaluate search; provgrep evaluate search
     grep -E "^(anon|file) " /sys/fs/cgroup$(cut -d: -f3 /proc/self/cgroup)/memory.stat'
 ```
