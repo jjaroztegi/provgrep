@@ -51,9 +51,9 @@ between projects.
 
 A search takes 15 ms at the median and 32 ms at the 95th percentile on an 8-core server, and
 serving the 36 GB index at full speed takes 2 GB of memory, its page cache included. Queries are
-embedded by [jina-v2-code-query-4l](https://huggingface.co/jjaroztegi/jina-v2-code-query-4l), a 4-layer
-distillation of jina-embeddings-v2-base-code made for provgrep, which embeds a query at a third of
-the full model's CPU.
+embedded by [jina-v2-code-query-4l](https://huggingface.co/jjaroztegi/jina-v2-code-query-4l), a
+4-layer distillation of jina-embeddings-v2-base-code made for provgrep, which embeds a query at a
+third of the full model's CPU.
 
 Every number with the command, corpus and commit that reproduce it:
 [docs/results.md](docs/results.md).

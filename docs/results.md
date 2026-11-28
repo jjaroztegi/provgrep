@@ -65,9 +65,9 @@ The totals, 140 hits first and 262 in the top 10, against 139 and 263 over the i
 corpus before it was pruned (4da3293d763e, the same code). Of the repositories the pruning left out,
 three had held a first hit (`py-image-resize` twice, `ocaml-read-lines`).
 
-Over that earlier index, without the order by meaning (without its `dense.json`), a hit came first for 31
-and 26 of the API questions (MRR 0.48 and 0.46) and for 10 and 8 of the languages ones, and was in
-the top 10 for 14 and 8 of the XRender ones.
+Over that earlier index, without the order by meaning (without its `dense.json`), a hit came first
+for 31 and 26 of the API questions (MRR 0.48 and 0.46) and for 10 and 8 of the languages ones, and
+was in the top 10 for 14 and 8 of the XRender ones.
 
 The XRender questions are the 19 that came up while [Tsoding](https://github.com/tsoding) wrote an
 XRender program in C from scratch, live ([Tsoding Daily](https://www.youtube.com/watch?v=auzZCp45dJc)),
