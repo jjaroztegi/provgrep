@@ -110,9 +110,10 @@ Nothing about a search is logged, but a proxy that logs requests logs what was s
 
 A search reads small parts of every partition, a page at a time on Linux, so the first searches on
 a new index wait on the disk for what they need, and only that stays in memory. There is no need
-to read the index before serving it. The 35 GB index serves at full speed in 2.5 GB of memory, the
-process's own included, and from a cold page cache the four suites took p95 0.23 s
-([results](results.md#what-it-takes-to-serve)).
+to read the index before serving it. The 36 GB index serves at full speed in 2 GB of memory, the
+process's own included, and from a cold page cache the four suites took p95 0.19 s
+([results](results.md#what-it-takes-to-serve)). With less, the disk's random reads take the place
+of the cache: at 1.5 GB the second run's p95 was 0.19 s too.
 
 The image `ghcr.io/jjaroztegi/provgrep`, built from `Dockerfile` for every commit on main
 (`sha-<commit>`, `main`) and every version tag, holds the server, its query model and the grammars

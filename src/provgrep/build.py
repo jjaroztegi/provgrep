@@ -63,15 +63,20 @@ TASKS_PER_WORKER = 8
 # Locations (copies of functions) per partition. T1, the 500 most-starred repositories of each
 # language, has 26.5 M in 21.3 M functions: 8 partitions of 2.7 M functions, searched in 20 ms.
 PARTITION_SIZE = 3_400_000
-DICTIONARY_SIZE = 64 << 10  # 2.9 times smaller code at level 9, against 2.3 without one
+# 2.9 times smaller code at level 9 than without one at 64 KB; at 1 MB, 6.9% smaller again than
+# 64 KB at level 19 (25,600 functions of a partition of the 35 GB index), read as fast (26 us)
+DICTIONARY_SIZE = 1 << 20
 SAMPLES = 20_000  # functions the dictionary is trained on
 # A block of functions at 19 is 4% smaller than at 9, and as fast to read; it takes the build 5
 # times as long to write, minutes a partition.
 CODE_LEVEL = 19
 # A partition's lexical index is written by one thread into one segment: 16% smaller than the
 # dozen segments 8 threads and 512 MB made, and searched as well. The heap is how much it may
-# take before it starts another; a partition of 2.3 M functions stayed in one.
-LEXICAL_HEAP = 3 << 30
+# take before it starts another: 3 GB held 2.3 M functions, and partitions of 2.6 M (a corpus with
+# fewer copies, 2026-11-28) were two segments, whose term dictionaries a search under a memory cap
+# waited on (p95 113 -> 170 ms at 1.1 GB). This is the most tantivy allows a thread. More, smaller
+# partitions would fit too, but cost CPU: 16 took 38% more a search than 13.
+LEXICAL_HEAP = (4 << 30) - (1 << 20)
 SOURCES = """
 CREATE TABLE repos (
     id INTEGER PRIMARY KEY,  -- corpus order
@@ -93,9 +98,17 @@ CREATE TABLE files (
     conflict INTEGER NOT NULL,
     permissive INTEGER NOT NULL,
     shareable INTEGER NOT NULL,  -- whether the code may be shown (licenses.shareable)
-    choices TEXT NOT NULL,  -- JSON: the ways to comply, each a list of SPDX ids
-    evidence TEXT NOT NULL,  -- JSON
-    notices TEXT NOT NULL  -- JSON: copyright statements
+    choices INTEGER NOT NULL REFERENCES texts,  -- the ways to comply, each a list of SPDX ids
+    -- a file's own header is evidence without a path: most files have one, and most files'
+    -- evidence was unique only for naming them
+    evidence INTEGER NOT NULL REFERENCES texts,
+    notices INTEGER NOT NULL REFERENCES texts  -- copyright statements
+);
+-- Each JSON value once: 4.66 M files had 3,383 distinct choices, 57,753 evidence and 161,306
+-- notices, and sources.sqlite went from 2,015 to 520 MB.
+CREATE TABLE texts (
+    id INTEGER PRIMARY KEY,
+    json TEXT NOT NULL
 );
 """
 RECORDS = """
@@ -271,6 +284,15 @@ def _route(
     pick = random.Random(0)
     file_id = routed = 0
     staged = 0
+    texts: dict[str, int] = {}
+
+    def text(value: Any) -> int:
+        key = json.dumps(value)
+        if key not in texts:
+            texts[key] = len(texts) + 1
+            db.execute("INSERT INTO texts VALUES (?, ?)", (texts[key], key))
+        return texts[key]
+
     left_out: Counter[str] = Counter()
     for repo_id, repo in enumerate(repos, 1):
         staged_path = stage.path(staging, repo)
@@ -316,9 +338,9 @@ def _route(
                         f["conflict"],
                         permissive(expression),
                         shareable(expression),
-                        json.dumps(ways),
-                        json.dumps(f["evidence"]),
-                        json.dumps(f["notices"]),
+                        text(ways),
+                        text([_relative(e, f["path"]) for e in f["evidence"]]),
+                        text(f["notices"]),
                     ),
                 )
                 units: dict[int, list[tuple[Any, ...]]] = {}
@@ -361,6 +383,11 @@ def _route(
         (out / "code.zdict").write_bytes(dictionary)
     counts = {"repos": staged, "skipped": skipped, "files": dict(kinds), "locations": routed}
     return counts | {"removed": dict(left_out)}, sizes
+
+
+def _relative(evidence: dict[str, str], path: str) -> dict[str, str]:
+    """Evidence without its path when it is the file's own (search.py puts it back)."""
+    return {k: v for k, v in evidence.items() if not (k == "path" and v == path)}
 
 
 @dataclass(frozen=True)
@@ -472,6 +499,8 @@ def _reduce(
     db.close()
     writer.commit()
     writer.wait_merging_threads()
+    lexical.reload()
+    counts["lexical_segments"] = lexical.searcher().num_segments  # one, unless LEXICAL_HEAP ran out
     # tantivy writes these for their owner alone, and opens its lock to read an index too: a
     # server under another user (the container image's) reads the index and takes the lock only
     for name in ("meta.json", ".managed.json"):
