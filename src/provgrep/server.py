@@ -286,10 +286,13 @@ def app(
         return JSONResponse({"page": query["page"], "page_size": PAGE_SIZE, **asdict(found)})
 
     def api_snippet(request: Request) -> JSONResponse:
-        wanted = request.query_params.get("copies", str(COPIES))
-        if not wanted.isdigit():
+        try:
+            copies = int(request.query_params.get("copies", COPIES))
+        except ValueError:  # str.isdigit is no guard: "²" is a digit that int() refuses
+            copies = -1
+        if copies < 0:
             return JSONResponse({"error": "copies is a number"}, status_code=400)
-        found = index.snippet(request.path_params["id"], int(wanted))
+        found = index.snippet(request.path_params["id"], copies)
         if found is None:
             return JSONResponse({"error": "no such snippet"}, status_code=404)
         return JSONResponse(asdict(found))
