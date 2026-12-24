@@ -30,9 +30,11 @@ Collections (lists of links, books, interview practice) and repositories with al
 left out for the next one, and so are copies of more-starred repositories.
 
 Licenses were checked against what Debian's maintainers record for 300 Python packages. Of the
-15,555 files a permissive filter would show, Debian records 74 under a license that is not
+about 15,500 files a permissive filter would show, Debian records 74 under a license that is not
 permissive; read by hand, Debian's record is stale or coarse for all 74, and provgrep is wrong for
-none.
+none. That is a measurement on free software, the only kind Debian's main section takes. It does
+not cover source-available code or permissive licenses with conditions added, and provgrep has
+called some of that code permissive when it was not. How often has not been measured.
 
 Search is measured on four suites of questions, where a result is an answer when its code makes
 the calls a right answer makes. Counting only code under a permissive license:
