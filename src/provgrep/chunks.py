@@ -444,7 +444,7 @@ _TEST_DIRS = frozenset(
     {"test", "tests", "testing", "unittests", "__tests__", "spec", "testdata"}
     | {"fixtures", "__fixtures__", "__mocks__"}
 )
-_VENDORED_DIRS = frozenset(
+VENDORED_DIRS = frozenset(
     {
         "vendor",
         "vendored",
@@ -511,7 +511,7 @@ def kind(rel: PurePosixPath, text: str, language: str) -> str:
         return "generated"  # minified: lines of hundreds of characters on average
     if len(text) > 16384 and _data(text):
         return "generated"  # a font, an image, a certificate store as numbers
-    if dirs & _VENDORED_DIRS:
+    if dirs & VENDORED_DIRS:
         return "vendored"
     return "code"
 

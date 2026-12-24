@@ -10,6 +10,11 @@ manifest. The level says how much of it agrees:
   file, because it holds the text rather than a name.
 - X: nothing. All rights reserved until shown otherwise.
 
+What the evidence leaves unclear is never permissive. A license file that adds terms of its own to
+a permissive license gets `AND LicenseRef-scancode-unknown`; so does the code it puts under terms
+kept elsewhere (`ee/`). A permissive manifest does not lift the copyleft or commercial license of
+the repository around it: `npm init` writes `ISC` unasked. The two are then ANDed.
+
 Licenses are as detected, never concluded: a label is what the evidence says, not legal advice.
 
 Notices go with the license: the copyright statements in the file's header, or else in the license
@@ -24,7 +29,7 @@ from collections.abc import Callable, Iterable
 from dataclasses import dataclass, replace
 from functools import cache, lru_cache
 from pathlib import Path, PurePosixPath
-from typing import Any
+from typing import Any, NamedTuple
 
 from cluecode.copyrights import detect_copyrights_from_lines
 from license_expression import LicenseWithExceptionSymbol, Licensing, get_spdx_licensing
@@ -32,6 +37,7 @@ from licensedcode.cache import get_index, get_licenses_db
 from scancode.api import get_licenses, get_package_data
 
 from provgrep import read_text, without_emails
+from provgrep.chunks import VENDORED_DIRS
 
 _HASH = ("#",)
 _SLASH = ("//",)
@@ -94,11 +100,52 @@ _HINT = re.compile(
     r"|redistribution and use|general public|public domain",
     re.IGNORECASE,
 )
+_COPYRIGHT = re.compile(r"copyright|\(c\)|©", re.IGNORECASE)
 _GNU_VERSION = re.compile(r"-(only|or-later)$")
 _MAX_SCAN = 1 << 20  # larger files are generated or minified, and slow to scan
 PERMISSIVE_CATEGORIES = frozenset({"Permissive", "Public Domain"})
 # Licenses that let code be copied and passed on, with conditions or without.
 SHAREABLE_CATEGORIES = PERMISSIVE_CATEGORIES | {"Copyleft", "Copyleft Limited", "Free Restricted"}
+
+UNKNOWN = "LicenseRef-scancode-unknown"  # terms that no license ScanCode knows explains
+# Wording that forbids or demands something, or sells a license. It is looked for only in what is
+# left of a license file without the licenses recognized in it: most of what is left elsewhere is
+# names, titles and lists of bundled code.
+_CONDITION = re.compile(
+    r"\b(?:may|must) not\b|\bmay only\b|\bmust (?:be|include|acknowledge|retain|obtain)\b"
+    r"|\bcannot (?:use|copy|modify|(?:re)?distribute)|\bprohibited\b|not (?:permit|allow)"
+    r"|no (?:licen[cs]e|permission|rights?) (?:is|are) (?:\w+ )?granted"
+    r"|commercial (?:licen[cs]e|agreement|use)\b|(?:not for|non-?)(?: any)? ?commercial"
+    r"|personal (?:use|benefit)|enterprise (?:edition|licen[cs]e)|proprietary|source.available"
+    r"|commons clause|(?:additional|special) (?:conditions|terms)"
+    r"|(?:additional|following) restrictions|不得|必须|禁止|商业|商用",
+    re.IGNORECASE,
+)
+_WORD = re.compile(r"[\u3040-\u30ff\u4e00-\u9fff]|\w+")  # each character, in Chinese and Japanese
+_MAX_LEFT = 20  # words left of a license file that are not terms of its own, whatever they say
+_BLOCK = re.compile(r"\n\s*\n|\n(?=\s*(?:[-*+•]|\d+[.)]|\(?[a-z][.)])\s)")  # paragraphs, list items
+# How an open-core license file puts a directory under other terms.
+_OTHER_TERMS = re.compile(
+    r"licen[cs]e (defined|located|found) in|content that resides under|enterprise|commercial"
+    r"|proprietary licen|source.available|polyform|business source|not licen[cs]ed under"
+    r"|all rights reserved",
+    re.IGNORECASE,
+)
+_OUTSIDE = re.compile(r"\b(outside|except|exception|other than)\b", re.IGNORECASE)
+# The rest of the list such files copy from one another. ScanCode reads a commercial license in it.
+_TEMPLATE = re.compile(
+    r"\W*(portions of [^.]* licen[cs]ed as follows"
+    r"|all third.party components incorporated|content outside of the above)",
+    re.IGNORECASE,
+)
+_URL = re.compile(
+    r"https?://(?:github\.com/[^/\s]+/[^/\s]+/tree/[^/\s]+(/[^\s)\]>\"']+))?[^\s)\]>\"']*"
+)
+# "packages/backend", the "wl" directory, src/pro/, /ee; but not and/or.
+_DIRECTORY = re.compile(
+    r"""["'`“\u2018]([\w.@*-]*/[\w.@*/-]*|[\w.@-]+(?=["'`”\u2019]\s+(?:director|folder)))["'`”\u2019]"""
+    r"""|(?<![\w.@*/-])((?:[\w.@*-]+/)+(?![\w.@*-])|/[\w.@*/-]+)"""
+)
 
 
 @dataclass(frozen=True)
@@ -123,6 +170,15 @@ class _Scope:
     expression: str
     evidence: tuple[Evidence, ...]
     notices: tuple[str, ...] = ()
+    reserved: tuple[str, ...] = ()  # directories under it that its license files exclude
+
+
+class _Read(NamedTuple):
+    """What a license file or a manifest says."""
+
+    expression: str | None
+    notices: tuple[str, ...] = ()
+    reserved: tuple[str, ...] = ()
 
 
 @cache
@@ -286,22 +342,51 @@ def _pointer_or_cla(node: Any) -> bool:
 Lines = tuple[tuple[int, int], ...]
 
 
+class _Detected(NamedTuple):
+    expression: str | None
+    texts: Lines  # matched as the whole text of a license
+    explained: frozenset[int]  # lines whose words are those of a license
+
+
 @lru_cache(maxsize=1 << 16)
-def _detect(text: str, approximate: bool = True) -> tuple[str | None, Lines]:
-    """What ScanCode detects in a text, and the lines it matched as the whole text of a license.
+def _detect(text: str, approximate: bool = True) -> _Detected:
+    """What ScanCode detects in a text, and the lines it matched.
     Headers repeat across a project's files, and license texts across projects, so each distinct
     text is matched once per process. Without `approximate`, only exact matches of license
     texts, notices and SPDX ids."""
     # Below 50 are fragments of longer notices: 12% of an EUPL notice matched in an MIT header.
-    found = get_licenses(None, query_string=text, min_score=50, approximate=approximate)
-    detections = found["license_detections"]
-    whole = tuple(
-        (m["start_line"], m["end_line"])
-        for d in detections
-        for m in d["matches"]
-        if m["rule_identifier"] in _license_texts()
+    found = get_licenses(
+        None,
+        query_string=text,
+        min_score=50,
+        approximate=approximate,
+        include_text=True,
+        license_text_diagnostics=True,
     )
-    return _combine(d["license_expression_spdx"] for d in detections), whole
+    detections = found["license_detections"]
+    matches = [m for d in detections for m in d["matches"]]
+    return _Detected(
+        _combine(d["license_expression_spdx"] for d in detections),
+        tuple(
+            (m["start_line"], m["end_line"])
+            for m in matches
+            if m["rule_identifier"] in _license_texts()
+        ),
+        frozenset(
+            n
+            for m in matches
+            if _combine([m["license_expression_spdx"]])  # not a pointer
+            for n, line in enumerate(m["matched_text_diagnostics"].splitlines(), m["start_line"])
+            if _mostly_matched(line)
+        ),
+    )
+
+
+def _mostly_matched(line: str) -> bool:
+    """Whether most words of a line are the license's: ScanCode puts the others in brackets. A
+    match goes from its first word to its last, over any clause put in between."""
+    words: list[str] = re.findall(r"\[[^\[\]\s]+\]|\w+", line)
+    return 2 * sum(w.startswith("[") for w in words) <= len(words)
 
 
 @cache
@@ -336,23 +421,60 @@ def _header(path: Path, rel: PurePosixPath) -> tuple[Evidence | None, tuple[str,
         return None, ()
     # Approximate matching costs ~0.5 s a header with prose beside its notice; it is kept for
     # notices that no exact match finds, edited ones.
-    expression, texts = _detect(header, approximate=False)
-    if not expression:
-        expression, texts = _detect(header)
-    own = Evidence("header", rel.as_posix(), expression) if expression else None
-    return own, _copyrights(header, texts)
+    found = _detect(header, approximate=False)
+    if not found.expression:
+        found = _detect(header)
+    own = Evidence("header", rel.as_posix(), found.expression) if found.expression else None
+    return own, _copyrights(header, found.texts)
 
 
-def _license_file(path: Path) -> tuple[str | None, tuple[str, ...]]:
+def _license_file(path: Path) -> _Read:
     if path.stat().st_size > _MAX_SCAN:
-        return None, ()
-    text = read_text(path)
-    expression, texts = _detect(text)
-    return expression, _copyrights(text, texts)
+        return _Read(None)
+    return _license_text(read_text(path))
 
 
-def _declared(path: Path) -> tuple[str | None, tuple[str, ...]]:
-    return _declared_expression(path), ()
+@lru_cache(maxsize=1 << 16)
+def _license_text(text: str) -> _Read:
+    reserved, rest = _reserved(text)
+    found = _detect(rest)
+    if reserved and found.expression and not permissive(found.expression):
+        reserved, rest, found = (), text, _detect(text)
+    expression = found.expression
+    if not expression or permissive(expression):
+        # Conditions added to a permissive license ("a modified version of the Apache License"),
+        # or terms of its own.
+        left = " ".join(
+            line.strip()
+            for n, line in enumerate(rest.splitlines(), 1)
+            if n not in found.explained and not _COPYRIGHT.search(line)
+        )
+        if len(_WORD.findall(left)) > _MAX_LEFT and _CONDITION.search(left):
+            expression = _combine([expression or UNKNOWN, UNKNOWN])
+    if reserved and not expression:
+        expression = UNKNOWN  # so that what it sets apart is not lost with it
+    return _Read(expression, _copyrights(rest, found.texts), reserved)
+
+
+def _reserved(text: str) -> tuple[tuple[str, ...], str]:
+    """The directories a license file puts under other terms (`All content that resides under the
+    "ee/" directory is licensed under the license defined in "ee/LICENSE"`), and the rest of it."""
+    reserved: list[str] = []
+    rest = []
+    for block in _BLOCK.split(text):
+        directories = []
+        if _OTHER_TERMS.search(block) and not _OUTSIDE.search(block):
+            named = _DIRECTORY.findall(_URL.sub(r" \1 ", block))
+            paths = ("".join(groups).split("*")[0].strip("/") for groups in named)
+            directories = [p for p in paths if p and "licen" not in PurePosixPath(p).name.lower()]
+        reserved.extend(directories)
+        if not directories and not _TEMPLATE.match(block):
+            rest.append(block)
+    return tuple(dict.fromkeys(reserved)), "\n\n".join(rest) if reserved else text
+
+
+def _declared(path: Path) -> _Read:
+    return _Read(_declared_expression(path))
 
 
 def _declared_expression(path: Path) -> str | None:
@@ -381,29 +503,44 @@ def _scopes(
     root: Path,
     files: list[PurePosixPath],
     kind: str,
-    detect: Callable[[Path], tuple[str | None, tuple[str, ...]]],
+    read: Callable[[Path], _Read],
 ) -> dict[PurePosixPath, _Scope]:
     """One scope per directory: the AND of what its files name, with each file as evidence, and
     their copyright statements."""
     found: dict[PurePosixPath, list[Evidence]] = {}
     notices: dict[PurePosixPath, list[str]] = {}
+    reserved: dict[PurePosixPath, list[str]] = {}
     for rel in files:
-        expression, statements = detect(root / rel)
-        if expression:
-            found.setdefault(rel.parent, []).append(Evidence(kind, rel.as_posix(), expression))
-            notices.setdefault(rel.parent, []).extend(statements)
+        said = read(root / rel)
+        if said.expression:
+            evidence = Evidence(kind, rel.as_posix(), said.expression)
+            found.setdefault(rel.parent, []).append(evidence)
+            notices.setdefault(rel.parent, []).extend(said.notices)
+            reserved.setdefault(rel.parent, []).extend(said.reserved)
     scopes = {}
-    for directory, evidence in found.items():
-        expression = _combine(e.expression for e in evidence)
+    for directory, sources in found.items():
+        expressions = [e.expression for e in sources]
+        if reserved[directory]:
+            # LICENSE_PROPRIETARY beside the LICENSE: the terms of the directories set apart.
+            expressions = [e for e in expressions if shareable(e)] or expressions
+        expression = _combine(expressions)
         if expression:
             depth = 0 if directory == PurePosixPath(".") else len(directory.parts)
             statements = tuple(dict.fromkeys(notices[directory]))
-            scopes[directory] = _Scope(depth, expression, tuple(evidence), statements)
+            apart = tuple(dict.fromkeys(reserved[directory]))
+            scopes[directory] = _Scope(depth, expression, tuple(sources), statements, apart)
     return scopes
 
 
 def _nearest(rel: PurePosixPath, scopes: dict[PurePosixPath, _Scope]) -> _Scope | None:
-    return next((scopes[p] for p in rel.parents if p in scopes), None)
+    directory = next((p for p in rel.parents if p in scopes), None)
+    if directory is None:
+        return None
+    scope = scopes[directory]
+    below = f"/{rel.relative_to(directory).as_posix()}/"
+    if any(f"/{name}/" in below for name in scope.reserved):
+        return replace(scope, expression=UNKNOWN)
+    return scope
 
 
 def _resolve(
@@ -422,11 +559,43 @@ def _resolve(
             # `LGPL-2.1-or-later`: only the manifest can say how the licenses combine, or that a
             # later version may be chosen.
             return Resolution(manifest.expression, "B", evidence, False)
+        if license_file.depth <= manifest.depth and _unclear(license_file, manifest):
+            both = _combine([manifest.expression, license_file.expression])
+            return Resolution(both, "C", evidence, True)
         winner = manifest if manifest.depth > license_file.depth else license_file
         return Resolution(winner.expression, "C", evidence, True)
     if scopes:
         return Resolution(scopes[0].expression, "C", evidence, False)
     return Resolution(None, "X", (), False)
+
+
+def _unclear(license_file: _Scope, manifest: _Scope) -> bool:
+    """Whether the one that would win is permissive only because the other is not heard."""
+    if manifest.depth == license_file.depth:
+        # Words of a manifest that name no license (`UNLICENSED`, "see LICENSE") say nothing
+        # against the license file beside it.
+        against = _of(manifest.expression) - PERMISSIVE_CATEGORIES - {"Unstated License"}
+        return (
+            permissive(license_file.expression)
+            and not permissive(manifest.expression)
+            and bool(against)
+        )
+    if not permissive(manifest.expression) or permissive(license_file.expression):
+        return False
+    below = PurePosixPath(manifest.evidence[0].path).parts[license_file.depth :]
+    if VENDORED_DIRS.intersection(below):
+        return False  # another project's package, under the license it came with
+    # A repository of several free licenses, each with its text at the root, whose packages say
+    # which is theirs.
+    around = set(licensing().license_keys(license_file.expression))
+    vouched = around.issuperset(licensing().license_keys(manifest.expression))
+    free = _of(license_file.expression) <= SHAREABLE_CATEGORIES | {"Unstated License"}
+    return not (vouched and free and UNKNOWN not in around)
+
+
+def _of(expression: str) -> set[str | None]:
+    """The categories of the licenses in an expression."""
+    return {_categories().get(key.lower()) for key in licensing().license_keys(expression)}
 
 
 def _same(a: str, b: str) -> bool:
