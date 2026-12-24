@@ -53,7 +53,7 @@ import tantivy
 
 from provgrep import github, search, source_commit, stage
 from provgrep.fetch import cache_dir, sha256_of
-from provgrep.licenses import choices, permissive, shareable
+from provgrep.licenses import RULES, choices, permissive, shareable
 
 # Repositories a staging worker stages before a new one takes its place. A worker keeps the
 # memory of the largest repository it has staged (the allocator rarely gives it back): twelve that
@@ -163,6 +163,7 @@ def build(
         "built": datetime.now(UTC).strftime("%Y-%m-%dT%H:%M:%SZ"),
         "commit": commit,
         "stage_key": staging.name,
+        "license_rules": RULES,
         "versions": {name: version(name) for name in (*stage.TOOLS, "tantivy")},
         "counts": counts,
         "failed": failed,

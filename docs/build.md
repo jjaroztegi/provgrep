@@ -11,8 +11,8 @@ index directory that `provgrep serve`, `search` and `mcp` read and never write.
   `code.zst` and `code.npy` (their code, 16 functions to a zstd frame, compressed with
   `code.zdict`) and `lexical/` (the search index over them, in one segment). With embeddings,
   also `vectors.npy`.
-- `manifest.json`: the corpus, code and tool versions it was built from, its counts, and what
-  was left out and why.
+- `manifest.json`: the corpus, code and tool versions it was built from, the version of the license
+  rules (`license_rules`), its counts, and what was left out and why.
 
 A function goes to a partition by the hash of its code, so all its copies are in the same one.
 Each partition dedups, picks the copy to show and counts copies on its own, and the partitions are
