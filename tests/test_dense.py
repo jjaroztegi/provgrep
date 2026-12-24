@@ -31,7 +31,7 @@ def test_embeddings_order_results_and_outlive_a_rebuild(
     monkeypatch.setattr(dense, "Encoder", Words)
     monkeypatch.setenv("PROVGREP_CACHE", str(tmp_path / "cache"))
     manifest = index.path / "manifest.json"
-    manifest.write_text(json.dumps({"built": "first"}))
+    manifest.write_text(json.dumps({"built": "first", "license_rules": 2}))
     assert dense.embed(index.path, gpu=False)["new"] == 4
     vectors = np.load(index.path / "partitions" / "0" / "vectors.npy")
     assert vectors.shape == (5, dense.KEPT)  # row n is snippet n; 0 is none
@@ -44,7 +44,8 @@ def test_embeddings_order_results_and_outlive_a_rebuild(
     assert 0 < first.score <= 1  # a cosine, not BM25
     del ordered  # it maps vectors.npy, which Windows would not let the next run replace
 
-    manifest.write_text(json.dumps({"built": "second"}))  # a rebuild of the same code...
+    # A rebuild of the same code...
+    manifest.write_text(json.dumps({"built": "second", "license_rules": 2}))
     (index.path / "partitions" / "0" / "vectors.npy").unlink()  # ...has no vectors yet
     with pytest.raises(ValueError, match="run provgrep embed"):  # and these are not for it
         search.Index(index.path)

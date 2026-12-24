@@ -41,7 +41,7 @@ import numpy as np
 import tantivy
 from tantivy import Occur, Query
 
-from provgrep import compatibility, dense
+from provgrep import compatibility, corrections, dense
 from provgrep.compatibility import Verdict
 
 FIELDS = {"symbol": 2.0, "doc": 2.0, "path": 1.0, "code": 1.0}
@@ -283,6 +283,15 @@ class Index:
         # its segment's first one plus its address there, with no read of the document.
         self._firsts = [_firsts(n, s) for n, s in enumerate(self._searchers)]
         self._schema = schema()
+        self._corrections, corrected = corrections.load(path)
+        self._corrected = self._where_corrected()
+        found = sum(
+            s.search(q, 1).count  # type: ignore[attr-defined]  # not in its stubs
+            for s in self._searchers
+            for q in self._corrected.values()
+        )
+        if found != corrected:
+            raise ValueError(f"corrections.json is for {corrected} functions, not {found}")
         self._documents = sum(searcher.num_docs for searcher in self._searchers)
         # Documents with a term, by field and term: each count is a lookup in every partition's
         # term dictionary, and a query is typed a word at a time, each search the words before.
@@ -361,8 +370,20 @@ class Index:
         if project is not None:
             fits = self._fits(project)
             filters.append(Query.term_set_query(self._schema, "license", fits))
+        # What corrections.py puts right passes no license filter, and is at another level than the
+        # index says.
+        wrong = list(self._corrected.values())
         if levels:
             filters.append(self._any("level", levels))
+            if licenses == "any" and project is None:
+                right = [q for level, q in self._corrected.items() if level in levels]
+                wrong = [q for level, q in self._corrected.items() if level not in levels]
+                filters[-1] = Query.boolean_query(
+                    [(Occur.Should, q) for q in (filters[-1], *right)]
+                )
+        elif licenses == "any" and project is None:
+            wrong = []
+        clauses += [(Occur.MustNot, q) for q in wrong]
         clauses += [(Occur.Must, Query.const_score_query(f, 0.0)) for f in filters]
         combined = Query.boolean_query(clauses)
         vectors = self.vectors if text is not None else None  # nothing to order by without words
@@ -488,7 +509,69 @@ class Index:
                 f" JOIN repos r ON r.id = f.repo WHERE f.id IN ({','.join('?' * len(listed))})",
                 listed,
             ).fetchall()
-        return {row[0]: (*row[1:], self._texts) for row in rows}
+        return {row[0]: self._put_right((*row[1:], self._texts)) for row in rows}
+
+    def _put_right(self, file: tuple[Any, ...]) -> tuple[Any, ...]:
+        """A file's row with its license as corrections.py has it."""
+        repo, _, _, path, _, expression, _, _, _, level = file[:10]
+        c = self._correction(repo, path, expression, level)
+        if c is None:
+            return file
+        kept = [e for e in json.loads(file[11]) if e["kind"] != "license_file"]
+        first = [e for e in kept if e["kind"] == "header"]
+        evidence = [*first, *c.evidence, *(e for e in kept if e not in first)]
+        license = (c.expression, json.dumps(c.choices), 0, c.shareable, c.level, c.conflict)
+        notices = file[12] if c.notices is None else json.dumps(c.notices)
+        return (*file[:5], *license, json.dumps(evidence), notices, *file[13:])
+
+    def _correction(
+        self, repo: str, path: str, expression: str | None, level: str
+    ) -> corrections.Correction | None:
+        return next(
+            (c for c in self._corrections.get(repo, ()) if c.covers(path, expression, level)), None
+        )
+
+    def _where_corrected(self) -> dict[str, Query]:
+        """The documents that corrections.py puts right, by the level it puts them at. They are
+        found by words of their path, so a few others with the same license are too."""
+        found: dict[str, dict[str, set[tuple[tuple[str, ...], tuple[str, ...]]]]] = {}
+        for c in itertools.chain.from_iterable(self._corrections.values()):
+            stored = found.setdefault(c.level, {}).setdefault(c.was[1], set())
+            stored.add((tuple(c.words), tuple(c.terms)))
+        queries = {}
+        for level, by_stored in found.items():
+            clauses = []
+            for was, files in by_stored.items():
+                # Most have a word of their own: one look for them all.
+                own = [words[0] for words, terms in files if len(words) == 1 and not terms]
+                paths = [Query.term_set_query(self._schema, "path", own)] if own else []
+                for words, terms in files:
+                    if len(words) > 1 or terms:
+                        both = [self._all("path", words), self._all("license", terms)]
+                        need = [(Occur.Must, q) for q in both[: 2 if terms else 1]]
+                        paths.append(Query.boolean_query(need))
+                must = [
+                    Query.term_query(self._schema, "permissive", 1),
+                    Query.term_query(self._schema, "level", was),
+                    Query.boolean_query([(Occur.Should, q) for q in paths]),
+                ]
+                clauses.append((Occur.Should, Query.boolean_query([(Occur.Must, q) for q in must])))
+            queries[level] = Query.const_score_query(Query.boolean_query(clauses), 0.0)
+        return queries
+
+    def _licenses(self, n: int, snippet: int) -> int:
+        """How many licenses the copies of a snippet have, as corrections.py has them."""
+        ids = self._read(n, "SELECT DISTINCT file FROM locations WHERE snippet = ?", (snippet,))
+        with self._sources_lock:
+            files = self._sources.execute(
+                "SELECT r.name, f.path, f.license, f.level FROM files f JOIN repos r ON"
+                f" r.id = f.repo WHERE f.id IN ({','.join('?' * len(ids))})",
+                [id for (id,) in ids],
+            ).fetchall()
+        corrected = (self._correction(*file) for file in files)
+        return len(
+            {c.expression if c else file[2] for c, file in zip(corrected, files, strict=True)}
+        )
 
     def _rows(self, snippets: list[tuple[int, int]]) -> dict[tuple[int, int], tuple[Any, ...]]:
         """The rows of snippets, by (partition, id): its location's file row, the location, and
@@ -507,6 +590,11 @@ class Index:
             )
             found += [(n, row, code[row[4]]) for row in rows]
         files = self._files({row[0] for _, row, _ in found})
+        if self._corrections:
+            found = [
+                (n, (*row[:9], self._licenses(n, row[4])) if row[7] > 1 else row, code)
+                for n, row, code in found
+            ]
         return {
             (n, row[4]): (files[row[0]], *row[1:4], *row[5:7], code, *row[7:])
             for n, row, code in found

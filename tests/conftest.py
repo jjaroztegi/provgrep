@@ -88,5 +88,7 @@ def index(tmp_path: Path) -> search.Index:
     counts = build.write(repos, staging, out, jobs=1)
     assert counts["snippets"] == 4
     assert counts["snippets_whose_copies_differ_in_license"] == 1
-    (out / "manifest.json").write_text(json.dumps({"built": "test", "counts": counts}))
+    (out / "manifest.json").write_text(
+        json.dumps({"built": "test", "license_rules": 2, "counts": counts})
+    )
     return search.Index(out)
