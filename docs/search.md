@@ -27,10 +27,11 @@ disagreement and leaves it there.
   level A, B or C. Against Debian's records, level C was as reliable as A: provgrep was wrong for
   none of the files at any level ([results](results.md#licenses-against-debians-records)).
 - `any`: no filter. Code is still shown only under a license that lets it be shared (permissive,
-  copyleft, public domain). With no license found, or only proprietary, source-available or
-  unknown terms, the result is a link. A shareable license beside other terms is enough, since GPL
-  headers also match "commercial" or "proprietary" wording, and the whole expression is shown
-  either way.
+  copyleft, public domain): every license an `AND` asks for, or one choice of an `OR`. With no
+  license found, or with proprietary, source-available or unknown terms beside a free license, the
+  result is a link. A warranty disclaimer, a patent grant or an exception beside a license changes
+  nothing. ScanCode also reads "commercial" and "proprietary" terms in some notices of dually
+  licensed code under the GPL, and that code is linked to, not shown.
 - A list of SPDX ids, such as `MIT,BSD-3-Clause,GPL-2.0-or-later`: the copy shown passes when one
   way to comply with its license needs only those ids. `MIT OR GPL-3.0-only` passes for `MIT`;
   `MIT AND GPL-3.0-only` does not. Ids are compared as written, so `GPL-2.0-only` and
@@ -55,11 +56,14 @@ The levels say where a license comes from: A, the file's own header; B, a licens
 manifest that agree; C, one of them, or the deeper of two that disagree; X, nothing.
 
 `LicenseRef-scancode-unknown` in a license means there are terms nobody has named: conditions added
-to a permissive license, or a directory the license file puts under other terms. Read the evidence;
-no permissive filter passes it. Nor does one pass a package whose manifest names a permissive
-license inside a repository under the GPL or a commercial license, unless the package is vendored or
-the repository has the text of that license too: `npm init` writes `ISC` unasked. Such a package
-shows both licenses.
+to a permissive license, or a directory the license file puts under other terms (a "reserved
+directory" in the evidence). No permissive filter passes it, and the code is a link. Nor does a
+permissive filter pass a package whose manifest names a permissive license inside a repository
+under the GPL or a commercial license, unless the package is vendored or the repository has the
+text of that license too: `npm init` writes `ISC` unasked. Such a package shows both licenses.
+
+Added conditions are recognized by their wording, in English and by a few words of Chinese and
+Spanish, and only in license files, headers and manifests: what a README says is not read.
 
 ## Notices
 

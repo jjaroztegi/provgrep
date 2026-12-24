@@ -30,7 +30,7 @@ the same build code before #54's last fix, which is in search only.
 `provgrep evaluate licenses` compares the license provgrep gives each code file with the one
 Debian's maintainers record in `debian/copyright`. It covers 300 Python source packages with their
 upstream on GitHub: 19,588 code files, Debian snapshot 20261024T000000Z, about 630 MB of downloads,
-measured with the code of c2f2cf7.
+measured with the code of 3f8588e.
 Debian's license names are mapped to SPDX ids by a table of provgrep's own, so the two sides do not
 share a detector's mistakes, and a name the table does not know leaves its file out.
 
