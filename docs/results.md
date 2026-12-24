@@ -29,16 +29,24 @@ the same build code before #54's last fix, which is in search only.
 
 `provgrep evaluate licenses` compares the license provgrep gives each code file with the one
 Debian's maintainers record in `debian/copyright`. It covers 300 Python source packages with their
-upstream on GitHub: 19,534 code files, Debian snapshot 20261024T000000Z, about 630 MB of downloads,
-measured with the code of 568f998.
+upstream on GitHub: 19,588 code files, Debian snapshot 20261024T000000Z, about 630 MB of downloads,
+measured with the code of c2f2cf7.
 Debian's license names are mapped to SPDX ids by a table of provgrep's own, so the two sides do not
 share a detector's mistakes, and a name the table does not know leaves its file out.
 
-A permissive filter would show 15,555 of the files. Debian does not record 74 of those as
+A permissive filter would show 15,441 of the files. Debian does not record 74 of those as
 permissive, and each of the 74 was read by hand: Debian's record is stale for 30 (upstream
 relicensed since) and coarse for 44 (the files carry their own notices). provgrep is wrong for
 none of them. Files where both sides agree were not read. The audit, with the reasons and sources
-for each file: [truth/debian-python-audit.json](../truth/debian-python-audit.json).
+for each file: [truth/debian-python-audit.json](../truth/debian-python-audit.json). The filter
+leaves out 216 files that Debian records as permissive, 113 of them python-mhctools, whose
+manifest asks for the LGPL and CC-BY-4.0 beside Apache-2.0.
+
+Debian's main section takes only free software, so this set cannot say how provgrep does on
+source-available code: conditions added to a permissive license (Dify), an `ee/` directory, a
+Business Source License. The code of 568f998 called some of it permissive, and the index above was
+made with it. The resolver now answers that such terms are unclear, which no permissive filter
+passes; how often it still misses them has not been measured.
 
 ## Search
 

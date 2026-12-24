@@ -54,6 +54,13 @@ disagreement and leaves it there.
 The levels say where a license comes from: A, the file's own header; B, a license file and a
 manifest that agree; C, one of them, or the deeper of two that disagree; X, nothing.
 
+`LicenseRef-scancode-unknown` in a license means there are terms nobody has named: conditions added
+to a permissive license, or a directory the license file puts under other terms. Read the evidence;
+no permissive filter passes it. Nor does one pass a package whose manifest names a permissive
+license inside a repository under the GPL or a commercial license, unless the package is vendored or
+the repository has the text of that license too: `npm init` writes `ISC` unasked. Such a package
+shows both licenses.
+
 ## Notices
 
 Every result carries the copyright statements that go with it: the ones in the file's header, or
