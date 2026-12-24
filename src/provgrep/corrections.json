@@ -1,0 +1,1579 @@
+{
+ "stage_key": "4a0e48b16d9dca93",
+ "licenses": {
+  "(Apache-2.0 OR OSL-3.0) AND OSL-3.0": {"choices": [["OSL-3.0"]], "shareable": true},
+  "(MIT OR Apache-2.0) AND AGPL-3.0-only AND LGPL-2.0-or-later": {"choices": [["AGPL-3.0-only", "Apache-2.0", "LGPL-2.0-or-later"], ["AGPL-3.0-only", "LGPL-2.0-or-later", "MIT"]], "shareable": true},
+  "(MIT OR Apache-2.0) AND Apache-2.0 AND GPL-3.0-only": {"choices": [["Apache-2.0", "GPL-3.0-only"]], "shareable": true},
+  "(MIT OR Apache-2.0) AND BUSL-1.1 AND MIT AND LicenseRef-scancode-commercial-license": {"choices": [["BUSL-1.1", "LicenseRef-scancode-commercial-license", "MIT"]], "shareable": true},
+  "(MIT OR Apache-2.0) AND GPL-3.0-only": {"choices": [["Apache-2.0", "GPL-3.0-only"], ["GPL-3.0-only", "MIT"]], "shareable": true},
+  "(MIT OR Apache-2.0) AND GPL-3.0-only AND GPL-3.0-or-later": {"choices": [["Apache-2.0", "GPL-3.0-only", "GPL-3.0-or-later"], ["GPL-3.0-only", "GPL-3.0-or-later", "MIT"]], "shareable": true},
+  "(MIT OR Apache-2.0) AND LGPL-3.0-only": {"choices": [["Apache-2.0", "LGPL-3.0-only"], ["LGPL-3.0-only", "MIT"]], "shareable": true},
+  "(MIT OR Apache-2.0) AND LicenseRef-scancode-warranty-disclaimer AND LicenseRef-scancode-unknown": {"choices": [["Apache-2.0", "LicenseRef-scancode-unknown", "LicenseRef-scancode-warranty-disclaimer"], ["LicenseRef-scancode-unknown", "LicenseRef-scancode-warranty-disclaimer", "MIT"]], "shareable": true},
+  "(MIT OR Apache-2.0) AND MIT AND Apache-2.0": {"choices": [["Apache-2.0", "MIT"]], "shareable": true},
+  "(MIT OR Apache-2.0) AND MIT AND Apache-2.0 AND LicenseRef-scancode-unknown": {"choices": [["Apache-2.0", "LicenseRef-scancode-unknown", "MIT"]], "shareable": true},
+  "(MIT OR Apache-2.0) AND MPL-2.0": {"choices": [["Apache-2.0", "MPL-2.0"], ["MIT", "MPL-2.0"]], "shareable": true},
+  "(MIT OR Apache-2.0) AND SSPL-1.0 AND AGPL-3.0-only": {"choices": [["AGPL-3.0-only", "Apache-2.0", "SSPL-1.0"], ["AGPL-3.0-only", "MIT", "SSPL-1.0"]], "shareable": true},
+  "AGPL-3.0-or-later AND Apache-2.0": {"choices": [["AGPL-3.0-or-later", "Apache-2.0"]], "shareable": true},
+  "AGPL-3.0-or-later AND MIT": {"choices": [["AGPL-3.0-or-later", "MIT"]], "shareable": true},
+  "Apache-2.0": {"choices": [["Apache-2.0"]], "shareable": true},
+  "Apache-2.0 AND AGPL-3.0-only": {"choices": [["AGPL-3.0-only", "Apache-2.0"]], "shareable": true},
+  "Apache-2.0 AND AGPL-3.0-only AND AGPL-3.0-or-later AND LicenseRef-scancode-proprietary-license": {"choices": [["AGPL-3.0-only", "AGPL-3.0-or-later", "Apache-2.0", "LicenseRef-scancode-proprietary-license"]], "shareable": true},
+  "Apache-2.0 AND BSD-3-Clause": {"choices": [["Apache-2.0", "BSD-3-Clause"]], "shareable": true},
+  "Apache-2.0 AND BSD-3-Clause AND LicenseRef-scancode-unknown": {"choices": [["Apache-2.0", "BSD-3-Clause", "LicenseRef-scancode-unknown"]], "shareable": true},
+  "Apache-2.0 AND BUSL-1.1 AND LicenseRef-scancode-cockroachdb-use-grant-bsl-1.1 AND AGPL-3.0-only AND AGPL-3.0-or-later AND GPL-3.0-only WITH LicenseRef-scancode-gpl-generic-additional-terms": {"choices": [["AGPL-3.0-only", "AGPL-3.0-or-later", "Apache-2.0", "BUSL-1.1", "GPL-3.0-only WITH LicenseRef-scancode-gpl-generic-additional-terms", "LicenseRef-scancode-cockroachdb-use-grant-bsl-1.1"]], "shareable": true},
+  "Apache-2.0 AND GPL-2.0-or-later": {"choices": [["Apache-2.0", "GPL-2.0-or-later"]], "shareable": true},
+  "Apache-2.0 AND GPL-3.0-only": {"choices": [["Apache-2.0", "GPL-3.0-only"]], "shareable": true},
+  "Apache-2.0 AND LGPL-3.0-only": {"choices": [["Apache-2.0", "LGPL-3.0-only"]], "shareable": true},
+  "Apache-2.0 AND LicenseRef-scancode-commercial-license": {"choices": [["Apache-2.0", "LicenseRef-scancode-commercial-license"]], "shareable": true},
+  "Apache-2.0 AND LicenseRef-scancode-gtpl-v3": {"choices": [["Apache-2.0", "LicenseRef-scancode-gtpl-v3"]], "shareable": true},
+  "Apache-2.0 AND LicenseRef-scancode-gtpl-v3 AND LicenseRef-scancode-unknown": {"choices": [["Apache-2.0", "LicenseRef-scancode-gtpl-v3", "LicenseRef-scancode-unknown"]], "shareable": true},
+  "Apache-2.0 AND LicenseRef-scancode-proprietary-license": {"choices": [["Apache-2.0", "LicenseRef-scancode-proprietary-license"]], "shareable": true},
+  "Apache-2.0 AND LicenseRef-scancode-s-lab-1.0": {"choices": [["Apache-2.0", "LicenseRef-scancode-s-lab-1.0"]], "shareable": true},
+  "Apache-2.0 AND LicenseRef-scancode-sourcegraph-enterprise-2018": {"choices": [["Apache-2.0", "LicenseRef-scancode-sourcegraph-enterprise-2018"]], "shareable": true},
+  "Apache-2.0 AND LicenseRef-scancode-unknown": {"choices": [["Apache-2.0", "LicenseRef-scancode-unknown"]], "shareable": true},
+  "Apache-2.0 AND SUL-1.0 AND LicenseRef-scancode-proprietary-license": {"choices": [["Apache-2.0", "LicenseRef-scancode-proprietary-license", "SUL-1.0"]], "shareable": true},
+  "Apache-2.0 OR OSL-3.0": {"choices": [["Apache-2.0"], ["OSL-3.0"]], "shareable": true},
+  "BSD-2-Clause": {"choices": [["BSD-2-Clause"]], "shareable": true},
+  "BSD-2-Clause AND LGPL-2.1-only AND LicenseRef-scancode-generic-exception AND LGPL-2.1-or-later AND LGPL-2.0-or-later": {"choices": [["BSD-2-Clause", "LGPL-2.0-or-later", "LGPL-2.1-only", "LGPL-2.1-or-later", "LicenseRef-scancode-generic-exception"]], "shareable": true},
+  "BSD-2-Clause AND LicenseRef-scancode-unknown": {"choices": [["BSD-2-Clause", "LicenseRef-scancode-unknown"]], "shareable": true},
+  "BSD-3-Clause": {"choices": [["BSD-3-Clause"]], "shareable": true},
+  "BSD-3-Clause AND AGPL-3.0-only": {"choices": [["AGPL-3.0-only", "BSD-3-Clause"]], "shareable": true},
+  "BSD-3-Clause AND GPL-2.0-only AND LGPL-2.0-only": {"choices": [["BSD-3-Clause", "GPL-2.0-only", "LGPL-2.0-only"]], "shareable": true},
+  "BSD-3-Clause AND GPL-3.0-only AND LGPL-3.0-only AND LGPL-3.0-or-later AND CC-BY-SA-4.0": {"choices": [["BSD-3-Clause", "CC-BY-SA-4.0", "GPL-3.0-only", "LGPL-3.0-only", "LGPL-3.0-or-later"]], "shareable": true},
+  "BSD-3-Clause AND IJG AND Zlib": {"choices": [["BSD-3-Clause", "IJG", "Zlib"]], "shareable": true},
+  "BSD-3-Clause AND IJG AND Zlib AND LicenseRef-scancode-unknown": {"choices": [["BSD-3-Clause", "IJG", "LicenseRef-scancode-unknown", "Zlib"]], "shareable": true},
+  "BSD-3-Clause AND IJG AND Zlib AND libpng-2.0 AND BSD-2-Clause": {"choices": [["BSD-2-Clause", "BSD-3-Clause", "IJG", "Zlib", "libpng-2.0"]], "shareable": true},
+  "BSD-3-Clause AND IJG AND Zlib AND libpng-2.0 AND BSD-2-Clause AND LicenseRef-scancode-unknown": {"choices": [["BSD-2-Clause", "BSD-3-Clause", "IJG", "LicenseRef-scancode-unknown", "Zlib", "libpng-2.0"]], "shareable": true},
+  "BSD-3-Clause AND LicenseRef-scancode-other-permissive": {"choices": [["BSD-3-Clause", "LicenseRef-scancode-other-permissive"]], "shareable": true},
+  "BSD-3-Clause AND LicenseRef-scancode-other-permissive AND LicenseRef-scancode-unknown": {"choices": [["BSD-3-Clause", "LicenseRef-scancode-other-permissive", "LicenseRef-scancode-unknown"]], "shareable": true},
+  "BSD-3-Clause AND LicenseRef-scancode-unknown": {"choices": [["BSD-3-Clause", "LicenseRef-scancode-unknown"]], "shareable": true},
+  "BSD-3-Clause AND LicenseRef-scancode-unknown AND MIT": {"choices": [["BSD-3-Clause", "LicenseRef-scancode-unknown", "MIT"]], "shareable": true},
+  "BSD-3-Clause AND MIT": {"choices": [["BSD-3-Clause", "MIT"]], "shareable": true},
+  "BSD-3-Clause AND MIT AND AGPL-3.0-only": {"choices": [["AGPL-3.0-only", "BSD-3-Clause", "MIT"]], "shareable": true},
+  "BSD-3-Clause AND MIT AND LGPL-2.0-or-later AND LicenseRef-scancode-proprietary-license AND GPL-3.0-only": {"choices": [["BSD-3-Clause", "GPL-3.0-only", "LGPL-2.0-or-later", "LicenseRef-scancode-proprietary-license", "MIT"]], "shareable": true},
+  "BSD-3-Clause AND MIT-Wu": {"choices": [["BSD-3-Clause", "MIT-Wu"]], "shareable": true},
+  "BSD-3-Clause AND MIT-Wu AND LicenseRef-scancode-unknown": {"choices": [["BSD-3-Clause", "LicenseRef-scancode-unknown", "MIT-Wu"]], "shareable": true},
+  "BSD-3-Clause-Open-MPI AND mpich2": {"choices": [["BSD-3-Clause-Open-MPI", "mpich2"]], "shareable": true},
+  "BSD-3-Clause-Open-MPI AND mpich2 AND LicenseRef-scancode-unknown": {"choices": [["BSD-3-Clause-Open-MPI", "LicenseRef-scancode-unknown", "mpich2"]], "shareable": true},
+  "BSD-4.3TAHOE": {"choices": [["BSD-4.3TAHOE"]], "shareable": true},
+  "BSD-4.3TAHOE AND LicenseRef-scancode-unknown": {"choices": [["BSD-4.3TAHOE", "LicenseRef-scancode-unknown"]], "shareable": true},
+  "CC-BY-4.0": {"choices": [["CC-BY-4.0"]], "shareable": true},
+  "CC-BY-4.0 AND LicenseRef-scancode-proprietary-license": {"choices": [["CC-BY-4.0", "LicenseRef-scancode-proprietary-license"]], "shareable": true},
+  "GPL-3.0-only AND Apache-2.0": {"choices": [["Apache-2.0", "GPL-3.0-only"]], "shareable": true},
+  "GPL-3.0-only AND MIT": {"choices": [["GPL-3.0-only", "MIT"]], "shareable": true},
+  "IJG": {"choices": [["IJG"]], "shareable": true},
+  "IJG AND LicenseRef-scancode-unknown": {"choices": [["IJG", "LicenseRef-scancode-unknown"]], "shareable": true},
+  "ISC": {"choices": [["ISC"]], "shareable": true},
+  "ISC AND AGPL-3.0-only": {"choices": [["AGPL-3.0-only", "ISC"]], "shareable": true},
+  "ISC AND AGPL-3.0-only AND AGPL-3.0-or-later": {"choices": [["AGPL-3.0-only", "AGPL-3.0-or-later", "ISC"]], "shareable": true},
+  "ISC AND AGPL-3.0-only AND LicenseRef-scancode-clojure-exception-to-gpl-3.0": {"choices": [["AGPL-3.0-only", "ISC", "LicenseRef-scancode-clojure-exception-to-gpl-3.0"]], "shareable": true},
+  "ISC AND Apache-2.0 AND BSD-2-Clause AND GPL-2.0-only": {"choices": [["Apache-2.0", "BSD-2-Clause", "GPL-2.0-only", "ISC"]], "shareable": true},
+  "ISC AND Apache-2.0 AND LicenseRef-scancode-unknown": {"choices": [["Apache-2.0", "ISC", "LicenseRef-scancode-unknown"]], "shareable": true},
+  "ISC AND BUSL-1.1 AND LicenseRef-scancode-cockroachdb-use-grant-bsl-1.1 AND AGPL-3.0-only AND AGPL-3.0-or-later AND GPL-3.0-only WITH LicenseRef-scancode-gpl-generic-additional-terms": {"choices": [["AGPL-3.0-only", "AGPL-3.0-or-later", "BUSL-1.1", "GPL-3.0-only WITH LicenseRef-scancode-gpl-generic-additional-terms", "ISC", "LicenseRef-scancode-cockroachdb-use-grant-bsl-1.1"]], "shareable": true},
+  "ISC AND Elastic-2.0": {"choices": [["Elastic-2.0", "ISC"]], "shareable": true},
+  "ISC AND FSL-1.1-MIT": {"choices": [["FSL-1.1-MIT", "ISC"]], "shareable": true},
+  "ISC AND GPL-2.0-only": {"choices": [["GPL-2.0-only", "ISC"]], "shareable": true},
+  "ISC AND GPL-3.0-only": {"choices": [["GPL-3.0-only", "ISC"]], "shareable": true},
+  "ISC AND GPL-3.0-only AND Apache-2.0 AND GPL-3.0-or-later": {"choices": [["Apache-2.0", "GPL-3.0-only", "GPL-3.0-or-later", "ISC"]], "shareable": true},
+  "ISC AND GPL-3.0-only AND GPL-1.0-or-later": {"choices": [["GPL-1.0-or-later", "GPL-3.0-only", "ISC"]], "shareable": true},
+  "ISC AND LGPL-2.1-or-later AND LGPL-2.1-only AND BSD-2-Clause AND LicenseRef-scancode-proprietary-license AND BSD-3-Clause AND GPL-2.0-only": {"choices": [["BSD-2-Clause", "BSD-3-Clause", "GPL-2.0-only", "ISC", "LGPL-2.1-only", "LGPL-2.1-or-later", "LicenseRef-scancode-proprietary-license"]], "shareable": true},
+  "ISC AND LGPL-3.0-only": {"choices": [["ISC", "LGPL-3.0-only"]], "shareable": true},
+  "ISC AND LicenseRef-scancode-proprietary-license": {"choices": [["ISC", "LicenseRef-scancode-proprietary-license"]], "shareable": true},
+  "ISC AND MIT AND AGPL-3.0-only AND Apache-2.0 AND LicenseRef-scancode-generic-trademark AND LicenseRef-scancode-plural-20211124": {"choices": [["AGPL-3.0-only", "Apache-2.0", "ISC", "LicenseRef-scancode-generic-trademark", "LicenseRef-scancode-plural-20211124", "MIT"]], "shareable": true},
+  "ISC AND MIT AND LGPL-2.0-or-later AND LGPL-2.0-only AND BSD-3-Clause AND GPL-2.0-only AND Apache-2.0 AND LGPL-2.1-only AND BSD-2-Clause AND LLVM-exception": {"choices": [["Apache-2.0", "BSD-2-Clause", "BSD-3-Clause", "GPL-2.0-only", "ISC", "LGPL-2.0-only", "LGPL-2.0-or-later", "LGPL-2.1-only", "LLVM-exception", "MIT"]], "shareable": true},
+  "ISC AND MIT AND LicenseRef-scancode-unknown": {"choices": [["ISC", "LicenseRef-scancode-unknown", "MIT"]], "shareable": true},
+  "ISC AND MPL-2.0": {"choices": [["ISC", "MPL-2.0"]], "shareable": true},
+  "ISC AND MPL-2.0 AND Apache-2.0": {"choices": [["Apache-2.0", "ISC", "MPL-2.0"]], "shareable": true},
+  "ISC AND SUL-1.0": {"choices": [["ISC", "SUL-1.0"]], "shareable": true},
+  "ISC AND SUL-1.0 AND LicenseRef-scancode-n8n-ee-2022": {"choices": [["ISC", "LicenseRef-scancode-n8n-ee-2022", "SUL-1.0"]], "shareable": true},
+  "ISC AND SUL-1.0 AND LicenseRef-scancode-proprietary-license": {"choices": [["ISC", "LicenseRef-scancode-proprietary-license", "SUL-1.0"]], "shareable": true},
+  "Intel AND BSD-3-Clause AND BSD-2-Clause": {"choices": [["BSD-2-Clause", "BSD-3-Clause", "Intel"]], "shareable": true},
+  "Intel AND BSD-3-Clause AND BSD-2-Clause AND LicenseRef-scancode-unknown": {"choices": [["BSD-2-Clause", "BSD-3-Clause", "Intel", "LicenseRef-scancode-unknown"]], "shareable": true},
+  "LicenseRef-scancode-bsd-dpt": {"choices": [["LicenseRef-scancode-bsd-dpt"]], "shareable": true},
+  "LicenseRef-scancode-bsd-dpt AND LicenseRef-scancode-unknown": {"choices": [["LicenseRef-scancode-bsd-dpt", "LicenseRef-scancode-unknown"]], "shareable": true},
+  "LicenseRef-scancode-other-permissive": {"choices": [["LicenseRef-scancode-other-permissive"]], "shareable": true},
+  "LicenseRef-scancode-other-permissive AND LicenseRef-scancode-unknown": {"choices": [["LicenseRef-scancode-other-permissive", "LicenseRef-scancode-unknown"]], "shareable": true},
+  "LicenseRef-scancode-proprietary-license AND MIT": {"choices": [["LicenseRef-scancode-proprietary-license", "MIT"]], "shareable": true},
+  "LicenseRef-scancode-public-domain": {"choices": [["LicenseRef-scancode-public-domain"]], "shareable": true},
+  "LicenseRef-scancode-public-domain AND HPND-sell-MIT-disclaimer-xserver": {"choices": [["HPND-sell-MIT-disclaimer-xserver", "LicenseRef-scancode-public-domain"]], "shareable": true},
+  "LicenseRef-scancode-public-domain AND HPND-sell-MIT-disclaimer-xserver AND LicenseRef-scancode-unknown": {"choices": [["HPND-sell-MIT-disclaimer-xserver", "LicenseRef-scancode-public-domain", "LicenseRef-scancode-unknown"]], "shareable": true},
+  "LicenseRef-scancode-public-domain AND LicenseRef-scancode-unknown": {"choices": [["LicenseRef-scancode-public-domain", "LicenseRef-scancode-unknown"]], "shareable": true},
+  "LicenseRef-scancode-robert-hubley": {"choices": [["LicenseRef-scancode-robert-hubley"]], "shareable": true},
+  "LicenseRef-scancode-robert-hubley AND LicenseRef-scancode-unknown": {"choices": [["LicenseRef-scancode-robert-hubley", "LicenseRef-scancode-unknown"]], "shareable": true},
+  "LicenseRef-scancode-unicode AND ICU": {"choices": [["ICU", "LicenseRef-scancode-unicode"]], "shareable": true},
+  "LicenseRef-scancode-unicode AND ICU AND LicenseRef-scancode-unknown": {"choices": [["ICU", "LicenseRef-scancode-unicode", "LicenseRef-scancode-unknown"]], "shareable": true},
+  "LicenseRef-scancode-unknown": {"choices": [["LicenseRef-scancode-unknown"]], "shareable": false},
+  "MIT": {"choices": [["MIT"]], "shareable": true},
+  "MIT AND AGPL-3.0-only": {"choices": [["AGPL-3.0-only", "MIT"]], "shareable": true},
+  "MIT AND AGPL-3.0-only AND AGPL-3.0-or-later": {"choices": [["AGPL-3.0-only", "AGPL-3.0-or-later", "MIT"]], "shareable": true},
+  "MIT AND AGPL-3.0-only AND Apache-2.0 AND LicenseRef-scancode-generic-trademark AND LicenseRef-scancode-plural-20211124": {"choices": [["AGPL-3.0-only", "Apache-2.0", "LicenseRef-scancode-generic-trademark", "LicenseRef-scancode-plural-20211124", "MIT"]], "shareable": true},
+  "MIT AND AGPL-3.0-only AND LGPL-2.0-or-later": {"choices": [["AGPL-3.0-only", "LGPL-2.0-or-later", "MIT"]], "shareable": true},
+  "MIT AND AGPL-3.0-only AND LicenseRef-scancode-commercial-license AND LicenseRef-scancode-gitlab-ee": {"choices": [["AGPL-3.0-only", "LicenseRef-scancode-commercial-license", "LicenseRef-scancode-gitlab-ee", "MIT"]], "shareable": true},
+  "MIT AND AGPL-3.0-or-later": {"choices": [["AGPL-3.0-or-later", "MIT"]], "shareable": true},
+  "MIT AND Apache-2.0 AND LicenseRef-scancode-proprietary-license": {"choices": [["Apache-2.0", "LicenseRef-scancode-proprietary-license", "MIT"]], "shareable": true},
+  "MIT AND BSD-3-Clause AND LicenseRef-scancode-unknown": {"choices": [["BSD-3-Clause", "LicenseRef-scancode-unknown", "MIT"]], "shareable": true},
+  "MIT AND BUSL-1.1 AND LicenseRef-scancode-cockroachdb-use-grant-bsl-1.1 AND AGPL-3.0-only AND AGPL-3.0-or-later AND GPL-3.0-only WITH LicenseRef-scancode-gpl-generic-additional-terms": {"choices": [["AGPL-3.0-only", "AGPL-3.0-or-later", "BUSL-1.1", "GPL-3.0-only WITH LicenseRef-scancode-gpl-generic-additional-terms", "LicenseRef-scancode-cockroachdb-use-grant-bsl-1.1", "MIT"]], "shareable": true},
+  "MIT AND BUSL-1.1 AND LicenseRef-scancode-commercial-license": {"choices": [["BUSL-1.1", "LicenseRef-scancode-commercial-license", "MIT"]], "shareable": true},
+  "MIT AND CC-BY-NC-4.0 AND CC-BY-4.0": {"choices": [["CC-BY-4.0", "CC-BY-NC-4.0", "MIT"]], "shareable": true},
+  "MIT AND CC-BY-NC-SA-4.0": {"choices": [["CC-BY-NC-SA-4.0", "MIT"]], "shareable": true},
+  "MIT AND CC-BY-SA-4.0 AND CC-BY-4.0": {"choices": [["CC-BY-4.0", "CC-BY-SA-4.0", "MIT"]], "shareable": true},
+  "MIT AND Elastic-2.0": {"choices": [["Elastic-2.0", "MIT"]], "shareable": true},
+  "MIT AND FSL-1.1-MIT": {"choices": [["FSL-1.1-MIT", "MIT"]], "shareable": true},
+  "MIT AND GPL-1.0-or-later": {"choices": [["GPL-1.0-or-later", "MIT"]], "shareable": true},
+  "MIT AND GPL-1.0-or-later AND AGPL-3.0-or-later AND LicenseRef-scancode-proprietary-license": {"choices": [["AGPL-3.0-or-later", "GPL-1.0-or-later", "LicenseRef-scancode-proprietary-license", "MIT"]], "shareable": true},
+  "MIT AND GPL-3.0-only": {"choices": [["GPL-3.0-only", "MIT"]], "shareable": true},
+  "MIT AND GPL-3.0-only AND Apache-2.0 AND GPL-3.0-or-later": {"choices": [["Apache-2.0", "GPL-3.0-only", "GPL-3.0-or-later", "MIT"]], "shareable": true},
+  "MIT AND GPL-3.0-only AND GPL-3.0-or-later AND GPL-1.0-or-later": {"choices": [["GPL-1.0-or-later", "GPL-3.0-only", "GPL-3.0-or-later", "MIT"]], "shareable": true},
+  "MIT AND GPL-3.0-only AND LGPL-3.0-only AND LGPL-3.0-or-later AND LGPL-2.0-or-later": {"choices": [["GPL-3.0-only", "LGPL-2.0-or-later", "LGPL-3.0-only", "LGPL-3.0-or-later", "MIT"]], "shareable": true},
+  "MIT AND GPL-3.0-only AND MPL-2.0 AND GPL-1.0-or-later": {"choices": [["GPL-1.0-or-later", "GPL-3.0-only", "MIT", "MPL-2.0"]], "shareable": true},
+  "MIT AND ISC": {"choices": [["ISC", "MIT"]], "shareable": true},
+  "MIT AND ISC AND GPL-3.0-only AND LGPL-3.0-only": {"choices": [["GPL-3.0-only", "ISC", "LGPL-3.0-only", "MIT"]], "shareable": true},
+  "MIT AND LicenseRef-scancode-cockroachdb-2024-10-01": {"choices": [["LicenseRef-scancode-cockroachdb-2024-10-01", "MIT"]], "shareable": true},
+  "MIT AND LicenseRef-scancode-commercial-license AND LicenseRef-scancode-other-permissive AND CC-BY-SA-4.0": {"choices": [["CC-BY-SA-4.0", "LicenseRef-scancode-commercial-license", "LicenseRef-scancode-other-permissive", "MIT"]], "shareable": true},
+  "MIT AND LicenseRef-scancode-commons-clause": {"choices": [["LicenseRef-scancode-commons-clause", "MIT"]], "shareable": true},
+  "MIT AND LicenseRef-scancode-fpdf AND LicenseRef-scancode-proprietary-license": {"choices": [["LicenseRef-scancode-fpdf", "LicenseRef-scancode-proprietary-license", "MIT"]], "shareable": true},
+  "MIT AND LicenseRef-scancode-other-permissive AND LicenseRef-scancode-unknown": {"choices": [["LicenseRef-scancode-other-permissive", "LicenseRef-scancode-unknown", "MIT"]], "shareable": true},
+  "MIT AND LicenseRef-scancode-polyform-shield-1.0.0": {"choices": [["LicenseRef-scancode-polyform-shield-1.0.0", "MIT"]], "shareable": true},
+  "MIT AND LicenseRef-scancode-proprietary-license AND LicenseRef-scancode-stability-ai-community-2024": {"choices": [["LicenseRef-scancode-proprietary-license", "LicenseRef-scancode-stability-ai-community-2024", "MIT"]], "shareable": true},
+  "MIT AND LicenseRef-scancode-public-domain": {"choices": [["LicenseRef-scancode-public-domain", "MIT"]], "shareable": true},
+  "MIT AND LicenseRef-scancode-public-domain AND LicenseRef-scancode-unknown": {"choices": [["LicenseRef-scancode-public-domain", "LicenseRef-scancode-unknown", "MIT"]], "shareable": true},
+  "MIT AND LicenseRef-scancode-unknown": {"choices": [["LicenseRef-scancode-unknown", "MIT"]], "shareable": true},
+  "MIT AND MPL-2.0": {"choices": [["MIT", "MPL-2.0"]], "shareable": true},
+  "MIT AND SSPL-1.0": {"choices": [["MIT", "SSPL-1.0"]], "shareable": true},
+  "MIT AND SUL-1.0": {"choices": [["MIT", "SUL-1.0"]], "shareable": true},
+  "MIT AND SUL-1.0 AND LicenseRef-scancode-n8n-ee-2022": {"choices": [["LicenseRef-scancode-n8n-ee-2022", "MIT", "SUL-1.0"]], "shareable": true},
+  "MIT AND SUL-1.0 AND LicenseRef-scancode-proprietary-license": {"choices": [["LicenseRef-scancode-proprietary-license", "MIT", "SUL-1.0"]], "shareable": true},
+  "MIT OR Apache-2.0": {"choices": [["Apache-2.0"], ["MIT"]], "shareable": true},
+  "MIT-CMU": {"choices": [["MIT-CMU"]], "shareable": true},
+  "MIT-CMU AND LicenseRef-scancode-unknown": {"choices": [["LicenseRef-scancode-unknown", "MIT-CMU"]], "shareable": true},
+  "Unlicense": {"choices": [["Unlicense"]], "shareable": true},
+  "Unlicense AND AGPL-3.0-only": {"choices": [["AGPL-3.0-only", "Unlicense"]], "shareable": true},
+  "Unlicense AND LicenseRef-scancode-unknown": {"choices": [["LicenseRef-scancode-unknown", "Unlicense"]], "shareable": true},
+  "X11": {"choices": [["X11"]], "shareable": true},
+  "X11 AND LicenseRef-scancode-unknown": {"choices": [["LicenseRef-scancode-unknown", "X11"]], "shareable": true},
+  "Zlib": {"choices": [["Zlib"]], "shareable": true},
+  "Zlib AND LGPL-2.1-only": {"choices": [["LGPL-2.1-only", "Zlib"]], "shareable": true},
+  "Zlib AND LicenseRef-scancode-unknown": {"choices": [["LicenseRef-scancode-unknown", "Zlib"]], "shareable": true},
+  "mpich2": {"choices": [["mpich2"]], "shareable": true},
+  "mpich2 AND LicenseRef-scancode-unknown": {"choices": [["LicenseRef-scancode-unknown", "mpich2"]], "shareable": true},
+  "pkgconf AND 0BSD": {"choices": [["0BSD", "pkgconf"]], "shareable": true},
+  "pkgconf AND 0BSD AND LicenseRef-scancode-unknown": {"choices": [["0BSD", "LicenseRef-scancode-unknown", "pkgconf"]], "shareable": true}
+ },
+ "repos": {
+  "AaronFeng753/Waifu2x-Extension-GUI": {
+   "read": {"LICENSE": "LicenseRef-scancode-other-permissive AND LicenseRef-scancode-unknown"},
+   "files": [
+    {"under": "", "was": ["LicenseRef-scancode-other-permissive", "C"], "license": "LicenseRef-scancode-other-permissive AND LicenseRef-scancode-unknown", "conflict": false}
+   ]
+  },
+  "AdaCore/RecordFlux": {
+   "read": {},
+   "files": [
+    {"under": "rflx/ide/vscode", "was": ["Apache-2.0", "C"], "license": "AGPL-3.0-or-later AND Apache-2.0", "conflict": true}
+   ]
+  },
+  "Anionex/banana-slides": {
+   "read": {},
+   "files": [
+    {"under": "", "was": ["MIT", "C"], "license": "MIT AND AGPL-3.0-only", "conflict": true}
+   ]
+  },
+  "Budibase/budibase": {
+   "read": {},
+   "files": [
+    {"under": "", "was": ["MIT", "C"], "license": "MIT AND GPL-3.0-only AND MPL-2.0 AND GPL-1.0-or-later", "conflict": true}
+   ]
+  },
+  "CapSoftware/Cap": {
+   "read": {},
+   "files": [
+    {"under": "", "was": ["BSD-3-Clause", "C"], "license": "BSD-3-Clause AND MIT AND AGPL-3.0-only", "conflict": true}
+   ]
+  },
+  "CarterPerez-dev/Cybersecurity-Projects": {
+   "read": {},
+   "files": [
+    {"under": "", "was": ["MIT", "C"], "license": "MIT AND AGPL-3.0-only", "conflict": true}
+   ]
+  },
+  "CherryHQ/cherry-studio": {
+   "read": {},
+   "files": [
+    {"under": "", "was": ["ISC", "C"], "license": "ISC AND AGPL-3.0-only", "conflict": true},
+    {"under": "", "was": ["MIT", "C"], "license": "MIT AND AGPL-3.0-only", "conflict": true}
+   ]
+  },
+  "Dicklesworthstone/destructive_command_guard": {
+   "read": {"LICENSE": "LicenseRef-scancode-other-permissive AND LicenseRef-scancode-unknown"},
+   "files": [
+    {"under": "", "was": ["LicenseRef-scancode-other-permissive", "C"], "license": "LicenseRef-scancode-other-permissive AND LicenseRef-scancode-unknown", "conflict": false},
+    {"under": "patches", "was": ["MIT", "C"], "license": "MIT AND LicenseRef-scancode-other-permissive AND LicenseRef-scancode-unknown", "conflict": true}
+   ]
+  },
+  "Dokploy/dokploy": {
+   "read": {"LICENSE.MD": "Apache-2.0"},
+   "files": [
+    {"under": "apps/dokploy/components/proprietary", "was": ["Apache-2.0", "C"], "license": "Apache-2.0 AND LicenseRef-scancode-unknown", "conflict": true},
+    {"under": "apps/dokploy/server/api/routers/proprietary", "was": ["Apache-2.0", "C"], "license": "Apache-2.0 AND LicenseRef-scancode-unknown", "conflict": true}
+   ]
+  },
+  "EasyTier/EasyTier": {
+   "read": {},
+   "files": [
+    {"under": "", "was": ["Apache-2.0", "C"], "license": "Apache-2.0 AND LGPL-3.0-only", "conflict": true}
+   ]
+  },
+  "Eldeston/Super-Duper-Vanilla": {
+   "read": {"LICENSE": "BSD-3-Clause AND LicenseRef-scancode-other-permissive AND LicenseRef-scancode-unknown"},
+   "files": [
+    {"under": "", "was": ["BSD-3-Clause AND LicenseRef-scancode-other-permissive", "C"], "license": "BSD-3-Clause AND LicenseRef-scancode-other-permissive AND LicenseRef-scancode-unknown", "conflict": false}
+   ]
+  },
+  "GoogleChromeLabs/squoosh": {
+   "read": {"codecs/mozjpeg/LICENSE.codec.md": "BSD-3-Clause AND IJG AND Zlib AND LicenseRef-scancode-unknown"},
+   "files": [
+    {"under": "", "was": ["BSD-3-Clause AND IJG AND Zlib", "C"], "license": "BSD-3-Clause AND IJG AND Zlib AND LicenseRef-scancode-unknown", "conflict": true}
+   ]
+  },
+  "GopeedLab/gopeed": {
+   "read": {},
+   "files": [
+    {"under": "", "was": ["ISC", "C"], "license": "ISC AND GPL-3.0-only", "conflict": true}
+   ]
+  },
+  "Harvey-OS/harvey": {
+   "read": {"sys/src/cmd/spin/LICENSE": "BSD-3-Clause AND LicenseRef-scancode-unknown", "sys/src/cmd/gs/icclib/Licence.txt": "LicenseRef-scancode-other-permissive AND LicenseRef-scancode-unknown"},
+   "files": [
+    {"under": "", "was": ["BSD-3-Clause", "C"], "license": "BSD-3-Clause AND LicenseRef-scancode-unknown", "conflict": false},
+    {"under": "", "was": ["LicenseRef-scancode-other-permissive", "C"], "license": "LicenseRef-scancode-other-permissive AND LicenseRef-scancode-unknown", "conflict": false}
+   ]
+  },
+  "HeyPuter/puter": {
+   "read": {},
+   "files": [
+    {"under": "", "was": ["Apache-2.0", "C"], "license": "Apache-2.0 AND AGPL-3.0-only", "conflict": true}
+   ]
+  },
+  "InfiniTimeOrg/InfiniTime": {
+   "read": {},
+   "files": [
+    {"under": "tools", "was": ["Apache-2.0", "C"], "license": "Apache-2.0 AND GPL-3.0-only", "conflict": true}
+   ]
+  },
+  "InstaPy/InstaPy": {
+   "read": {},
+   "files": [
+    {"under": "", "was": ["ISC", "C"], "license": "ISC AND GPL-3.0-only AND GPL-1.0-or-later", "conflict": true}
+   ]
+  },
+  "JetBrains/intellij-community": {
+   "read": {"LICENSE.txt": "Apache-2.0 AND LicenseRef-scancode-unknown"},
+   "files": [
+    {"under": "", "was": ["Apache-2.0", "B"], "license": "Apache-2.0 AND LicenseRef-scancode-unknown", "conflict": true},
+    {"under": ".agents", "was": ["Apache-2.0", "C"], "license": "Apache-2.0 AND LicenseRef-scancode-unknown", "conflict": false},
+    {"under": ".claude", "was": ["Apache-2.0", "C"], "license": "Apache-2.0 AND LicenseRef-scancode-unknown", "conflict": false},
+    {"under": "RegExpSupport", "was": ["Apache-2.0", "C"], "license": "Apache-2.0 AND LicenseRef-scancode-unknown", "conflict": false},
+    {"under": "build", "was": ["Apache-2.0", "C"], "license": "Apache-2.0 AND LicenseRef-scancode-unknown", "conflict": false},
+    {"under": "commandInterface", "was": ["Apache-2.0", "C"], "license": "Apache-2.0 AND LicenseRef-scancode-unknown", "conflict": false},
+    {"under": "docs", "was": ["Apache-2.0", "C"], "license": "Apache-2.0 AND LicenseRef-scancode-unknown", "conflict": false},
+    {"under": "grid", "was": ["Apache-2.0", "C"], "license": "Apache-2.0 AND LicenseRef-scancode-unknown", "conflict": false},
+    {"under": "java", "was": ["Apache-2.0", "C"], "license": "Apache-2.0 AND LicenseRef-scancode-unknown", "conflict": false},
+    {"under": "json", "was": ["Apache-2.0", "C"], "license": "Apache-2.0 AND LicenseRef-scancode-unknown", "conflict": false},
+    {"under": "jvm", "was": ["Apache-2.0", "C"], "license": "Apache-2.0 AND LicenseRef-scancode-unknown", "conflict": false},
+    {"under": "libraries", "was": ["Apache-2.0", "C"], "license": "Apache-2.0 AND LicenseRef-scancode-unknown", "conflict": false},
+    {"under": "native", "was": ["Apache-2.0", "C"], "license": "Apache-2.0 AND LicenseRef-scancode-unknown", "conflict": false},
+    {"under": "platform", "was": ["Apache-2.0", "C"], "license": "Apache-2.0 AND LicenseRef-scancode-unknown", "conflict": false},
+    {"under": "plugins/completion-ml-ranking-models", "was": ["Apache-2.0", "C"], "license": "Apache-2.0 AND LicenseRef-scancode-unknown", "conflict": false},
+    {"under": "plugins/configuration-script", "was": ["Apache-2.0", "C"], "license": "Apache-2.0 AND LicenseRef-scancode-unknown", "conflict": false},
+    {"under": "plugins/coverage-common", "was": ["Apache-2.0", "C"], "license": "Apache-2.0 AND LicenseRef-scancode-unknown", "conflict": false},
+    {"under": "plugins/cucumber-jvm-formatter", "was": ["Apache-2.0", "C"], "license": "Apache-2.0 AND LicenseRef-scancode-unknown", "conflict": false},
+    {"under": "plugins/cucumber-jvm-formatter3", "was": ["Apache-2.0", "C"], "license": "Apache-2.0 AND LicenseRef-scancode-unknown", "conflict": false},
+    {"under": "plugins/dev", "was": ["Apache-2.0", "C"], "license": "Apache-2.0 AND LicenseRef-scancode-unknown", "conflict": false},
+    {"under": "plugins/devkit", "was": ["Apache-2.0", "C"], "license": "Apache-2.0 AND LicenseRef-scancode-unknown", "conflict": false},
+    {"under": "plugins/emojipicker", "was": ["Apache-2.0", "C"], "license": "Apache-2.0 AND LicenseRef-scancode-unknown", "conflict": false},
+    {"under": "plugins/grazie", "was": ["Apache-2.0", "C"], "license": "Apache-2.0 AND LicenseRef-scancode-unknown", "conflict": false},
+    {"under": "plugins/groovy", "was": ["Apache-2.0", "C"], "license": "Apache-2.0 AND LicenseRef-scancode-unknown", "conflict": false},
+    {"under": "plugins/hg4idea", "was": ["Apache-2.0", "C"], "license": "Apache-2.0 AND LicenseRef-scancode-unknown", "conflict": false},
+    {"under": "plugins/htmltools", "was": ["Apache-2.0", "C"], "license": "Apache-2.0 AND LicenseRef-scancode-unknown", "conflict": false},
+    {"under": "plugins/jsonpath", "was": ["Apache-2.0", "C"], "license": "Apache-2.0 AND LicenseRef-scancode-unknown", "conflict": false},
+    {"under": "plugins/kotlin", "was": ["Apache-2.0", "C"], "license": "Apache-2.0 AND LicenseRef-scancode-unknown", "conflict": false},
+    {"under": "plugins/laf", "was": ["Apache-2.0", "C"], "license": "Apache-2.0 AND LicenseRef-scancode-unknown", "conflict": false},
+    {"under": "plugins/markdown", "was": ["Apache-2.0", "C"], "license": "Apache-2.0 AND LicenseRef-scancode-unknown", "conflict": false},
+    {"under": "plugins/maven", "was": ["Apache-2.0", "C"], "license": "Apache-2.0 AND LicenseRef-scancode-unknown", "conflict": false},
+    {"under": "plugins/maven-server-api", "was": ["Apache-2.0", "C"], "license": "Apache-2.0 AND LicenseRef-scancode-unknown", "conflict": false},
+    {"under": "plugins/mermaid", "was": ["Apache-2.0", "C"], "license": "Apache-2.0 AND LicenseRef-scancode-unknown", "conflict": false},
+    {"under": "plugins/performanceTesting", "was": ["Apache-2.0", "C"], "license": "Apache-2.0 AND LicenseRef-scancode-unknown", "conflict": false},
+    {"under": "plugins/properties", "was": ["Apache-2.0", "C"], "license": "Apache-2.0 AND LicenseRef-scancode-unknown", "conflict": false},
+    {"under": "plugins/sh", "was": ["Apache-2.0", "C"], "license": "Apache-2.0 AND LicenseRef-scancode-unknown", "conflict": false},
+    {"under": "plugins/svn4idea", "was": ["Apache-2.0", "C"], "license": "Apache-2.0 AND LicenseRef-scancode-unknown", "conflict": false},
+    {"under": "plugins/tasks", "was": ["Apache-2.0", "C"], "license": "Apache-2.0 AND LicenseRef-scancode-unknown", "conflict": false},
+    {"under": "plugins/textmate", "was": ["Apache-2.0", "C"], "license": "Apache-2.0 AND LicenseRef-scancode-unknown", "conflict": false},
+    {"under": "plugins/toml", "was": ["Apache-2.0", "C"], "license": "Apache-2.0 AND LicenseRef-scancode-unknown", "conflict": false},
+    {"under": "plugins/yaml", "was": ["Apache-2.0", "C"], "license": "Apache-2.0 AND LicenseRef-scancode-unknown", "conflict": false},
+    {"under": "python", "was": ["Apache-2.0", "C"], "license": "Apache-2.0 AND LicenseRef-scancode-unknown", "conflict": false},
+    {"under": "tools", "was": ["Apache-2.0", "C"], "license": "Apache-2.0 AND LicenseRef-scancode-unknown", "conflict": false},
+    {"under": "uast", "was": ["Apache-2.0", "C"], "license": "Apache-2.0 AND LicenseRef-scancode-unknown", "conflict": false},
+    {"under": "xml", "was": ["Apache-2.0", "C"], "license": "Apache-2.0 AND LicenseRef-scancode-unknown", "conflict": false}
+   ]
+  },
+  "KnutAM/MaterialModels": {
+   "read": {"LICENSE": "MIT AND LicenseRef-scancode-unknown"},
+   "files": [
+    {"under": "", "was": ["MIT", "C"], "license": "MIT AND LicenseRef-scancode-unknown", "conflict": false}
+   ]
+  },
+  "Leviidev/Henge": {
+   "read": {"third_party/libimobiledevice/3rd_party/libsrp6a-sha512/LICENSE": "BSD-3-Clause AND MIT-Wu AND LicenseRef-scancode-unknown"},
+   "files": [
+    {"under": "", "was": ["BSD-3-Clause AND MIT-Wu", "C"], "license": "BSD-3-Clause AND MIT-Wu AND LicenseRef-scancode-unknown", "conflict": false}
+   ]
+  },
+  "Mohid-Water-Modelling-System/Mohid": {
+   "read": {"ExternalLibs/MPI_x64/COPYRIGHT.rtf": "mpich2 AND LicenseRef-scancode-unknown"},
+   "files": [
+    {"under": "", "was": ["mpich2", "C"], "license": "mpich2 AND LicenseRef-scancode-unknown", "conflict": false}
+   ]
+  },
+  "OneWingedShark/Byron": {
+   "read": {"License.txt": "MIT AND LicenseRef-scancode-unknown"},
+   "files": [
+    {"under": "", "was": ["MIT", "C"], "license": "MIT AND LicenseRef-scancode-unknown", "conflict": false}
+   ]
+  },
+  "OtterMind/Chat2DB": {
+   "read": {"LICENSE": "Apache-2.0 AND LicenseRef-scancode-unknown"},
+   "files": [
+    {"under": "", "was": ["Apache-2.0", "C"], "license": "Apache-2.0 AND LicenseRef-scancode-unknown", "conflict": false}
+   ]
+  },
+  "PCSX2/pcsx2": {
+   "read": {},
+   "files": [
+    {"under": ".github", "was": ["ISC", "C"], "license": "ISC AND GPL-3.0-only", "conflict": true}
+   ]
+  },
+  "Pumpkin-MC/Pumpkin": {
+   "read": {},
+   "files": [
+    {"under": "", "was": ["MIT OR Apache-2.0", "C"], "license": "(MIT OR Apache-2.0) AND GPL-3.0-only", "conflict": true}
+   ]
+  },
+  "Pythagora-io/gpt-pilot": {
+   "read": {},
+   "files": [
+    {"under": "", "was": ["ISC", "C"], "license": "ISC AND FSL-1.1-MIT", "conflict": true}
+   ]
+  },
+  "RSSNext/Folo": {
+   "read": {},
+   "files": [
+    {"under": "apps/mobile/native", "was": ["MIT", "C"], "license": "MIT AND AGPL-3.0-only", "conflict": true},
+    {"under": "packages", "was": ["MIT", "C"], "license": "MIT AND AGPL-3.0-only", "conflict": true}
+   ]
+  },
+  "RavenSystem/esp-homekit-devices": {
+   "read": {"libs/new_onewire/LICENSE": "MIT AND LicenseRef-scancode-unknown", "sdk/esp-open-rtos-rsf/extras/onewire/LICENSE": "MIT AND LicenseRef-scancode-unknown"},
+   "files": [
+    {"under": "libs/new_onewire", "was": ["MIT", "C"], "license": "MIT AND LicenseRef-scancode-unknown", "conflict": false},
+    {"under": "sdk/esp-open-rtos-rsf/extras/onewire", "was": ["MIT", "C"], "license": "MIT AND LicenseRef-scancode-unknown", "conflict": false}
+   ]
+  },
+  "RediSearch/RediSearch": {
+   "read": {},
+   "files": [
+    {"under": "", "was": ["MIT OR Apache-2.0", "C"], "license": "(MIT OR Apache-2.0) AND SSPL-1.0 AND AGPL-3.0-only", "conflict": true}
+   ]
+  },
+  "SWI-Prolog/swipl-devel": {
+   "read": {"LICENSE": "BSD-2-Clause AND LicenseRef-scancode-unknown"},
+   "files": [
+    {"under": "", "was": ["BSD-2-Clause", "C"], "license": "BSD-2-Clause AND LicenseRef-scancode-unknown", "conflict": false}
+   ]
+  },
+  "Septonious/Solas-Shader": {
+   "read": {"LICENSE": "BSD-3-Clause AND LicenseRef-scancode-other-permissive AND LicenseRef-scancode-unknown"},
+   "files": [
+    {"under": "", "was": ["BSD-3-Clause AND LicenseRef-scancode-other-permissive", "C"], "license": "BSD-3-Clause AND LicenseRef-scancode-other-permissive AND LicenseRef-scancode-unknown", "conflict": false}
+   ]
+  },
+  "Significant-Gravitas/AutoGPT": {
+   "read": {},
+   "files": [
+    {"under": "", "was": ["MIT", "C"], "license": "MIT AND LicenseRef-scancode-polyform-shield-1.0.0", "conflict": true}
+   ]
+  },
+  "SnapDrop/snapdrop": {
+   "read": {},
+   "files": [
+    {"under": "", "was": ["ISC", "C"], "license": "ISC AND GPL-3.0-only", "conflict": true}
+   ]
+  },
+  "Stirling-Tools/Stirling-PDF": {
+   "read": {},
+   "files": [
+    {"under": "app/proprietary", "was": ["Apache-2.0", "C"], "license": "LicenseRef-scancode-unknown", "conflict": false, "license_files": {"app/proprietary/LICENSE": "LicenseRef-scancode-unknown"}}
+   ]
+  },
+  "Sunzxyong/Tiny": {
+   "read": {"libjpeg-turbo/src/main/jni/libjpeg-turbo/libjpeg-turbo-1.5.2/LICENSE.md": "BSD-3-Clause AND IJG AND Zlib AND LicenseRef-scancode-unknown"},
+   "files": [
+    {"under": "", "was": ["BSD-3-Clause AND IJG AND Zlib", "C"], "license": "BSD-3-Clause AND IJG AND Zlib AND LicenseRef-scancode-unknown", "conflict": false}
+   ]
+  },
+  "SuperHouse/esp-open-rtos": {
+   "read": {"extras/onewire/LICENSE": "MIT AND LicenseRef-scancode-unknown"},
+   "files": [
+    {"under": "extras/onewire", "was": ["MIT", "C"], "license": "MIT AND LicenseRef-scancode-unknown", "conflict": false}
+   ]
+  },
+  "Tencent/matrix": {
+   "read": {"samples/sample-android/app/src/main/jni/benchmark/LICENSE": "Unlicense AND LicenseRef-scancode-unknown"},
+   "files": [
+    {"under": "", "was": ["Unlicense", "C"], "license": "Unlicense AND LicenseRef-scancode-unknown", "conflict": false}
+   ]
+  },
+  "TencentCloud/CubeSandbox": {
+   "read": {},
+   "files": [
+    {"under": "", "was": ["ISC", "C"], "license": "ISC AND Apache-2.0 AND BSD-2-Clause AND GPL-2.0-only", "conflict": true}
+   ]
+  },
+  "TriliumNext/Trilium": {
+   "read": {},
+   "files": [
+    {"under": "packages/trilium-backup-container", "was": ["MIT", "C"], "license": "MIT AND AGPL-3.0-only", "conflict": true}
+   ]
+  },
+  "Twigpine/openclaude": {
+   "read": {},
+   "files": [
+    {"under": "", "was": ["MIT", "C"], "license": "MIT AND LicenseRef-scancode-fpdf AND LicenseRef-scancode-proprietary-license", "conflict": true}
+   ]
+  },
+  "Unitech/pm2": {
+   "read": {},
+   "files": [
+    {"under": "examples", "was": ["MIT", "C"], "license": "MIT AND AGPL-3.0-only", "conflict": true}
+   ]
+  },
+  "Wox-launcher/Wox": {
+   "read": {},
+   "files": [
+    {"under": "", "was": ["ISC", "C"], "license": "ISC AND GPL-3.0-only", "conflict": true}
+   ]
+  },
+  "ZLMediaKit/ZLMediaKit": {
+   "read": {"LICENSE": "MIT AND LicenseRef-scancode-unknown"},
+   "files": [
+    {"under": "", "was": ["MIT", "C"], "license": "MIT AND LicenseRef-scancode-unknown", "conflict": false}
+   ]
+  },
+  "ZuodaoTech/everyone-can-use-english": {
+   "read": {},
+   "files": [
+    {"under": "", "was": ["MIT", "C"], "license": "MIT AND GPL-3.0-only", "conflict": true}
+   ]
+  },
+  "abinit/abinit": {
+   "read": {},
+   "files": [
+    {"under": "", "was": ["MIT", "C"], "license": "MIT AND GPL-3.0-only", "conflict": true}
+   ]
+  },
+  "advplyr/audiobookshelf": {
+   "read": {},
+   "files": [
+    {"under": "client", "was": ["ISC", "C"], "license": "ISC AND GPL-3.0-only", "conflict": true}
+   ]
+  },
+  "ai-maker-lab/HachimoDock": {
+   "read": {},
+   "files": [
+    {"under": "", "was": ["MIT", "C"], "license": "MIT AND GPL-1.0-or-later AND AGPL-3.0-or-later AND LicenseRef-scancode-proprietary-license", "conflict": true}
+   ]
+  },
+  "albertlauncher/albert": {
+   "read": {"LICENSE.md": "BSD-2-Clause AND LicenseRef-scancode-unknown"},
+   "files": [
+    {"under": "", "was": ["BSD-2-Clause", "C"], "license": "BSD-2-Clause AND LicenseRef-scancode-unknown", "conflict": false}
+   ]
+  },
+  "aptos-labs/aptos-core": {
+   "read": {},
+   "files": [
+    {"under": ".github", "was": ["Apache-2.0", "C"], "license": "Apache-2.0 AND LicenseRef-scancode-proprietary-license", "conflict": true},
+    {"under": "aptos-move", "was": ["Apache-2.0", "C"], "license": "Apache-2.0 AND LicenseRef-scancode-proprietary-license", "conflict": true},
+    {"under": "crates", "was": ["Apache-2.0", "C"], "license": "Apache-2.0 AND LicenseRef-scancode-proprietary-license", "conflict": true},
+    {"under": "protos", "was": ["Apache-2.0", "C"], "license": "Apache-2.0 AND LicenseRef-scancode-proprietary-license", "conflict": true}
+   ]
+  },
+  "arduino/ArduinoCore-avr": {
+   "read": {"firmwares/wifishield/wifiHD/src/license.txt": "LicenseRef-scancode-robert-hubley AND LicenseRef-scancode-unknown"},
+   "files": [
+    {"under": "", "was": ["LicenseRef-scancode-robert-hubley", "C"], "license": "LicenseRef-scancode-robert-hubley AND LicenseRef-scancode-unknown", "conflict": false}
+   ]
+  },
+  "bluekitchen/btstack": {
+   "read": {"LICENSE": "BSD-3-Clause AND LicenseRef-scancode-unknown"},
+   "files": [
+    {"under": "3rd-party/stb", "was": ["BSD-3-Clause", "C"], "license": "BSD-3-Clause AND LicenseRef-scancode-unknown", "conflict": false},
+    {"under": "chipset", "was": ["BSD-3-Clause", "C"], "license": "BSD-3-Clause AND LicenseRef-scancode-unknown", "conflict": false},
+    {"under": "doc", "was": ["BSD-3-Clause", "C"], "license": "BSD-3-Clause AND LicenseRef-scancode-unknown", "conflict": false},
+    {"under": "platform", "was": ["BSD-3-Clause", "C"], "license": "BSD-3-Clause AND LicenseRef-scancode-unknown", "conflict": false},
+    {"under": "port", "was": ["BSD-3-Clause", "C"], "license": "BSD-3-Clause AND LicenseRef-scancode-unknown", "conflict": false},
+    {"under": "tool", "was": ["BSD-3-Clause", "C"], "license": "BSD-3-Clause AND LicenseRef-scancode-unknown", "conflict": false}
+   ]
+  },
+  "bsansouci/bsb-native": {
+   "read": {},
+   "files": [
+    {"under": "jscomp", "was": ["MIT", "C"], "license": "MIT AND GPL-3.0-only AND LGPL-3.0-only AND LGPL-3.0-or-later AND LGPL-2.0-or-later", "conflict": true}
+   ]
+  },
+  "catboost/catboost": {
+   "read": {"contrib/libs/lcms2/utils/jpgicc/LICENSE_iccjpeg": "IJG AND LicenseRef-scancode-unknown"},
+   "files": [
+    {"under": "", "was": ["IJG", "C"], "license": "IJG AND LicenseRef-scancode-unknown", "conflict": false}
+   ]
+  },
+  "clockworklabs/SpacetimeDB": {
+   "read": {},
+   "files": [
+    {"under": "modules", "was": ["Apache-2.0", "C"], "license": "Apache-2.0 AND BUSL-1.1 AND LicenseRef-scancode-cockroachdb-use-grant-bsl-1.1 AND AGPL-3.0-only AND AGPL-3.0-or-later AND GPL-3.0-only WITH LicenseRef-scancode-gpl-generic-additional-terms", "conflict": true},
+    {"under": "", "was": ["ISC", "C"], "license": "ISC AND BUSL-1.1 AND LicenseRef-scancode-cockroachdb-use-grant-bsl-1.1 AND AGPL-3.0-only AND AGPL-3.0-or-later AND GPL-3.0-only WITH LicenseRef-scancode-gpl-generic-additional-terms", "conflict": true},
+    {"under": "", "was": ["MIT", "C"], "license": "MIT AND BUSL-1.1 AND LicenseRef-scancode-cockroachdb-use-grant-bsl-1.1 AND AGPL-3.0-only AND AGPL-3.0-or-later AND GPL-3.0-only WITH LicenseRef-scancode-gpl-generic-additional-terms", "conflict": true}
+   ]
+  },
+  "cockroachdb/cockroach": {
+   "read": {},
+   "files": [
+    {"under": "", "was": ["MIT", "C"], "license": "MIT AND LicenseRef-scancode-cockroachdb-2024-10-01", "conflict": true}
+   ]
+  },
+  "cocos/cocos-engine": {
+   "read": {"cocos/spine/lib/LICENSE": "LicenseRef-scancode-bsd-dpt AND LicenseRef-scancode-unknown"},
+   "files": [
+    {"under": "", "was": ["LicenseRef-scancode-bsd-dpt", "C"], "license": "LicenseRef-scancode-bsd-dpt AND LicenseRef-scancode-unknown", "conflict": true}
+   ]
+  },
+  "code-yeongyu/oh-my-openagent": {
+   "read": {},
+   "files": [
+    {"under": "packages/lsp-daemon", "was": ["MIT", "C"], "license": "MIT AND SUL-1.0", "conflict": true},
+    {"under": "packages/omo-codex", "was": ["MIT", "C"], "license": "MIT AND SUL-1.0", "conflict": true}
+   ]
+  },
+  "codesandbox/codesandbox-client": {
+   "read": {},
+   "files": [
+    {"under": "", "was": ["ISC", "C"], "license": "ISC AND GPL-3.0-only AND Apache-2.0 AND GPL-3.0-or-later", "conflict": true},
+    {"under": "", "was": ["MIT", "C"], "license": "MIT AND GPL-3.0-only AND Apache-2.0 AND GPL-3.0-or-later", "conflict": true}
+   ]
+  },
+  "dani-garcia/vaultwarden": {
+   "read": {},
+   "files": [
+    {"under": "", "was": ["ISC", "C"], "license": "ISC AND AGPL-3.0-only", "conflict": true}
+   ]
+  },
+  "dataease/dataease": {
+   "read": {},
+   "files": [
+    {"under": "", "was": ["ISC", "C"], "license": "ISC AND GPL-3.0-only", "conflict": true}
+   ]
+  },
+  "datawhalechina/hello-agents": {
+   "read": {},
+   "files": [
+    {"under": "Co-creation-projects/JJason-DeepCastAgent", "was": ["MIT", "C"], "license": "MIT AND CC-BY-NC-SA-4.0", "conflict": true},
+    {"under": "code", "was": ["MIT", "C"], "license": "MIT AND CC-BY-NC-SA-4.0", "conflict": true}
+   ]
+  },
+  "dengxibo/sumatrapdf-plus": {
+   "read": {"ext/lcms2/utils/jpgicc/LICENSE_iccjpeg": "IJG AND LicenseRef-scancode-unknown"},
+   "files": [
+    {"under": "", "was": ["IJG", "C"], "license": "IJG AND LicenseRef-scancode-unknown", "conflict": false}
+   ]
+  },
+  "dftbplus/dftbplus": {
+   "read": {},
+   "files": [
+    {"under": "tools", "was": ["BSD-3-Clause", "C"], "license": "BSD-3-Clause AND GPL-3.0-only AND LGPL-3.0-only AND LGPL-3.0-or-later AND CC-BY-SA-4.0", "conflict": true}
+   ]
+  },
+  "didi/KnowStreaming": {
+   "read": {},
+   "files": [
+    {"under": "", "was": ["ISC", "C"], "license": "ISC AND AGPL-3.0-only", "conflict": true}
+   ]
+  },
+  "different-ai/openwork": {
+   "read": {"ee/LICENSE": "MIT AND LicenseRef-scancode-unknown"},
+   "files": [
+    {"under": "ee", "was": ["MIT", "C"], "license": "MIT AND LicenseRef-scancode-unknown", "conflict": false}
+   ]
+  },
+  "dubinc/dub": {
+   "read": {},
+   "files": [
+    {"under": "", "was": ["MIT", "C"], "license": "MIT AND AGPL-3.0-only", "conflict": true}
+   ]
+  },
+  "dubinc/dub.link": {
+   "read": {},
+   "files": [
+    {"under": "", "was": ["MIT", "C"], "license": "MIT AND AGPL-3.0-only", "conflict": true}
+   ]
+  },
+  "earthly/earthly": {
+   "read": {},
+   "files": [
+    {"under": "", "was": ["ISC", "C"], "license": "ISC AND MPL-2.0", "conflict": true}
+   ]
+  },
+  "encoredev/encore": {
+   "read": {},
+   "files": [
+    {"under": "miniredis", "was": ["MIT", "C"], "license": "MIT AND MPL-2.0", "conflict": true}
+   ]
+  },
+  "erkamyaman/rust-anything": {
+   "read": {},
+   "files": [
+    {"under": "", "was": ["Zlib", "C"], "license": "Zlib AND LGPL-2.1-only", "conflict": true}
+   ]
+  },
+  "esphome/esphome": {
+   "read": {"esphome/components/vl53l1x/LICENSE.txt": "BSD-3-Clause AND LicenseRef-scancode-unknown"},
+   "files": [
+    {"under": "", "was": ["BSD-3-Clause", "C"], "license": "BSD-3-Clause AND LicenseRef-scancode-unknown", "conflict": true}
+   ]
+  },
+  "exilon/QuickCore": {
+   "read": {},
+   "files": [
+    {"under": "samples/delphi/ApiServer/bin/Win64/Debug/wwwroot/HealthChecks/_borrar/vendors/jquery.easy-pie-chart", "was": ["MIT", "C"], "license": "MIT AND GPL-1.0-or-later", "conflict": true}
+   ]
+  },
+  "eyaltoledano/claude-task-master": {
+   "read": {},
+   "files": [
+    {"under": "apps/cli", "was": ["MIT", "C"], "license": "MIT AND LicenseRef-scancode-commons-clause", "conflict": true},
+    {"under": "apps/mcp", "was": ["MIT", "C"], "license": "MIT AND LicenseRef-scancode-commons-clause", "conflict": true},
+    {"under": "packages", "was": ["MIT", "C"], "license": "MIT AND LicenseRef-scancode-commons-clause", "conflict": true}
+   ]
+  },
+  "fastrepl/anarlog": {
+   "read": {"LICENSE.enterprise": "LicenseRef-scancode-unknown", "enterprise/LICENSE": "LicenseRef-scancode-unknown"},
+   "files": [
+    {"under": "apps/web/src/routes/enterprise", "was": ["MIT", "C"], "license": "LicenseRef-scancode-unknown", "conflict": false},
+    {"under": "enterprise", "was": ["MIT", "C"], "license": "LicenseRef-scancode-unknown", "conflict": false}
+   ]
+  },
+  "firecrawl/firecrawl": {
+   "read": {},
+   "files": [
+    {"under": "", "was": ["ISC", "C"], "license": "ISC AND AGPL-3.0-only AND AGPL-3.0-or-later", "conflict": true},
+    {"under": "apps/python-sdk", "was": ["MIT", "C"], "license": "MIT AND GPL-3.0-only", "conflict": true},
+    {"under": "apps/rust-sdk", "was": ["MIT", "C"], "license": "MIT AND AGPL-3.0-only AND AGPL-3.0-or-later", "conflict": true}
+   ]
+  },
+  "fosskers/aura": {
+   "read": {},
+   "files": [
+    {"under": "", "was": ["MIT", "C"], "license": "MIT AND GPL-3.0-only", "conflict": true}
+   ]
+  },
+  "franzinc/clim2": {
+   "read": {"LICENSE": "BSD-4.3TAHOE AND LicenseRef-scancode-unknown"},
+   "files": [
+    {"under": "", "was": ["BSD-4.3TAHOE", "C"], "license": "BSD-4.3TAHOE AND LicenseRef-scancode-unknown", "conflict": false}
+   ]
+  },
+  "freebsd/freebsd-src": {
+   "read": {"crypto/krb5/src/lib/gssapi/LICENSE": "MIT AND LicenseRef-scancode-unknown"},
+   "files": [
+    {"under": "crypto", "was": ["MIT", "C"], "license": "MIT AND LicenseRef-scancode-unknown", "conflict": false}
+   ]
+  },
+  "gildas-lormeau/SingleFile": {
+   "read": {},
+   "files": [
+    {"under": "", "was": ["MIT", "C"], "license": "MIT AND AGPL-3.0-only", "conflict": true}
+   ]
+  },
+  "gitbutlerapp/gitbutler": {
+   "read": {},
+   "files": [
+    {"under": "", "was": ["MIT", "C"], "license": "MIT AND FSL-1.1-MIT", "conflict": true}
+   ]
+  },
+  "gitroomhq/postiz-app": {
+   "read": {},
+   "files": [
+    {"under": "", "was": ["ISC", "C"], "license": "ISC AND AGPL-3.0-only", "conflict": true}
+   ]
+  },
+  "goauthentik/authentik": {
+   "read": {},
+   "files": [
+    {"under": "packages/django-channels-postgres", "was": ["MIT", "C"], "license": "MIT AND LicenseRef-scancode-commercial-license AND LicenseRef-scancode-other-permissive AND CC-BY-SA-4.0", "conflict": true},
+    {"under": "packages/django-dramatiq-postgres", "was": ["MIT", "C"], "license": "MIT AND LicenseRef-scancode-commercial-license AND LicenseRef-scancode-other-permissive AND CC-BY-SA-4.0", "conflict": true},
+    {"under": "packages/django-postgres-cache", "was": ["MIT", "C"], "license": "MIT AND LicenseRef-scancode-commercial-license AND LicenseRef-scancode-other-permissive AND CC-BY-SA-4.0", "conflict": true},
+    {"under": "packages/docusaurus-config", "was": ["MIT", "C"], "license": "MIT AND LicenseRef-scancode-commercial-license AND LicenseRef-scancode-other-permissive AND CC-BY-SA-4.0", "conflict": true},
+    {"under": "packages/geo", "was": ["MIT", "C"], "license": "MIT AND LicenseRef-scancode-commercial-license AND LicenseRef-scancode-other-permissive AND CC-BY-SA-4.0", "conflict": true},
+    {"under": "website/api", "was": ["MIT", "C"], "license": "MIT AND CC-BY-SA-4.0 AND CC-BY-4.0", "conflict": true},
+    {"under": "website/docs", "was": ["MIT", "C"], "license": "MIT AND CC-BY-SA-4.0 AND CC-BY-4.0", "conflict": true},
+    {"under": "website/docusaurus-theme", "was": ["MIT", "C"], "license": "MIT AND CC-BY-SA-4.0 AND CC-BY-4.0", "conflict": true}
+   ]
+  },
+  "grafana/grafana": {
+   "read": {},
+   "files": [
+    {"under": "e2e-playwright", "was": ["Apache-2.0", "C"], "license": "Apache-2.0 AND AGPL-3.0-only", "conflict": true}
+   ]
+  },
+  "grafana/pyroscope": {
+   "read": {},
+   "files": [
+    {"under": "examples", "was": ["Apache-2.0", "C"], "license": "Apache-2.0 AND AGPL-3.0-only", "conflict": true}
+   ]
+  },
+  "gravitational/teleport": {
+   "read": {},
+   "files": [
+    {"under": "", "was": ["Apache-2.0", "C"], "license": "Apache-2.0 AND AGPL-3.0-only", "conflict": true}
+   ]
+  },
+  "gravitl/netmaker": {
+   "read": {},
+   "files": [
+    {"under": "logic/pro", "was": ["Apache-2.0", "C"], "license": "LicenseRef-scancode-unknown", "conflict": false},
+    {"under": "pro", "was": ["Apache-2.0", "C"], "license": "LicenseRef-scancode-unknown", "conflict": false}
+   ]
+  },
+  "halo-dev/halo": {
+   "read": {},
+   "files": [
+    {"under": "", "was": ["MIT", "C"], "license": "MIT AND GPL-3.0-only", "conflict": true}
+   ]
+  },
+  "handsontable/handsontable": {
+   "read": {},
+   "files": [
+    {"under": "", "was": ["CC-BY-4.0", "C"], "license": "CC-BY-4.0 AND LicenseRef-scancode-proprietary-license", "conflict": true},
+    {"under": "", "was": ["ISC", "C"], "license": "ISC AND LicenseRef-scancode-proprietary-license", "conflict": true}
+   ]
+  },
+  "hdresearch/ziggit": {
+   "read": {},
+   "files": [
+    {"under": "", "was": ["ISC", "C"], "license": "ISC AND GPL-2.0-only", "conflict": true}
+   ]
+  },
+  "houbb/sensitive-word": {
+   "read": {"LICENSE.txt": "Apache-2.0 AND LicenseRef-scancode-unknown"},
+   "files": [
+    {"under": "", "was": ["Apache-2.0", "C"], "license": "Apache-2.0 AND LicenseRef-scancode-unknown", "conflict": false}
+   ]
+  },
+  "hsliuping/TradingAgents-CN": {
+   "read": {},
+   "files": [
+    {"under": "app", "was": ["Apache-2.0", "C"], "license": "LicenseRef-scancode-unknown", "conflict": false},
+    {"under": "core", "was": ["Apache-2.0", "C"], "license": "LicenseRef-scancode-unknown", "conflict": false},
+    {"under": "frontend", "was": ["Apache-2.0", "C"], "license": "LicenseRef-scancode-unknown", "conflict": false},
+    {"under": "tradingagents/core", "was": ["Apache-2.0", "C"], "license": "LicenseRef-scancode-unknown", "conflict": false}
+   ]
+  },
+  "hypit-ai/hypit": {
+   "read": {},
+   "files": [
+    {"under": "", "was": ["Apache-2.0", "C"], "license": "Apache-2.0 AND LicenseRef-scancode-commercial-license", "conflict": true}
+   ]
+  },
+  "integrated-application-development/delphilint": {
+   "read": {},
+   "files": [
+    {"under": "", "was": ["ISC", "C"], "license": "ISC AND LGPL-3.0-only", "conflict": true}
+   ]
+  },
+  "jeecgboot/JeecgBoot": {
+   "read": {"LICENSE": "Apache-2.0 AND LicenseRef-scancode-unknown", "jeecg-boot/LICENSE": "Apache-2.0 AND LicenseRef-scancode-unknown", "jeecgboot-vue3/LICENSE": "MIT AND LicenseRef-scancode-unknown"},
+   "files": [
+    {"under": "", "was": ["Apache-2.0", "C"], "license": "Apache-2.0 AND LicenseRef-scancode-unknown", "conflict": false},
+    {"under": "jeecgboot-vue3/build", "was": ["MIT", "B"], "license": "MIT AND LicenseRef-scancode-unknown", "conflict": true},
+    {"under": "jeecgboot-vue3/electron", "was": ["MIT", "B"], "license": "MIT AND LicenseRef-scancode-unknown", "conflict": true},
+    {"under": "jeecgboot-vue3/mock", "was": ["MIT", "B"], "license": "MIT AND LicenseRef-scancode-unknown", "conflict": true},
+    {"under": "jeecgboot-vue3/src/api", "was": ["MIT", "B"], "license": "MIT AND LicenseRef-scancode-unknown", "conflict": true},
+    {"under": "jeecgboot-vue3/src/components/Application", "was": ["MIT", "B"], "license": "MIT AND LicenseRef-scancode-unknown", "conflict": true},
+    {"under": "jeecgboot-vue3/src/components/CardList", "was": ["MIT", "B"], "license": "MIT AND LicenseRef-scancode-unknown", "conflict": true},
+    {"under": "jeecgboot-vue3/src/components/ContextMenu", "was": ["MIT", "B"], "license": "MIT AND LicenseRef-scancode-unknown", "conflict": true},
+    {"under": "jeecgboot-vue3/src/components/CountDown", "was": ["MIT", "B"], "license": "MIT AND LicenseRef-scancode-unknown", "conflict": true},
+    {"under": "jeecgboot-vue3/src/components/Description", "was": ["MIT", "B"], "license": "MIT AND LicenseRef-scancode-unknown", "conflict": true},
+    {"under": "jeecgboot-vue3/src/components/Drawer", "was": ["MIT", "B"], "license": "MIT AND LicenseRef-scancode-unknown", "conflict": true},
+    {"under": "jeecgboot-vue3/src/components/Form/src/helper.ts", "was": ["MIT", "B"], "license": "MIT AND LicenseRef-scancode-unknown", "conflict": true},
+    {"under": "jeecgboot-vue3/src/components/Form/src/hooks", "was": ["MIT", "B"], "license": "MIT AND LicenseRef-scancode-unknown", "conflict": true},
+    {"under": "jeecgboot-vue3/src/components/Form/src/jeecg/components/JLinkTableCard", "was": ["MIT", "B"], "license": "MIT AND LicenseRef-scancode-unknown", "conflict": true},
+    {"under": "jeecgboot-vue3/src/components/Form/src/jeecg/hooks", "was": ["MIT", "B"], "license": "MIT AND LicenseRef-scancode-unknown", "conflict": true},
+    {"under": "jeecgboot-vue3/src/components/Form/src/props.ts", "was": ["MIT", "B"], "license": "MIT AND LicenseRef-scancode-unknown", "conflict": true},
+    {"under": "jeecgboot-vue3/src/components/Form/src/utils", "was": ["MIT", "B"], "license": "MIT AND LicenseRef-scancode-unknown", "conflict": true},
+    {"under": "jeecgboot-vue3/src/components/JVxeCustom", "was": ["MIT", "B"], "license": "MIT AND LicenseRef-scancode-unknown", "conflict": true},
+    {"under": "jeecgboot-vue3/src/components/Loading", "was": ["MIT", "B"], "license": "MIT AND LicenseRef-scancode-unknown", "conflict": true},
+    {"under": "jeecgboot-vue3/src/components/Menu", "was": ["MIT", "B"], "license": "MIT AND LicenseRef-scancode-unknown", "conflict": true},
+    {"under": "jeecgboot-vue3/src/components/Modal", "was": ["MIT", "B"], "license": "MIT AND LicenseRef-scancode-unknown", "conflict": true},
+    {"under": "jeecgboot-vue3/src/components/Preview", "was": ["MIT", "B"], "license": "MIT AND LicenseRef-scancode-unknown", "conflict": true},
+    {"under": "jeecgboot-vue3/src/components/Qrcode", "was": ["MIT", "B"], "license": "MIT AND LicenseRef-scancode-unknown", "conflict": true},
+    {"under": "jeecgboot-vue3/src/components/Scrollbar", "was": ["MIT", "B"], "license": "MIT AND LicenseRef-scancode-unknown", "conflict": true},
+    {"under": "jeecgboot-vue3/src/components/SimpleMenu", "was": ["MIT", "B"], "license": "MIT AND LicenseRef-scancode-unknown", "conflict": true},
+    {"under": "jeecgboot-vue3/src/components/Table", "was": ["MIT", "B"], "license": "MIT AND LicenseRef-scancode-unknown", "conflict": true},
+    {"under": "jeecgboot-vue3/src/components/Tinymce", "was": ["MIT", "B"], "license": "MIT AND LicenseRef-scancode-unknown", "conflict": true},
+    {"under": "jeecgboot-vue3/src/components/Transition", "was": ["MIT", "B"], "license": "MIT AND LicenseRef-scancode-unknown", "conflict": true},
+    {"under": "jeecgboot-vue3/src/components/Tree", "was": ["MIT", "B"], "license": "MIT AND LicenseRef-scancode-unknown", "conflict": true},
+    {"under": "jeecgboot-vue3/src/components/Tree_backup", "was": ["MIT", "B"], "license": "MIT AND LicenseRef-scancode-unknown", "conflict": true},
+    {"under": "jeecgboot-vue3/src/components/Upload", "was": ["MIT", "B"], "license": "MIT AND LicenseRef-scancode-unknown", "conflict": true},
+    {"under": "jeecgboot-vue3/src/components/jeecg", "was": ["MIT", "B"], "license": "MIT AND LicenseRef-scancode-unknown", "conflict": true},
+    {"under": "jeecgboot-vue3/src/components/registerGlobComp.ts", "was": ["MIT", "B"], "license": "MIT AND LicenseRef-scancode-unknown", "conflict": true},
+    {"under": "jeecgboot-vue3/src/components/wordtpl", "was": ["MIT", "B"], "license": "MIT AND LicenseRef-scancode-unknown", "conflict": true},
+    {"under": "jeecgboot-vue3/src/directives", "was": ["MIT", "B"], "license": "MIT AND LicenseRef-scancode-unknown", "conflict": true},
+    {"under": "jeecgboot-vue3/src/electron", "was": ["MIT", "B"], "license": "MIT AND LicenseRef-scancode-unknown", "conflict": true},
+    {"under": "jeecgboot-vue3/src/hooks", "was": ["MIT", "B"], "license": "MIT AND LicenseRef-scancode-unknown", "conflict": true},
+    {"under": "jeecgboot-vue3/src/layouts", "was": ["MIT", "B"], "license": "MIT AND LicenseRef-scancode-unknown", "conflict": true},
+    {"under": "jeecgboot-vue3/src/locales", "was": ["MIT", "B"], "license": "MIT AND LicenseRef-scancode-unknown", "conflict": true},
+    {"under": "jeecgboot-vue3/src/logics", "was": ["MIT", "B"], "license": "MIT AND LicenseRef-scancode-unknown", "conflict": true},
+    {"under": "jeecgboot-vue3/src/main.ts", "was": ["MIT", "B"], "license": "MIT AND LicenseRef-scancode-unknown", "conflict": true},
+    {"under": "jeecgboot-vue3/src/qiankun", "was": ["MIT", "B"], "license": "MIT AND LicenseRef-scancode-unknown", "conflict": true},
+    {"under": "jeecgboot-vue3/src/router", "was": ["MIT", "B"], "license": "MIT AND LicenseRef-scancode-unknown", "conflict": true},
+    {"under": "jeecgboot-vue3/src/settings", "was": ["MIT", "B"], "license": "MIT AND LicenseRef-scancode-unknown", "conflict": true},
+    {"under": "jeecgboot-vue3/src/store", "was": ["MIT", "B"], "license": "MIT AND LicenseRef-scancode-unknown", "conflict": true},
+    {"under": "jeecgboot-vue3/src/utils", "was": ["MIT", "B"], "license": "MIT AND LicenseRef-scancode-unknown", "conflict": true},
+    {"under": "jeecgboot-vue3/src/views", "was": ["MIT", "B"], "license": "MIT AND LicenseRef-scancode-unknown", "conflict": true},
+    {"under": "jeecgboot-vue3/vite.config.ts", "was": ["MIT", "B"], "license": "MIT AND LicenseRef-scancode-unknown", "conflict": true}
+   ]
+  },
+  "jtroo/kanata": {
+   "read": {},
+   "files": [
+    {"under": "", "was": ["MIT OR Apache-2.0", "C"], "license": "(MIT OR Apache-2.0) AND LGPL-3.0-only", "conflict": true}
+   ]
+  },
+  "jub0t/Concat": {
+   "read": {},
+   "files": [
+    {"under": "", "was": ["Unlicense", "C"], "license": "Unlicense AND AGPL-3.0-only", "conflict": true}
+   ]
+  },
+  "justrach/kuri": {
+   "read": {},
+   "files": [
+    {"under": "", "was": ["MIT", "C"], "license": "MIT AND SSPL-1.0", "conflict": true}
+   ]
+  },
+  "kenzok8/small-package": {
+   "read": {},
+   "files": [
+    {"under": "luci-app-ssr-mudb-server", "was": ["Apache-2.0", "C"], "license": "Apache-2.0 AND GPL-3.0-only", "conflict": true}
+   ]
+  },
+  "kortix-ai/CompanyOS": {
+   "read": {},
+   "files": [
+    {"under": "", "was": ["MIT", "C"], "license": "MIT AND Elastic-2.0", "conflict": true}
+   ]
+  },
+  "kortix-ai/suna": {
+   "read": {},
+   "files": [
+    {"under": "", "was": ["MIT", "C"], "license": "MIT AND Elastic-2.0", "conflict": true}
+   ]
+  },
+  "kuz/DeepMind-Atari-Deep-Q-Learner": {
+   "read": {"dqn/LICENSE": "BSD-2-Clause AND LicenseRef-scancode-unknown"},
+   "files": [
+    {"under": "", "was": ["BSD-2-Clause", "C"], "license": "BSD-2-Clause AND LicenseRef-scancode-unknown", "conflict": false}
+   ]
+  },
+  "labring/FastGPT": {
+   "read": {"LICENSE": "Apache-2.0 AND LicenseRef-scancode-unknown"},
+   "files": [
+    {"under": "", "was": ["Apache-2.0", "B"], "license": "Apache-2.0 AND LicenseRef-scancode-unknown", "conflict": true},
+    {"under": "", "was": ["Apache-2.0", "C"], "license": "Apache-2.0 AND LicenseRef-scancode-unknown", "conflict": false},
+    {"under": "", "was": ["ISC", "C"], "license": "ISC AND Apache-2.0 AND LicenseRef-scancode-unknown", "conflict": true}
+   ]
+  },
+  "labring/sealos": {
+   "read": {},
+   "files": [
+    {"under": "", "was": ["Apache-2.0", "C"], "license": "Apache-2.0 AND SUL-1.0 AND LicenseRef-scancode-proprietary-license", "conflict": true},
+    {"under": "", "was": ["ISC", "C"], "license": "ISC AND SUL-1.0 AND LicenseRef-scancode-proprietary-license", "conflict": true},
+    {"under": "", "was": ["MIT", "C"], "license": "MIT AND SUL-1.0 AND LicenseRef-scancode-proprietary-license", "conflict": true}
+   ]
+  },
+  "langfuse/langfuse": {
+   "read": {"LICENSE": "MIT"},
+   "files": [
+    {"under": "packages/shared/src/server/ee", "was": ["MIT", "C"], "license": "MIT AND LicenseRef-scancode-unknown", "conflict": true},
+    {"under": "web/src/ee", "was": ["MIT", "C"], "license": "MIT AND LicenseRef-scancode-unknown", "conflict": true},
+    {"under": "worker/src/ee", "was": ["MIT", "C"], "license": "MIT AND LicenseRef-scancode-unknown", "conflict": true}
+   ]
+  },
+  "langgenius/dify": {
+   "read": {"LICENSE": "Apache-2.0 AND LicenseRef-scancode-unknown"},
+   "files": [
+    {"under": "", "was": ["Apache-2.0", "B"], "license": "Apache-2.0 AND LicenseRef-scancode-unknown", "conflict": true},
+    {"under": ".github", "was": ["Apache-2.0", "C"], "license": "Apache-2.0 AND LicenseRef-scancode-unknown", "conflict": false},
+    {"under": "api", "was": ["Apache-2.0", "C"], "license": "Apache-2.0 AND LicenseRef-scancode-unknown", "conflict": false},
+    {"under": "dify-agent", "was": ["Apache-2.0", "C"], "license": "Apache-2.0 AND LicenseRef-scancode-unknown", "conflict": false},
+    {"under": "dify-agent-runtime/cmd", "was": ["Apache-2.0", "C"], "license": "Apache-2.0 AND LicenseRef-scancode-unknown", "conflict": false},
+    {"under": "dify-agent-runtime/internal/agentcli", "was": ["Apache-2.0", "C"], "license": "Apache-2.0 AND LicenseRef-scancode-unknown", "conflict": false},
+    {"under": "dify-agent-runtime/internal/cmdutil", "was": ["Apache-2.0", "C"], "license": "Apache-2.0 AND LicenseRef-scancode-unknown", "conflict": false},
+    {"under": "dify-agent-runtime/internal/envvar", "was": ["Apache-2.0", "C"], "license": "Apache-2.0 AND LicenseRef-scancode-unknown", "conflict": false},
+    {"under": "dify-agent-runtime/internal/jobmode", "was": ["Apache-2.0", "C"], "license": "Apache-2.0 AND LicenseRef-scancode-unknown", "conflict": false},
+    {"under": "dify-agent-runtime/internal/landlock", "was": ["Apache-2.0", "C"], "license": "Apache-2.0 AND LicenseRef-scancode-unknown", "conflict": false},
+    {"under": "dify-agent-runtime/internal/runner_exit", "was": ["Apache-2.0", "C"], "license": "Apache-2.0 AND LicenseRef-scancode-unknown", "conflict": false},
+    {"under": "dify-agent-runtime/internal/sanitize", "was": ["Apache-2.0", "C"], "license": "Apache-2.0 AND LicenseRef-scancode-unknown", "conflict": false},
+    {"under": "dify-agent-runtime/internal/server", "was": ["Apache-2.0", "C"], "license": "Apache-2.0 AND LicenseRef-scancode-unknown", "conflict": false},
+    {"under": "dify-agent-runtime/internal/snapshot/excluder.go", "was": ["Apache-2.0", "C"], "license": "Apache-2.0 AND LicenseRef-scancode-unknown", "conflict": false},
+    {"under": "dify-agent-runtime/internal/snapshot/restore.go", "was": ["Apache-2.0", "C"], "license": "Apache-2.0 AND LicenseRef-scancode-unknown", "conflict": false},
+    {"under": "dify-agent-runtime/internal/snapshot/save.go", "was": ["Apache-2.0", "C"], "license": "Apache-2.0 AND LicenseRef-scancode-unknown", "conflict": false},
+    {"under": "docker", "was": ["Apache-2.0", "C"], "license": "Apache-2.0 AND LicenseRef-scancode-unknown", "conflict": false},
+    {"under": "e2e", "was": ["Apache-2.0", "C"], "license": "Apache-2.0 AND LicenseRef-scancode-unknown", "conflict": false},
+    {"under": "packages", "was": ["Apache-2.0", "C"], "license": "Apache-2.0 AND LicenseRef-scancode-unknown", "conflict": false},
+    {"under": "scripts", "was": ["Apache-2.0", "C"], "license": "Apache-2.0 AND LicenseRef-scancode-unknown", "conflict": false},
+    {"under": "web", "was": ["Apache-2.0", "C"], "license": "Apache-2.0 AND LicenseRef-scancode-unknown", "conflict": false}
+   ]
+  },
+  "laurent22/joplin": {
+   "read": {},
+   "files": [
+    {"under": "packages/generator-joplin", "was": ["MIT", "C"], "license": "AGPL-3.0-or-later AND MIT", "conflict": true},
+    {"under": "packages/htmlpack", "was": ["MIT", "C"], "license": "MIT AND AGPL-3.0-or-later", "conflict": true},
+    {"under": "packages/plugins", "was": ["MIT", "C"], "license": "MIT AND AGPL-3.0-or-later", "conflict": true},
+    {"under": "packages/react-native-saf-x", "was": ["MIT", "C"], "license": "AGPL-3.0-or-later AND MIT", "conflict": true}
+   ]
+  },
+  "lemomo-ai/lemo-opuscar": {
+   "read": {},
+   "files": [
+    {"under": "", "was": ["MIT", "C"], "license": "MIT AND CC-BY-NC-4.0 AND CC-BY-4.0", "conflict": true}
+   ]
+  },
+  "libimobiledevice/libimobiledevice": {
+   "read": {"3rd_party/libsrp6a-sha512/LICENSE": "BSD-3-Clause AND MIT-Wu AND LicenseRef-scancode-unknown"},
+   "files": [
+    {"under": "", "was": ["BSD-3-Clause AND MIT-Wu", "C"], "license": "BSD-3-Clause AND MIT-Wu AND LicenseRef-scancode-unknown", "conflict": false}
+   ]
+  },
+  "libjpeg-turbo/libjpeg-turbo": {
+   "read": {"LICENSE.md": "BSD-3-Clause AND IJG AND Zlib AND libpng-2.0 AND BSD-2-Clause AND LicenseRef-scancode-unknown"},
+   "files": [
+    {"under": "", "was": ["BSD-3-Clause AND IJG AND Zlib AND libpng-2.0 AND BSD-2-Clause", "C"], "license": "BSD-3-Clause AND IJG AND Zlib AND libpng-2.0 AND BSD-2-Clause AND LicenseRef-scancode-unknown", "conflict": false}
+   ]
+  },
+  "lobehub/lobehub": {
+   "read": {},
+   "files": [
+    {"under": "packages", "was": ["Apache-2.0", "C"], "license": "Apache-2.0 AND LicenseRef-scancode-proprietary-license", "conflict": true},
+    {"under": "", "was": ["MIT", "C"], "license": "MIT AND Apache-2.0 AND LicenseRef-scancode-proprietary-license", "conflict": true}
+   ]
+  },
+  "logos-storage/questionable": {
+   "read": {"License.md": "Apache-2.0 AND LicenseRef-scancode-unknown"},
+   "files": [
+    {"under": "", "was": ["Apache-2.0", "C"], "license": "Apache-2.0 AND LicenseRef-scancode-unknown", "conflict": false}
+   ]
+  },
+  "logseq/mldoc": {
+   "read": {},
+   "files": [
+    {"under": "", "was": ["ISC", "C"], "license": "ISC AND AGPL-3.0-only AND LicenseRef-scancode-clojure-exception-to-gpl-3.0", "conflict": true}
+   ]
+  },
+  "ltaoo/wx_channels_download": {
+   "read": {"LICENSE": "MIT AND LicenseRef-scancode-unknown"},
+   "files": [
+    {"under": "", "was": ["MIT", "B"], "license": "MIT AND LicenseRef-scancode-unknown", "conflict": true},
+    {"under": "", "was": ["MIT", "C"], "license": "MIT AND LicenseRef-scancode-unknown", "conflict": false}
+   ]
+  },
+  "luanti-org/luanti": {
+   "read": {"irr/LICENSE": "Zlib AND LicenseRef-scancode-unknown"},
+   "files": [
+    {"under": "", "was": ["Zlib", "C"], "license": "Zlib AND LicenseRef-scancode-unknown", "conflict": false}
+   ]
+  },
+  "luc-github/ESP3D": {
+   "read": {},
+   "files": [
+    {"under": "", "was": ["ISC", "C"], "license": "ISC AND GPL-3.0-only", "conflict": true}
+   ]
+  },
+  "macro-inc/macro": {
+   "read": {},
+   "files": [
+    {"under": "", "was": ["ISC", "C"], "license": "ISC AND AGPL-3.0-only", "conflict": true},
+    {"under": "infra", "was": ["MIT", "C"], "license": "MIT AND AGPL-3.0-only", "conflict": true},
+    {"under": "packages", "was": ["MIT", "C"], "license": "MIT AND AGPL-3.0-only", "conflict": true}
+   ]
+  },
+  "mariotaku/moonlight-tv": {
+   "read": {},
+   "files": [
+    {"under": "", "was": ["ISC", "C"], "license": "ISC AND GPL-3.0-only", "conflict": true}
+   ]
+  },
+  "massalabs/massa": {
+   "read": {},
+   "files": [
+    {"under": "", "was": ["MIT OR Apache-2.0", "C"], "license": "(MIT OR Apache-2.0) AND LicenseRef-scancode-warranty-disclaimer AND LicenseRef-scancode-unknown", "conflict": true}
+   ]
+  },
+  "mastra-ai/mastra": {
+   "read": {},
+   "files": [
+    {"under": "packages/_internals/auth/src/ee", "was": ["Apache-2.0", "B"], "license": "Apache-2.0 AND LicenseRef-scancode-unknown", "conflict": true},
+    {"under": "packages/core/src/agent-builder", "was": ["Apache-2.0", "B"], "license": "Apache-2.0 AND LicenseRef-scancode-unknown", "conflict": true},
+    {"under": "packages/editor/src/ee", "was": ["Apache-2.0", "B"], "license": "Apache-2.0 AND LicenseRef-scancode-unknown", "conflict": true},
+    {"under": "packages/playground/src/ee", "was": ["Apache-2.0", "B"], "license": "LicenseRef-scancode-unknown", "conflict": true},
+    {"under": "packages/playground-ui/src/ee", "was": ["Apache-2.0", "B"], "license": "Apache-2.0 AND LicenseRef-scancode-unknown", "conflict": true}
+   ]
+  },
+  "mattermost/mattermost": {
+   "read": {},
+   "files": [
+    {"under": "", "was": ["ISC", "C"], "license": "ISC AND MIT AND AGPL-3.0-only AND Apache-2.0 AND LicenseRef-scancode-generic-trademark AND LicenseRef-scancode-plural-20211124", "conflict": true},
+    {"under": "", "was": ["MIT", "C"], "license": "MIT AND AGPL-3.0-only AND Apache-2.0 AND LicenseRef-scancode-generic-trademark AND LicenseRef-scancode-plural-20211124", "conflict": true}
+   ]
+  },
+  "medusajs/medusa": {
+   "read": {"LICENSE": "MIT AND LicenseRef-scancode-unknown", "packages/admin/dashboard/LICENSE": "MIT AND LicenseRef-scancode-unknown", "packages/core/core-flows/LICENSE": "MIT AND LicenseRef-scancode-unknown", "packages/core/framework/LICENSE": "MIT AND LicenseRef-scancode-unknown", "packages/core/instantsearch-adapter/LICENSE": "MIT AND LicenseRef-scancode-unknown", "packages/core/js-sdk/LICENSE": "MIT AND LicenseRef-scancode-unknown", "packages/core/utils/LICENSE": "MIT AND LicenseRef-scancode-unknown", "packages/medusa/LICENSE": "MIT AND LicenseRef-scancode-unknown", "packages/modules/link-modules/LICENSE": "MIT AND LicenseRef-scancode-unknown", "packages/modules/providers/auth-oidc/LICENSE": "MIT AND LicenseRef-scancode-unknown", "packages/modules/rbac/LICENSE": "MIT AND LicenseRef-scancode-unknown"},
+   "files": [
+    {"under": "", "was": ["ISC", "C"], "license": "ISC AND MIT AND LicenseRef-scancode-unknown", "conflict": true},
+    {"under": "integration-tests", "was": ["MIT", "B"], "license": "MIT AND LicenseRef-scancode-unknown", "conflict": true},
+    {"under": "packages/cli", "was": ["MIT", "B"], "license": "MIT AND LicenseRef-scancode-unknown", "conflict": true},
+    {"under": "packages/core", "was": ["MIT", "B"], "license": "MIT AND LicenseRef-scancode-unknown", "conflict": true},
+    {"under": "packages/design-system/toolbox", "was": ["MIT", "B"], "license": "MIT AND LicenseRef-scancode-unknown", "conflict": true},
+    {"under": "packages/eslint-plugin", "was": ["MIT", "B"], "license": "MIT AND LicenseRef-scancode-unknown", "conflict": true},
+    {"under": "packages/medusa-telemetry", "was": ["MIT", "B"], "license": "MIT AND LicenseRef-scancode-unknown", "conflict": true},
+    {"under": "packages/medusa-test-utils", "was": ["MIT", "B"], "license": "MIT AND LicenseRef-scancode-unknown", "conflict": true},
+    {"under": "packages/modules", "was": ["MIT", "B"], "license": "MIT AND LicenseRef-scancode-unknown", "conflict": true},
+    {"under": "packages/plugins", "was": ["MIT", "B"], "license": "MIT AND LicenseRef-scancode-unknown", "conflict": true},
+    {"under": "www", "was": ["MIT", "B"], "license": "MIT AND LicenseRef-scancode-unknown", "conflict": true},
+    {"under": "", "was": ["MIT", "C"], "license": "MIT AND LicenseRef-scancode-unknown", "conflict": false}
+   ]
+  },
+  "meilisearch/meilisearch": {
+   "read": {},
+   "files": [
+    {"under": "", "was": ["MIT", "C"], "license": "MIT AND BUSL-1.1 AND LicenseRef-scancode-commercial-license", "conflict": true},
+    {"under": "", "was": ["MIT OR Apache-2.0", "C"], "license": "(MIT OR Apache-2.0) AND BUSL-1.1 AND MIT AND LicenseRef-scancode-commercial-license", "conflict": true}
+   ]
+  },
+  "metacraft-labs/codetracer": {
+   "read": {},
+   "files": [
+    {"under": "", "was": ["MIT", "C"], "license": "MIT AND AGPL-3.0-only AND LGPL-2.0-or-later", "conflict": true},
+    {"under": "", "was": ["MIT OR Apache-2.0", "C"], "license": "(MIT OR Apache-2.0) AND AGPL-3.0-only AND LGPL-2.0-or-later", "conflict": true}
+   ]
+  },
+  "metartc/metaRTC": {
+   "read": {"LICENSE": "Apache-2.0 AND LicenseRef-scancode-unknown"},
+   "files": [
+    {"under": "", "was": ["Apache-2.0", "C"], "license": "Apache-2.0 AND LicenseRef-scancode-unknown", "conflict": false}
+   ]
+  },
+  "mihomo-party-org/clash-party": {
+   "read": {},
+   "files": [
+    {"under": "", "was": ["MIT", "C"], "license": "MIT AND GPL-3.0-only", "conflict": true}
+   ]
+  },
+  "mksglu/context-mode": {
+   "read": {},
+   "files": [
+    {"under": "", "was": ["ISC", "C"], "license": "ISC AND Elastic-2.0", "conflict": true}
+   ]
+  },
+  "moeru-ai/airi": {
+   "read": {"packages/stage-ui-spine/LICENSE.md": "MIT AND LicenseRef-scancode-unknown"},
+   "files": [
+    {"under": "packages/stage-ui-spine", "was": ["MIT", "B"], "license": "MIT AND LicenseRef-scancode-unknown", "conflict": true}
+   ]
+  },
+  "monoscope-tech/monoscope": {
+   "read": {},
+   "files": [
+    {"under": "", "was": ["BSD-3-Clause", "C"], "license": "BSD-3-Clause AND AGPL-3.0-only", "conflict": true},
+    {"under": "", "was": ["ISC", "C"], "license": "ISC AND AGPL-3.0-only", "conflict": true}
+   ]
+  },
+  "moonshine-ai/moonshine": {
+   "read": {},
+   "files": [
+    {"under": "language-bindings", "was": ["MIT", "C"], "license": "MIT AND LicenseRef-scancode-proprietary-license AND LicenseRef-scancode-stability-ai-community-2024", "conflict": true}
+   ]
+  },
+  "mozilla/mozjpeg": {
+   "read": {"LICENSE.md": "BSD-3-Clause AND IJG AND Zlib AND LicenseRef-scancode-unknown"},
+   "files": [
+    {"under": "", "was": ["BSD-3-Clause AND IJG AND Zlib", "C"], "license": "BSD-3-Clause AND IJG AND Zlib AND LicenseRef-scancode-unknown", "conflict": false}
+   ]
+  },
+  "multica-ai/multica": {
+   "read": {"LICENSE": "Apache-2.0 AND LicenseRef-scancode-unknown"},
+   "files": [
+    {"under": "", "was": ["Apache-2.0", "B"], "license": "Apache-2.0 AND LicenseRef-scancode-unknown", "conflict": true},
+    {"under": "", "was": ["Apache-2.0", "C"], "license": "Apache-2.0 AND LicenseRef-scancode-unknown", "conflict": false}
+   ]
+  },
+  "n8n-io/n8n": {
+   "read": {},
+   "files": [
+    {"under": "", "was": ["ISC", "C"], "license": "ISC AND SUL-1.0 AND LicenseRef-scancode-n8n-ee-2022", "conflict": true},
+    {"under": "", "was": ["MIT", "C"], "license": "MIT AND SUL-1.0 AND LicenseRef-scancode-n8n-ee-2022", "conflict": true}
+   ]
+  },
+  "nashsu/llm_wiki": {
+   "read": {},
+   "files": [
+    {"under": "", "was": ["MIT", "C"], "license": "MIT AND GPL-3.0-only", "conflict": true}
+   ]
+  },
+  "netdata/netdata": {
+   "read": {},
+   "files": [
+    {"under": "", "was": ["MIT OR Apache-2.0", "C"], "license": "(MIT OR Apache-2.0) AND GPL-3.0-only AND GPL-3.0-or-later", "conflict": true}
+   ]
+  },
+  "nocobase/nocobase": {
+   "read": {},
+   "files": [
+    {"under": "packages/plugins/@nocobase/plugin-mcp-server", "was": ["Apache-2.0", "C"], "license": "Apache-2.0 AND LicenseRef-scancode-commercial-license", "conflict": true}
+   ]
+  },
+  "nocodb/nocodb": {
+   "read": {},
+   "files": [
+    {"under": "", "was": ["ISC", "C"], "license": "ISC AND SUL-1.0", "conflict": true}
+   ]
+  },
+  "novuhq/novu": {
+   "read": {"LICENSE-ENTERPRISE": "LicenseRef-scancode-unknown"},
+   "files": [
+    {"under": "enterprise", "was": ["MIT", "B"], "license": "MIT AND LicenseRef-scancode-unknown", "conflict": true},
+    {"under": "enterprise/packages", "was": ["MIT", "C"], "license": "LicenseRef-scancode-unknown", "conflict": false}
+   ]
+  },
+  "nrnrnr/qc--": {
+   "read": {"mk/LICENCE": "LicenseRef-scancode-public-domain AND LicenseRef-scancode-unknown"},
+   "files": [
+    {"under": "", "was": ["LicenseRef-scancode-public-domain", "C"], "license": "LicenseRef-scancode-public-domain AND LicenseRef-scancode-unknown", "conflict": false}
+   ]
+  },
+  "nwchemgit/nwchem": {
+   "read": {"src/nwpw/nwpwlib/md_xs/FEFF6L/LICENSE": "LicenseRef-scancode-robert-hubley AND LicenseRef-scancode-unknown"},
+   "files": [
+    {"under": "", "was": ["LicenseRef-scancode-robert-hubley", "C"], "license": "LicenseRef-scancode-robert-hubley AND LicenseRef-scancode-unknown", "conflict": false}
+   ]
+  },
+  "nylas/nylas-mail": {
+   "read": {},
+   "files": [
+    {"under": "packages", "was": ["MIT", "C"], "license": "GPL-3.0-only AND MIT", "conflict": true},
+    {"under": "scripts", "was": ["MIT", "C"], "license": "LicenseRef-scancode-proprietary-license AND MIT", "conflict": true}
+   ]
+  },
+  "omnivore-app/omnivore": {
+   "read": {},
+   "files": [
+    {"under": "", "was": ["Apache-2.0", "C"], "license": "Apache-2.0 AND AGPL-3.0-only", "conflict": true},
+    {"under": "", "was": ["ISC", "C"], "license": "ISC AND AGPL-3.0-only", "conflict": true}
+   ]
+  },
+  "open-mpi/ompi": {
+   "read": {"LICENSE": "BSD-3-Clause-Open-MPI AND mpich2 AND LicenseRef-scancode-unknown"},
+   "files": [
+    {"under": "", "was": ["BSD-3-Clause-Open-MPI AND mpich2", "C"], "license": "BSD-3-Clause-Open-MPI AND mpich2 AND LicenseRef-scancode-unknown", "conflict": false}
+   ]
+  },
+  "open-webui/open-webui": {
+   "read": {"LICENSE": "BSD-3-Clause AND LicenseRef-scancode-unknown"},
+   "files": [
+    {"under": "", "was": ["BSD-3-Clause AND MIT", "C"], "license": "BSD-3-Clause AND LicenseRef-scancode-unknown AND MIT", "conflict": true},
+    {"under": "", "was": ["MIT", "C"], "license": "MIT AND BSD-3-Clause AND LicenseRef-scancode-unknown", "conflict": true}
+   ]
+  },
+  "opendatalab/MinerU": {
+   "read": {"LICENSE.md": "Apache-2.0 AND LicenseRef-scancode-unknown"},
+   "files": [
+    {"under": "", "was": ["Apache-2.0", "C"], "license": "Apache-2.0 AND LicenseRef-scancode-unknown", "conflict": true}
+   ]
+  },
+  "openmv/openmv": {
+   "read": {"ports/alif/LICENSE": "BSD-2-Clause AND LicenseRef-scancode-unknown"},
+   "files": [
+    {"under": "", "was": ["BSD-2-Clause", "C"], "license": "BSD-2-Clause AND LicenseRef-scancode-unknown", "conflict": false}
+   ]
+  },
+  "opentoonz/opentoonz": {
+   "read": {"thirdparty/libjpeg-turbo/libjpeg-turbo-2.0.6/LICENSE.md": "BSD-3-Clause AND IJG AND Zlib AND LicenseRef-scancode-unknown"},
+   "files": [
+    {"under": "", "was": ["BSD-3-Clause AND IJG AND Zlib", "C"], "license": "BSD-3-Clause AND IJG AND Zlib AND LicenseRef-scancode-unknown", "conflict": false}
+   ]
+  },
+  "oven-sh/bun": {
+   "read": {},
+   "files": [
+    {"under": "", "was": ["ISC", "C"], "license": "ISC AND MIT AND LGPL-2.0-or-later AND LGPL-2.0-only AND BSD-3-Clause AND GPL-2.0-only AND Apache-2.0 AND LGPL-2.1-only AND BSD-2-Clause AND LLVM-exception", "conflict": true}
+   ]
+  },
+  "overleaf/overleaf": {
+   "read": {},
+   "files": [
+    {"under": "", "was": ["ISC", "C"], "license": "ISC AND AGPL-3.0-only", "conflict": true}
+   ]
+  },
+  "pathwaycom/pathway": {
+   "read": {"LICENSE.txt": "Apache-2.0 AND LicenseRef-scancode-unknown"},
+   "files": [
+    {"under": "", "was": ["Apache-2.0", "C"], "license": "Apache-2.0 AND LicenseRef-scancode-unknown", "conflict": true}
+   ]
+  },
+  "pgdogdev/pgdog": {
+   "read": {},
+   "files": [
+    {"under": "", "was": ["MIT", "C"], "license": "MIT AND AGPL-3.0-only", "conflict": true}
+   ]
+  },
+  "pnpm/pnpm": {
+   "read": {},
+   "files": [
+    {"under": "pnpr", "was": ["MIT", "C"], "license": "MIT AND LicenseRef-scancode-polyform-shield-1.0.0", "conflict": true}
+   ]
+  },
+  "pound-emu/pound": {
+   "read": {},
+   "files": [
+    {"under": "", "was": ["BSD-3-Clause", "C"], "license": "BSD-3-Clause AND GPL-2.0-only AND LGPL-2.0-only", "conflict": true}
+   ]
+  },
+  "rabbitmq/rabbitmq-server": {
+   "read": {},
+   "files": [
+    {"under": "", "was": ["ISC", "C"], "license": "ISC AND MPL-2.0 AND Apache-2.0", "conflict": true}
+   ]
+  },
+  "reactioncommerce/reaction": {
+   "read": {},
+   "files": [
+    {"under": "", "was": ["Apache-2.0", "C"], "license": "GPL-3.0-only AND Apache-2.0", "conflict": true}
+   ]
+  },
+  "ricardoquesada/bluepad32": {
+   "read": {"LICENSE": "Apache-2.0 AND LicenseRef-scancode-unknown"},
+   "files": [
+    {"under": "", "was": ["Apache-2.0", "C"], "license": "Apache-2.0 AND LicenseRef-scancode-unknown", "conflict": false}
+   ]
+  },
+  "rizinorg/rizin": {
+   "read": {},
+   "files": [
+    {"under": "", "was": ["MIT AND ISC", "C"], "license": "MIT AND ISC AND GPL-3.0-only AND LGPL-3.0-only", "conflict": true}
+   ]
+  },
+  "rsta2/circle": {
+   "read": {},
+   "files": [
+    {"under": "", "was": ["ISC", "C"], "license": "ISC AND GPL-3.0-only", "conflict": true}
+   ]
+  },
+  "rustdesk/rustdesk": {
+   "read": {},
+   "files": [
+    {"under": "", "was": ["MIT", "C"], "license": "MIT AND AGPL-3.0-only", "conflict": true}
+   ]
+  },
+  "sabrogden/Ditto": {
+   "read": {},
+   "files": [
+    {"under": "", "was": ["ISC", "C"], "license": "ISC AND GPL-3.0-only", "conflict": true}
+   ]
+  },
+  "saki4510t/UVCCamera": {
+   "read": {"libuvccamera/src/main/jni/libjpeg-turbo-1.5.0/LICENSE.md": "BSD-3-Clause AND IJG AND Zlib AND LicenseRef-scancode-unknown"},
+   "files": [
+    {"under": "", "was": ["BSD-3-Clause AND IJG AND Zlib", "C"], "license": "BSD-3-Clause AND IJG AND Zlib AND LicenseRef-scancode-unknown", "conflict": false}
+   ]
+  },
+  "schrodinger/pymol-open-source": {
+   "read": {"LICENSE": "MIT-CMU AND LicenseRef-scancode-unknown", "contrib/champ/LICENSE": "MIT-CMU AND LicenseRef-scancode-unknown"},
+   "files": [
+    {"under": "", "was": ["MIT-CMU", "C"], "license": "MIT-CMU AND LicenseRef-scancode-unknown", "conflict": false}
+   ]
+  },
+  "sczhou/CodeFormer": {
+   "read": {},
+   "files": [
+    {"under": "", "was": ["Apache-2.0", "C"], "license": "Apache-2.0 AND LicenseRef-scancode-s-lab-1.0", "conflict": true}
+   ]
+  },
+  "sdiehl/wiwinwlh": {
+   "read": {"LICENSE": "LicenseRef-scancode-public-domain AND HPND-sell-MIT-disclaimer-xserver AND LicenseRef-scancode-unknown"},
+   "files": [
+    {"under": "", "was": ["LicenseRef-scancode-public-domain AND HPND-sell-MIT-disclaimer-xserver", "C"], "license": "LicenseRef-scancode-public-domain AND HPND-sell-MIT-disclaimer-xserver AND LicenseRef-scancode-unknown", "conflict": false}
+   ]
+  },
+  "simh/simh": {
+   "read": {"LICENSE.txt": "X11 AND LicenseRef-scancode-unknown"},
+   "files": [
+    {"under": "", "was": ["X11", "C"], "license": "X11 AND LicenseRef-scancode-unknown", "conflict": false}
+   ]
+  },
+  "simplex-chat/simplex-chat": {
+   "read": {},
+   "files": [
+    {"under": "", "was": ["ISC", "C"], "license": "ISC AND AGPL-3.0-only", "conflict": true}
+   ]
+  },
+  "sonic-net/sonic-buildimage": {
+   "read": {},
+   "files": [
+    {"under": "platform/broadcom/sonic-platform-modules-cel", "was": ["Apache-2.0", "C"], "license": "Apache-2.0 AND GPL-2.0-or-later", "conflict": true},
+    {"under": "platform/broadcom/sonic-platform-modules-dell", "was": ["Apache-2.0", "C"], "license": "Apache-2.0 AND GPL-2.0-or-later", "conflict": true},
+    {"under": "platform/broadcom/sonic-platform-modules-micas", "was": ["Apache-2.0", "C"], "license": "Apache-2.0 AND GPL-2.0-or-later", "conflict": true},
+    {"under": "platform/broadcom/sonic-platform-modules-ragile", "was": ["Apache-2.0", "C"], "license": "Apache-2.0 AND GPL-2.0-or-later", "conflict": true},
+    {"under": "platform/broadcom/sonic-platform-modules-tencent", "was": ["Apache-2.0", "C"], "license": "Apache-2.0 AND GPL-2.0-or-later", "conflict": true},
+    {"under": "platform/marvell-teralynx", "was": ["Apache-2.0", "C"], "license": "Apache-2.0 AND GPL-2.0-or-later", "conflict": true},
+    {"under": "platform/micas-vs", "was": ["Apache-2.0", "C"], "license": "Apache-2.0 AND GPL-2.0-or-later", "conflict": true},
+    {"under": "src/sonic-yang-mgmt", "was": ["Apache-2.0", "C"], "license": "GPL-3.0-only AND Apache-2.0", "conflict": true},
+    {"under": "src/sonic-yang-models", "was": ["Apache-2.0", "C"], "license": "GPL-3.0-only AND Apache-2.0", "conflict": true}
+   ]
+  },
+  "sourcegraph/sourcegraph-public-snapshot": {
+   "read": {},
+   "files": [
+    {"under": "", "was": ["Apache-2.0", "C"], "license": "Apache-2.0 AND LicenseRef-scancode-sourcegraph-enterprise-2018", "conflict": true}
+   ]
+  },
+  "spacemeowx2/switch-lan-play": {
+   "read": {},
+   "files": [
+    {"under": "", "was": ["MIT", "C"], "license": "MIT AND GPL-3.0-only", "conflict": true}
+   ]
+  },
+  "spdk/spdk": {
+   "read": {"LICENSE": "Intel AND BSD-3-Clause AND BSD-2-Clause AND LicenseRef-scancode-unknown"},
+   "files": [
+    {"under": "", "was": ["Intel AND BSD-3-Clause AND BSD-2-Clause", "C"], "license": "Intel AND BSD-3-Clause AND BSD-2-Clause AND LicenseRef-scancode-unknown", "conflict": false}
+   ]
+  },
+  "stategraph/stategraph": {
+   "read": {},
+   "files": [
+    {"under": "", "was": ["MIT OR Apache-2.0", "C"], "license": "(MIT OR Apache-2.0) AND MPL-2.0", "conflict": true}
+   ]
+  },
+  "storytold/photocraft": {
+   "read": {"crates/ui-egui/src/i18n/LICENSE-translations.txt": "(MIT OR Apache-2.0) AND MIT AND Apache-2.0 AND LicenseRef-scancode-unknown"},
+   "files": [
+    {"under": "", "was": ["(MIT OR Apache-2.0) AND MIT AND Apache-2.0", "C"], "license": "(MIT OR Apache-2.0) AND MIT AND Apache-2.0 AND LicenseRef-scancode-unknown", "conflict": false}
+   ]
+  },
+  "strapi/strapi": {
+   "read": {"packages/admin-test-utils/LICENSE": "MIT AND LicenseRef-scancode-unknown", "packages/plugins/cloud/LICENSE": "MIT AND LicenseRef-scancode-unknown", "packages/cli/cloud/LICENSE": "MIT AND LicenseRef-scancode-unknown", "packages/cli/create-strapi-app/LICENSE": "MIT AND LicenseRef-scancode-unknown", "packages/core/admin/LICENSE": "MIT AND LicenseRef-scancode-unknown", "packages/core/content-manager/LICENSE": "MIT AND LicenseRef-scancode-unknown", "packages/core/content-type-builder/LICENSE": "MIT AND LicenseRef-scancode-unknown", "packages/core/core/LICENSE": "MIT AND LicenseRef-scancode-unknown", "packages/core/data-transfer/LICENSE": "MIT AND LicenseRef-scancode-unknown", "packages/core/database/LICENSE": "MIT AND LicenseRef-scancode-unknown", "packages/core/email/LICENSE": "MIT AND LicenseRef-scancode-unknown", "packages/core/openapi/LICENSE": "MIT AND LicenseRef-scancode-unknown", "packages/core/permissions/LICENSE": "MIT AND LicenseRef-scancode-unknown", "packages/core/strapi/LICENSE": "MIT AND LicenseRef-scancode-unknown", "packages/core/upload/LICENSE": "MIT AND LicenseRef-scancode-unknown", "packages/core/utils/LICENSE": "MIT AND LicenseRef-scancode-unknown", "packages/generators/generators/LICENSE": "MIT AND LicenseRef-scancode-unknown", "packages/plugins/color-picker/LICENSE": "MIT AND LicenseRef-scancode-unknown", "packages/plugins/documentation/LICENSE": "MIT AND LicenseRef-scancode-unknown", "packages/plugins/graphql/LICENSE": "MIT AND LicenseRef-scancode-unknown", "packages/plugins/i18n/LICENSE": "MIT AND LicenseRef-scancode-unknown", "packages/plugins/sentry/LICENSE": "MIT AND LicenseRef-scancode-unknown", "packages/plugins/users-permissions/LICENSE": "MIT AND LicenseRef-scancode-unknown", "packages/providers/email-amazon-ses/LICENSE": "MIT AND LicenseRef-scancode-unknown", "packages/providers/email-mailgun/LICENSE": "MIT AND LicenseRef-scancode-unknown", "packages/providers/email-nodemailer/LICENSE": "MIT AND LicenseRef-scancode-unknown", "packages/providers/email-sendgrid/LICENSE": "MIT AND LicenseRef-scancode-unknown", "packages/providers/email-sendmail/LICENSE": "MIT AND LicenseRef-scancode-unknown", "packages/providers/upload-aws-s3/LICENSE": "MIT AND LicenseRef-scancode-unknown", "packages/providers/upload-cloudinary/LICENSE": "MIT AND LicenseRef-scancode-unknown", "packages/providers/upload-local/LICENSE": "MIT AND LicenseRef-scancode-unknown", "packages/utils/logger/LICENSE": "MIT AND LicenseRef-scancode-unknown", "packages/utils/typescript/LICENSE": "MIT AND LicenseRef-scancode-unknown", "packages/utils/upgrade/LICENSE": "MIT AND LicenseRef-scancode-unknown"},
+   "files": [
+    {"under": "packages", "was": ["MIT", "B"], "license": "MIT AND LicenseRef-scancode-unknown", "conflict": true},
+    {"under": "packages/cli", "was": ["MIT", "C"], "license": "MIT AND LicenseRef-scancode-unknown", "conflict": false},
+    {"under": "packages/core/admin/admin", "was": ["MIT", "C"], "license": "MIT AND LicenseRef-scancode-unknown", "conflict": false},
+    {"under": "packages/core/admin/ee", "was": ["MIT", "C"], "license": "LicenseRef-scancode-unknown", "conflict": false, "license_files": {"packages/core/admin/ee/LICENSE": "LicenseRef-scancode-unknown"}},
+    {"under": "packages/core/admin/server", "was": ["MIT", "C"], "license": "MIT AND LicenseRef-scancode-unknown", "conflict": false},
+    {"under": "packages/core/admin/shared", "was": ["MIT", "C"], "license": "MIT AND LicenseRef-scancode-unknown", "conflict": false},
+    {"under": "packages/core/content-manager", "was": ["MIT", "C"], "license": "MIT AND LicenseRef-scancode-unknown", "conflict": false},
+    {"under": "packages/core/content-type-builder", "was": ["MIT", "C"], "license": "MIT AND LicenseRef-scancode-unknown", "conflict": false},
+    {"under": "packages/core/core", "was": ["MIT", "C"], "license": "MIT AND LicenseRef-scancode-unknown", "conflict": false},
+    {"under": "packages/core/data-transfer", "was": ["MIT", "C"], "license": "MIT AND LicenseRef-scancode-unknown", "conflict": false},
+    {"under": "packages/core/database", "was": ["MIT", "C"], "license": "MIT AND LicenseRef-scancode-unknown", "conflict": false},
+    {"under": "packages/core/email", "was": ["MIT", "C"], "license": "MIT AND LicenseRef-scancode-unknown", "conflict": false},
+    {"under": "packages/core/openapi", "was": ["MIT", "C"], "license": "MIT AND LicenseRef-scancode-unknown", "conflict": false},
+    {"under": "packages/core/permissions", "was": ["MIT", "C"], "license": "MIT AND LicenseRef-scancode-unknown", "conflict": false},
+    {"under": "packages/core/strapi", "was": ["MIT", "C"], "license": "MIT AND LicenseRef-scancode-unknown", "conflict": false},
+    {"under": "packages/core/upload", "was": ["MIT", "C"], "license": "MIT AND LicenseRef-scancode-unknown", "conflict": false},
+    {"under": "packages/core/utils", "was": ["MIT", "C"], "license": "MIT AND LicenseRef-scancode-unknown", "conflict": false},
+    {"under": "packages/generators", "was": ["MIT", "C"], "license": "MIT AND LicenseRef-scancode-unknown", "conflict": false},
+    {"under": "packages/plugins", "was": ["MIT", "C"], "license": "MIT AND LicenseRef-scancode-unknown", "conflict": false},
+    {"under": "packages/providers", "was": ["MIT", "C"], "license": "MIT AND LicenseRef-scancode-unknown", "conflict": false},
+    {"under": "packages/utils/logger", "was": ["MIT", "C"], "license": "MIT AND LicenseRef-scancode-unknown", "conflict": false},
+    {"under": "packages/utils/typescript", "was": ["MIT", "C"], "license": "MIT AND LicenseRef-scancode-unknown", "conflict": false},
+    {"under": "packages/utils/upgrade", "was": ["MIT", "C"], "license": "MIT AND LicenseRef-scancode-unknown", "conflict": false}
+   ]
+  },
+  "supercollider/supercollider": {
+   "read": {},
+   "files": [
+    {"under": "", "was": ["ISC", "C"], "license": "ISC AND GPL-3.0-only", "conflict": true}
+   ]
+  },
+  "synrc/fs": {
+   "read": {"LICENSE": "pkgconf AND 0BSD AND LicenseRef-scancode-unknown"},
+   "files": [
+    {"under": "", "was": ["pkgconf AND 0BSD", "C"], "license": "pkgconf AND 0BSD AND LicenseRef-scancode-unknown", "conflict": false}
+   ]
+  },
+  "synrc/n2o": {
+   "read": {"LICENSE": "pkgconf AND 0BSD AND LicenseRef-scancode-unknown"},
+   "files": [
+    {"under": "", "was": ["pkgconf AND 0BSD", "C"], "license": "pkgconf AND 0BSD AND LicenseRef-scancode-unknown", "conflict": false}
+   ]
+  },
+  "tamarin-prover/tamarin-prover": {
+   "read": {},
+   "files": [
+    {"under": "", "was": ["MIT", "C"], "license": "MIT AND GPL-3.0-only", "conflict": true}
+   ]
+  },
+  "tanersener/mobile-ffmpeg": {
+   "read": {"src/jpeg/LICENSE.md": "BSD-3-Clause AND IJG AND Zlib AND LicenseRef-scancode-unknown"},
+   "files": [
+    {"under": "", "was": ["BSD-3-Clause AND IJG AND Zlib", "C"], "license": "BSD-3-Clause AND IJG AND Zlib AND LicenseRef-scancode-unknown", "conflict": false},
+    {"under": "", "was": ["ISC", "C"], "license": "ISC AND LGPL-2.1-or-later AND LGPL-2.1-only AND BSD-2-Clause AND LicenseRef-scancode-proprietary-license AND BSD-3-Clause AND GPL-2.0-only", "conflict": true}
+   ]
+  },
+  "the1812/Bilibili-Evolved": {
+   "read": {"LICENCE.md": "MIT AND LicenseRef-scancode-unknown"},
+   "files": [
+    {"under": "", "was": ["MIT", "B"], "license": "MIT AND LicenseRef-scancode-unknown", "conflict": true}
+   ]
+  },
+  "tinyhumansai/openhuman": {
+   "read": {},
+   "files": [
+    {"under": "", "was": ["MIT", "C"], "license": "MIT AND GPL-3.0-only", "conflict": true}
+   ]
+  },
+  "trailbaseio/trailbase": {
+   "read": {},
+   "files": [
+    {"under": "crates", "was": ["Apache-2.0 OR OSL-3.0", "C"], "license": "(Apache-2.0 OR OSL-3.0) AND OSL-3.0", "conflict": true}
+   ]
+  },
+  "twentyhq/twenty": {
+   "read": {},
+   "files": [
+    {"under": "", "was": ["MIT", "C"], "license": "MIT AND AGPL-3.0-only AND LicenseRef-scancode-commercial-license AND LicenseRef-scancode-gitlab-ee", "conflict": true}
+   ]
+  },
+  "unclecode/crawl4ai": {
+   "read": {"LICENSE": "Apache-2.0 AND LicenseRef-scancode-unknown"},
+   "files": [
+    {"under": "", "was": ["Apache-2.0", "B"], "license": "Apache-2.0 AND LicenseRef-scancode-unknown", "conflict": true}
+   ]
+  },
+  "unicorn-engine/unicorn": {
+   "read": {},
+   "files": [
+    {"under": "", "was": ["BSD-3-Clause", "C"], "license": "BSD-3-Clause AND GPL-2.0-only AND LGPL-2.0-only", "conflict": true}
+   ]
+  },
+  "vectordotdev/vector": {
+   "read": {},
+   "files": [
+    {"under": "lib/vector-vrl", "was": ["MIT", "C"], "license": "MIT AND MPL-2.0", "conflict": true}
+   ]
+  },
+  "vicinaehq/vicinae": {
+   "read": {},
+   "files": [
+    {"under": "", "was": ["ISC", "C"], "license": "ISC AND GPL-3.0-only", "conflict": true},
+    {"under": "", "was": ["MIT", "C"], "license": "MIT AND GPL-3.0-only", "conflict": true}
+   ]
+  },
+  "volcengine/OpenViking": {
+   "read": {},
+   "files": [
+    {"under": "npm", "was": ["Apache-2.0", "C"], "license": "Apache-2.0 AND AGPL-3.0-only", "conflict": true}
+   ]
+  },
+  "wandenberg/nginx-push-stream-module": {
+   "read": {},
+   "files": [
+    {"under": "", "was": ["MIT", "C"], "license": "MIT AND GPL-3.0-only AND GPL-3.0-or-later AND GPL-1.0-or-later", "conflict": true}
+   ]
+  },
+  "warmcat/libwebsockets": {
+   "read": {"contrib/mcufont/LICENSE": "MIT AND LicenseRef-scancode-public-domain AND LicenseRef-scancode-unknown"},
+   "files": [
+    {"under": "", "was": ["MIT AND LicenseRef-scancode-public-domain", "C"], "license": "MIT AND LicenseRef-scancode-public-domain AND LicenseRef-scancode-unknown", "conflict": false}
+   ]
+  },
+  "wealthfolio/wealthfolio": {
+   "read": {},
+   "files": [
+    {"under": "", "was": ["MIT", "C"], "license": "MIT AND AGPL-3.0-only", "conflict": true}
+   ]
+  },
+  "weaviate/weaviate": {
+   "read": {"wl/LICENSE-WEAVIATE": "LicenseRef-scancode-unknown"},
+   "files": [
+    {"under": "wl", "was": ["BSD-3-Clause", "C"], "license": "LicenseRef-scancode-unknown", "conflict": false}
+   ]
+  },
+  "windmill-labs/windmill": {
+   "read": {},
+   "files": [
+    {"under": "chat-sdk", "was": ["Apache-2.0", "C"], "license": "Apache-2.0 AND AGPL-3.0-only AND AGPL-3.0-or-later AND LicenseRef-scancode-proprietary-license", "conflict": true},
+    {"under": "cli", "was": ["Apache-2.0", "C"], "license": "Apache-2.0 AND AGPL-3.0-only AND AGPL-3.0-or-later AND LicenseRef-scancode-proprietary-license", "conflict": true},
+    {"under": "typescript-client", "was": ["Apache-2.0", "C"], "license": "Apache-2.0 AND AGPL-3.0-only AND AGPL-3.0-or-later AND LicenseRef-scancode-proprietary-license", "conflict": true},
+    {"under": "windmill-yaml-validator", "was": ["Apache-2.0", "C"], "license": "Apache-2.0 AND AGPL-3.0-only AND AGPL-3.0-or-later AND LicenseRef-scancode-proprietary-license", "conflict": true}
+   ]
+  },
+  "wine-mirror/wine": {
+   "read": {"libs/icucommon/LICENSE": "LicenseRef-scancode-unicode AND ICU AND LicenseRef-scancode-unknown"},
+   "files": [
+    {"under": "", "was": ["LicenseRef-scancode-unicode AND ICU", "C"], "license": "LicenseRef-scancode-unicode AND ICU AND LicenseRef-scancode-unknown", "conflict": false}
+   ]
+  },
+  "wxiaoqi/Spring-Cloud-Platform": {
+   "read": {"LICENSE": "Apache-2.0 AND LicenseRef-scancode-gtpl-v3 AND LicenseRef-scancode-unknown"},
+   "files": [
+    {"under": "", "was": ["Apache-2.0 AND LicenseRef-scancode-gtpl-v3", "C"], "license": "Apache-2.0 AND LicenseRef-scancode-gtpl-v3 AND LicenseRef-scancode-unknown", "conflict": false}
+   ]
+  },
+  "xapi-project/xen-api": {
+   "read": {},
+   "files": [
+    {"under": "python3", "was": ["BSD-2-Clause", "C"], "license": "BSD-2-Clause AND LGPL-2.1-only AND LicenseRef-scancode-generic-exception AND LGPL-2.1-or-later AND LGPL-2.0-or-later", "conflict": true}
+   ]
+  },
+  "xiaojieonly/Ehviewer_CN_SXJ": {
+   "read": {"app/src/main/cpp/jni/libjpeg-turbo/libjpeg-turbo/LICENSE.md": "BSD-3-Clause AND IJG AND Zlib AND LicenseRef-scancode-unknown"},
+   "files": [
+    {"under": "", "was": ["BSD-3-Clause AND IJG AND Zlib", "C"], "license": "BSD-3-Clause AND IJG AND Zlib AND LicenseRef-scancode-unknown", "conflict": false}
+   ]
+  },
+  "yugabyte/yugabyte-db": {
+   "read": {"LICENSE.md": "Apache-2.0 AND BSD-3-Clause AND LicenseRef-scancode-unknown"},
+   "files": [
+    {"under": "", "was": ["Apache-2.0 AND BSD-3-Clause", "C"], "license": "Apache-2.0 AND BSD-3-Clause AND LicenseRef-scancode-unknown", "conflict": false}
+   ]
+  },
+  "zed-industries/zed": {
+   "read": {},
+   "files": [
+    {"under": "", "was": ["MIT OR Apache-2.0", "C"], "license": "(MIT OR Apache-2.0) AND Apache-2.0 AND GPL-3.0-only", "conflict": true}
+   ]
+  },
+  "zitadel/zitadel": {
+   "read": {},
+   "files": [
+    {"under": "", "was": ["Apache-2.0", "C"], "license": "Apache-2.0 AND AGPL-3.0-only", "conflict": true},
+    {"under": "packages", "was": ["MIT", "C"], "license": "MIT AND AGPL-3.0-only", "conflict": true}
+   ]
+  },
+  "zslwyuan/PAAS_V1.0": {
+   "read": {},
+   "files": [
+    {"under": "ext/ply", "was": ["BSD-3-Clause", "C"], "license": "BSD-3-Clause AND MIT AND LGPL-2.0-or-later AND LicenseRef-scancode-proprietary-license AND GPL-3.0-only", "conflict": true}
+   ]
+  }
+ }
+}

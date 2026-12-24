@@ -30,7 +30,7 @@ import struct
 import threading
 from collections.abc import Iterable, Sequence
 from compression import zstd
-from concurrent.futures import ThreadPoolExecutor
+from concurrent.futures import Future, ThreadPoolExecutor
 from dataclasses import dataclass
 from functools import lru_cache
 from pathlib import Path
@@ -41,7 +41,7 @@ import numpy as np
 import tantivy
 from tantivy import Occur, Query
 
-from provgrep import compatibility, dense
+from provgrep import compatibility, corrections, dense
 from provgrep.compatibility import Verdict
 
 FIELDS = {"symbol": 2.0, "doc": 2.0, "path": 1.0, "code": 1.0}
@@ -283,6 +283,9 @@ class Index:
         # its segment's first one plus its address there, with no read of the document.
         self._firsts = [_firsts(n, s) for n, s in enumerate(self._searchers)]
         self._schema = schema()
+        self._corrections = corrections.load(self.manifest.get("stage_key"))
+        self._corrected = self._where_corrected()
+        self._wrong = [self._matching(n, self._corrected) for n in range(self.partitions)]
         self._documents = sum(searcher.num_docs for searcher in self._searchers)
         # Documents with a term, by field and term: each count is a lookup in every partition's
         # term dictionary, and a query is typed a word at a time, each search the words before.
@@ -364,29 +367,31 @@ class Index:
         if levels:
             filters.append(self._any("level", levels))
         clauses += [(Occur.Must, Query.const_score_query(f, 0.0)) for f in filters]
-        combined = Query.boolean_query(clauses)
         vectors = self.vectors if text is not None else None  # nothing to order by without words
         depth = max(offset + limit, RERANK) if vectors is not None else offset + limit
-        searches = [self._pool.submit(s.search, combined, depth) for s in self._searchers]
+        # What corrections.py puts right is dropped from what is found. A query that leaves out its
+        # 420 directories takes six times as long, so it is for when they fill the results. The
+        # total still counts the ones further down, about 1% of it.
+        wrong = self._corrected if licenses != "any" or project is not None else None
+        spare = 0 if wrong is None else RERANK
+        searches = self._submit(clauses, depth + spare)
         # The query is embedded while the shards are searched: it needs none of their results.
         meaning = self._meaning(query) if vectors is not None else None
-        found = [future.result() for future in searches]
-        hits = sorted(
-            ((score, n, address) for n, part in enumerate(found) for score, address in part.hits),
-            key=lambda hit: -hit[0],
-        )[:depth]
-        # A snippet is (partition, its id there).
-        ranked = [
-            (score, (n, self._firsts[n][address.segment_ord] + address.doc))
-            for score, n, address in hits
-        ]
+        total, ranked = self._ranked(searches, depth + spare)
+        if wrong is not None:
+            right = [hit for hit in ranked if hit[1][1] not in self._wrong[hit[1][0]]]
+            if len(right) < depth and len(ranked) < total:
+                clauses.append((Occur.MustNot, wrong))
+                total, right = self._ranked(self._submit(clauses, depth), depth)
+            else:
+                total -= len(ranked) - len(right)
+            ranked = right[:depth]
         if vectors is not None:
             head = [snippet for _, snippet in ranked[:RERANK]]
             cosines = vectors.similarity(meaning, head)
             ranked = sorted(zip(cosines, head, strict=True), key=lambda h: -h[0]) + ranked[RERANK:]
         ranked = ranked[offset : offset + limit]
         rows = self._rows([snippet for _, snippet in ranked])
-        total = sum(part.count for part in found)  # type: ignore[attr-defined]  # not in its stubs
         return Page(total, [_result(rows[snippet], score, project) for score, snippet in ranked])
 
     def snippet(self, id: str, copies: int = MAX_COPIES) -> Snippet | None:
@@ -456,6 +461,46 @@ class Index:
             )
         return self._compatible[project]
 
+    def _submit(self, clauses: list[tuple[Occur, Query]], depth: int) -> list[Future[Any]]:
+        query = Query.boolean_query(clauses)
+        return [self._pool.submit(s.search, query, depth) for s in self._searchers]
+
+    def _ranked(
+        self, searches: list[Future[Any]], depth: int
+    ) -> tuple[int, list[tuple[float, tuple[int, int]]]]:
+        """How many snippets the partitions found, and the best of them with their scores. A
+        snippet is (partition, its id there)."""
+        found = [future.result() for future in searches]
+        hits = sorted(
+            ((score, n, address) for n, part in enumerate(found) for score, address in part.hits),
+            key=lambda hit: -hit[0],
+        )[:depth]
+        return sum(part.count for part in found), [
+            (score, (n, self._firsts[n][address.segment_ord] + address.doc))
+            for score, n, address in hits
+        ]
+
+    def _matching(self, n: int, query: Query | None) -> set[int]:
+        """The snippets of partition n that a query finds."""
+        if query is None:
+            return set()
+        count = self._searchers[n].search(query, 1).count  # type: ignore[attr-defined]
+        found = self._searchers[n].search(query, max(count, 1))
+        return {self._firsts[n][address.segment_ord] + address.doc for _, address in found.hits}
+
+    def _where_corrected(self) -> Query | None:
+        """The documents whose license corrections.py puts right, which no license filter passes:
+        by the words of their path, so others that have them all, at the same level and under the
+        same license, are left out too: 17,535 functions beside the 202,998 to put right."""
+        files = []
+        for c in itertools.chain.from_iterable(self._corrections.values()):
+            words = {t for w in terms(f"{c.repo} {c.under}") for t in _ANALYZER.analyze(w)}
+            licenses = [" + ".join(sorted(spdx.lower() for spdx in way)) for way in c.was_choices]
+            fields = {"path": sorted(words), "level": [c.level], "license": licenses}
+            clauses = [(Occur.Must, self._all(field, values)) for field, values in fields.items()]
+            files.append((Occur.Should, Query.boolean_query(clauses)))
+        return Query.boolean_query(files) if files else None
+
     def _all(self, field: str, values: Sequence[str]) -> Query:
         return Query.boolean_query(
             [(Occur.Must, Query.term_query(self._schema, field, v)) for v in values]
@@ -488,7 +533,17 @@ class Index:
                 f" JOIN repos r ON r.id = f.repo WHERE f.id IN ({','.join('?' * len(listed))})",
                 listed,
             ).fetchall()
-        return {row[0]: (*row[1:], self._texts) for row in rows}
+        return {row[0]: self._put_right((*row[1:], self._texts)) for row in rows}
+
+    def _put_right(self, file: tuple[Any, ...]) -> tuple[Any, ...]:
+        """A file's row with its license as corrections.py has it."""
+        repo, _, _, path, _, expression, _, _, _, level = file[:10]
+        for c in self._corrections.get(repo, ()):
+            if c.covers(path, expression, level):
+                evidence = json.dumps(c.evidence(json.loads(file[11])))
+                license = (c.expression, json.dumps(c.choices), 0, c.shareable, "C", c.conflict)
+                return (*file[:5], *license, evidence, *file[12:])
+        return file
 
     def _rows(self, snippets: list[tuple[int, int]]) -> dict[tuple[int, int], tuple[Any, ...]]:
         """The rows of snippets, by (partition, id): its location's file row, the location, and
