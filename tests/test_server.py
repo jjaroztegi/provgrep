@@ -19,6 +19,8 @@ def test_api(index: search.Index) -> None:
     assert len(copies) == 2
     one = client.get(f"/api/snippets/{picture['id']}", params={"copies": "1"}).json()
     assert (len(one["copies"]), one["result"]["copies"]) == (1, 2)
+    none = client.get(f"/api/snippets/{picture['id']}", params={"copies": "0"}).json()
+    assert (none["copies"], none["result"]["copies"]) == ([], 2)
     for wanted in ("-1", "²", "9" * 5000):  # int() refuses the last two
         bad = client.get(f"/api/snippets/{picture['id']}", params={"copies": wanted})
         assert bad.status_code == 400
