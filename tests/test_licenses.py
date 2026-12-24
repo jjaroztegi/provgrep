@@ -13,6 +13,7 @@ from provgrep.licenses import (
     header_end,
     permissive,
     resolve_tree,
+    shareable,
 )
 
 
@@ -205,6 +206,31 @@ be used in production if you
 """
 
 
+# novuhq/novu at LICENSE-ENTERPRISE. Its README says that all of enterprise/ is under it.
+NOVU = """Portions of this software are licensed as follows:
+
+* All content that resides under https://github.com/novuhq/novu/tree/next/enterprise/packages and is licensed under the license defined in "https://github.com/novuhq/novu/blob/next/EE-PACKAGES-LICENSE".
+* Content outside of the above mentioned directories or restrictions above is available under the "MIT" license as defined below.
+
+Novu Proprietary Software License
+
+You may not rent, lease, lend, sell, redistribute, sublicense or provide commercial hosting services with the Software. You may not use the Software without obtaining prior written approval from Novu.
+"""  # noqa: E501
+# strapi/strapi at packages/core/admin/LICENSE: the terms of ee/ are in the file, before the rest
+STRAPI = """Portions of the Strapi software are licensed as follows:
+
+* All software that resides under an "ee/" directory (the "EE Software"), if that directory exists, is licensed under the license defined below.
+
+Enterprise License
+
+If you or the company you represent has entered into a written agreement referencing the Enterprise Edition of the Strapi source code available at https://github.com/strapi/strapi, then such agreement applies to your use of the Enterprise Edition of the Strapi Software.
+
+* All software outside of the above-mentioned directories or restrictions above is available under the "MIT Expat" license as set forth below.
+
+MIT Expat License
+"""  # noqa: E501
+
+
 def _license_of(tmp_path: Path, license_text: str) -> str | None:
     (tmp_path / "LICENSE").write_text(license_text, encoding="utf-8")
     (tmp_path / "a.py").write_text("x = 1\n")
@@ -258,6 +284,122 @@ def test_directories_a_license_file_sets_apart(tmp_path: Path) -> None:
     resolved = resolve_tree(tmp_path)
     assert resolved["app/a.ts"].expression == "MIT"
     assert not permissive(resolved["ee/api/a.ts"].expression)
+
+
+def test_a_short_prohibition_is_heard(tmp_path: Path) -> None:
+    mit = _text("mit")
+    for clause in (
+        "Commercial use is prohibited.",
+        "You may not sell this software.",
+        "For non-commercial use only.",
+        "禁止商用。",
+    ):
+        # Above the license, below it, on its last line, and inside it.
+        inside = mit.replace("following conditions:", f"following conditions: {clause}", 1)
+        assert inside != mit
+        for changed in (f"{clause}\n\n{mit}", f"{mit}\n{clause}", f"{mit} {clause}", inside):
+            expression = _license_of(tmp_path, changed)
+            assert not permissive(expression), changed
+            assert not shareable(expression)
+    # In a license file of its own, nearer than the project's.
+    assert _license_of(tmp_path, mit) == "MIT"
+    (tmp_path / "sub").mkdir()
+    (tmp_path / "sub" / "a.py").write_text("x = 1\n")
+    (tmp_path / "sub" / "LICENSE").write_text("Commercial use is prohibited.")
+    assert resolve_tree(tmp_path)["sub/a.py"].expression == UNKNOWN
+    # What the text of a license says itself forbids nothing more, nor does the use of a name.
+    assert _license_of(tmp_path, _text("apache-2.0")) == "Apache-2.0"
+    assert _license_of(tmp_path, f"{mit}\nYou may not use the name of Acme to sell it.") == "MIT"
+
+
+def test_what_is_beside_a_reservation(tmp_path: Path) -> None:
+    mit = _text("mit")
+    enterprise = "enterprise/workers/observer/src/session-observer.ts"  # its real path in Novu
+    community = "apps/api/src/app.ts"
+    for path in (enterprise, community, "ee/a.ts", "ee/sub/a.ts", "ee/vendor/x/a.ts", "ee/own.ts"):
+        (tmp_path / path).parent.mkdir(parents=True, exist_ok=True)
+        (tmp_path / path).write_text("export const a = 1;\n")
+    (tmp_path / "LICENSE-MIT").write_text(mit, encoding="utf-8")
+    (tmp_path / "LICENSE-ENTERPRISE").write_text(NOVU, encoding="utf-8")
+    resolved = resolve_tree(tmp_path)
+    assert resolved[community].expression == "MIT"
+    assert resolved[enterprise].expression == UNKNOWN
+    assert resolved[enterprise].conflict
+    reserved = Evidence("reserved_directory", "enterprise", UNKNOWN)
+    assert reserved in resolved[enterprise].evidence
+    (tmp_path / "LICENSE-ENTERPRISE").unlink()
+
+    # Terms beside a reservation that nothing ties to its directories are the whole project's.
+    (tmp_path / "LICENSE").write_text(f"{OPENWORK}\n{mit}", encoding="utf-8")
+    assert resolve_tree(tmp_path)[community].expression == "MIT"
+    (tmp_path / "LICENSE-commercial").write_text("Commercial use is prohibited.")
+    assert not permissive(resolve_tree(tmp_path)[community].expression)
+    (tmp_path / "LICENSE-commercial").unlink()
+    # So is what the reservation forbids in a sentence that names no directory.
+    everything = OPENWORK.replace(
+        '"ee/LICENSE".', '"ee/LICENSE". Commercial use of this agreement is prohibited.', 1
+    )
+    (tmp_path / "LICENSE").write_text(f"{everything}\n{mit}", encoding="utf-8")
+    assert not permissive(resolve_tree(tmp_path)[community].expression)
+
+    # A permissive license in a reserved directory is not taken for its code, but for a vendored
+    # project's.
+    (tmp_path / "LICENSE").write_text(f"{OPENWORK}\n{mit}", encoding="utf-8")
+    (tmp_path / "ee/own.ts").write_text("// SPDX-License-Identifier: MIT\nexport const a = 1;\n")
+    for directory in ("ee/sub", "ee/vendor/x"):
+        (tmp_path / directory / "LICENSE").write_text(mit, encoding="utf-8")
+    resolved = resolve_tree(tmp_path)
+    for path in ("ee/sub/a.ts", "ee/own.ts"):
+        assert resolved[path].expression == f"MIT AND {UNKNOWN}"
+        assert resolved[path].conflict
+    assert resolved["ee/vendor/x/a.ts"].expression == "MIT"
+
+    # Terms given in the file itself end where it goes back to the rest.
+    (tmp_path / "LICENSE").write_text(f"{STRAPI}\n{mit}", encoding="utf-8")
+    resolved = resolve_tree(tmp_path)
+    assert (resolved[community].expression, resolved["ee/a.ts"].expression) == ("MIT", UNKNOWN)
+
+
+def test_shareable() -> None:
+    for expression, shown in (
+        ("MIT AND GPL-3.0-only", True),
+        (f"MIT AND {UNKNOWN}", False),
+        ("Apache-2.0 AND BUSL-1.1", False),
+        ("MIT AND LicenseRef-scancode-commons-clause", False),
+        ("(MIT AND BUSL-1.1) OR Apache-2.0", True),
+        ("BUSL-1.1 OR (MIT AND SSPL-1.0)", False),
+        # They ask for nothing: a disclaimer, a grant of patents, an exception.
+        ("Apache-2.0 AND LicenseRef-scancode-warranty-disclaimer", True),
+        ("BSD-3-Clause AND LicenseRef-scancode-google-patent-license-webm", True),
+        ("LicenseRef-scancode-warranty-disclaimer", False),
+    ):
+        assert shareable(expression) == shown, expression
+
+
+def test_a_notice_behind_an_include_guard(tmp_path: Path) -> None:
+    # mumble-voip/mumble, 3rdparty/pulseaudio/pulse/def.h
+    notice = """/***
+  This file is part of PulseAudio.
+
+  Copyright 2004-2006 Lennart Poettering
+
+  PulseAudio is free software; you can redistribute it and/or modify
+  it under the terms of the GNU Lesser General Public License as published
+  by the Free Software Foundation; either version 2.1 of the License,
+  or (at your option) any later version.
+***/
+"""
+    (tmp_path / "LICENSE").write_text(_text("bsd-new"), encoding="utf-8")
+    for name, guard, read in (
+        ("a.h", "#ifndef foodefhfoo\n#define foodefhfoo\n\n", True),
+        ("b.h", "#pragma once\n", True),
+        ("c.h", "#if !defined(C_H)\n#define C_H 1\n", True),
+        ("d.h", "#ifndef D_H\n#define VERSION\n", False),  # not a guard: code has begun
+    ):
+        (tmp_path / name).write_text(guard + notice + "int f(void);\n")
+        found = resolve_tree(tmp_path)[name]
+        assert (found.level, found.expression == "LGPL-2.1-or-later") == ("AC"[not read], read)
+        assert found.notices == (("Copyright 2004-2006 Lennart Poettering",) if read else ())
 
 
 def test_a_manifest_does_not_lift_the_license_around_it(tmp_path: Path) -> None:
