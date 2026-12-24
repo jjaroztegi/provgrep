@@ -1,10 +1,13 @@
 import json
 import re
+from dataclasses import replace
 
 import pytest
 from starlette.testclient import TestClient
+from tree_sitter import Parser
+from tree_sitter_language_pack import get_language
 
-from provgrep import search, server
+from provgrep import chunks, search, server
 from provgrep.attribution import reuse_snippet
 
 
@@ -96,6 +99,16 @@ def test_attribution(index: search.Index) -> None:
         r for r in index.search("fill", licenses="any").results if r.location.repo == "acme/small"
     ]
     assert reuse_snippet(unlicensed) is None
+
+
+def test_attribution_is_a_comment_in_every_language(index: search.Index) -> None:
+    picture = index.search("picture").results[0]
+    for language, spec in chunks.LANGUAGES.items():
+        snippet = reuse_snippet(replace(picture, language=language, code=""))
+        assert snippet is not None
+        parser = Parser(get_language(spec.grammar))
+        kinds = {n.type for n in parser.parse(snippet.encode()).root_node.children}
+        assert all("comment" in kind for kind in kinds), (language, kinds)
 
 
 def test_public_serving_guards(index: search.Index, monkeypatch: pytest.MonkeyPatch) -> None:

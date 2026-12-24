@@ -10,7 +10,15 @@ import re
 
 from provgrep.search import Result
 
-_COMMENT = {"python": "#"}  # every other indexed language takes //
+# What starts a line comment, by language; every other indexed language takes //.
+_COMMENT = {
+    **dict.fromkeys(("python", "julia", "nim"), "#"),
+    **dict.fromkeys(("ada", "haskell", "lua", "teal"), "--"),
+    **dict.fromkeys(("commonlisp", "racket"), ";;"),
+    "erlang": "%%",
+    "fortran": "!",
+}
+_BLOCK = {"ocaml": ("(* ", " *)")}  # no line comments: each line is a comment of its own
 _PREFIX = re.compile(r"^\s*(copyright\b\s*)?((\(c\)|©)\s*)?", re.IGNORECASE)
 
 
@@ -20,6 +28,7 @@ def reuse_snippet(result: Result) -> str | None:
         return None
     loc = result.location
     mark = _COMMENT.get(result.language, "//")
+    opening, closing = _BLOCK.get(result.language, (f"{mark} ", ""))
     holders = [h for n in loc.license.notices if (h := _PREFIX.sub("", n).strip())]
     if not holders:
         holders = [f"Contributors to {loc.repo} <https://github.com/{loc.repo}>"]
@@ -29,5 +38,5 @@ def reuse_snippet(result: Result) -> str | None:
         f"SPDX-License-Identifier: {loc.license.expression}",
         f"Source: {loc.url}",
     ]
-    head = "\n".join(f"{mark} {line}" for line in lines)
-    return f"{head}\n{result.code.rstrip()}\n{mark} SPDX-SnippetEnd\n"
+    head = "\n".join(f"{opening}{line}{closing}" for line in lines)
+    return f"{head}\n{result.code.rstrip()}\n{opening}SPDX-SnippetEnd{closing}\n"
