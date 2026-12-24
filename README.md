@@ -29,12 +29,12 @@ every C repository with 1,000 stars or more, and the 300 most-starred of each of
 Collections (lists of links, books, interview practice) and repositories with almost no code are
 left out for the next one, and so are copies of more-starred repositories.
 
-Licenses were checked against what Debian's maintainers record for 300 Python packages. Of the
-about 15,500 files a permissive filter would show, Debian records 74 under a license that is not
-permissive; read by hand, Debian's record is stale or coarse for all 74, and provgrep is wrong for
-none. That is a measurement on free software, the only kind Debian's main section takes. It does
-not cover source-available code or permissive licenses with conditions added, and provgrep has
-called some of that code permissive when it was not. How often has not been measured.
+Licenses were checked against what Debian's maintainers record for 300 Python source packages from
+Debian main. About 15,500 files with a Debian license that provgrep can map passed the permissive
+filter, and Debian records 74 of them under a license that is not permissive. Those 74 were read by
+hand: 30 are stale records and 44 broader package labels. The files where both agree were not
+read. Nor has it been measured how often the filter misses added restrictions in other
+repositories; it has missed some.
 
 Search is measured on four suites of questions, where a result is an answer when its code makes
 the calls a right answer makes. Counting only code under a permissive license:
