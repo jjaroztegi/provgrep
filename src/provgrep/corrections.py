@@ -2,17 +2,22 @@
 as it is served.
 
 That index was resolved before a license file's own terms were read (Dify's conditions on top of
-the Apache License) and before a package's default license stopped winning over its repository's
-(`ISC` in an AGPL project). corrections.json is what the resolver now says of those files: it was
-run again over the evidence in the index, with each license file read again at its pinned commit.
+the Apache License), before a package's default license stopped winning over its repository's
+(`ISC` in an AGPL project) and before a notice behind an include guard was. corrections.json is
+what the resolver now says of those files: it was run again over the evidence in the index, with
+each license file and header read again at its pinned commit.
 
-They apply to that index alone, by its stage key: one built since is right without them. When one
-is served, delete this module, corrections.json, and their uses in search.py.
+They are for that index alone, by the hash of its manifest. An index resolved with the new rules
+says so in its manifest and needs none; any other is refused, since nothing says what is wrong in
+it. Once an index built since is served, delete this module, corrections.json, and their uses in
+search.py.
 """
 
+import hashlib
 import json
 from dataclasses import dataclass
 from importlib.resources import files
+from pathlib import Path
 from typing import Any
 
 
@@ -22,56 +27,57 @@ class Correction:
 
     repo: str
     under: str  # a directory or a file; "" is the whole repository
-    was: str
-    level: str
-    was_choices: list[list[str]]
+    was: tuple[str, str]  # license and level
     expression: str
+    level: str
     choices: list[list[str]]
     shareable: bool
     conflict: bool
-    read: dict[str, str]  # what its license files say, by path, where the index has it wrong
-    nearest: dict[str, str]  # license files the index has no word of, closer than those it has
+    evidence: list[dict[str, str]]  # in place of what the index has from license files
+    words: list[str]  # of the path, that find these files in the lexical index
+    terms: list[str]  # license terms, for when the words find others too
+    notices: list[str] | None = None  # None: those the index has
 
     def covers(self, path: str, expression: str | None, level: str) -> bool:
         inside = not self.under or path == self.under or path.startswith(f"{self.under}/")
-        return inside and (expression, level) == (self.was, self.level)
-
-    def evidence(self, found: list[dict[str, str]]) -> list[dict[str, str]]:
-        if self.nearest:
-            files = [
-                {"kind": "license_file", "path": p, "expression": e}
-                for p, e in self.nearest.items()
-            ]
-            return files + [e for e in found if e["kind"] != "license_file"]
-        return [
-            {**e, "expression": self.read.get(e.get("path", ""), e["expression"])} for e in found
-        ]
+        return inside and (expression, level) == self.was
 
 
-def load(stage_key: str | None) -> dict[str, list[Correction]]:
-    """The corrections of the index with that stage key, by repository."""
-    data: dict[str, Any] = json.loads(
-        files("provgrep").joinpath("corrections.json").read_text(encoding="utf-8")
-    )
-    if data["stage_key"] != stage_key:
-        return {}
+def _data() -> dict[str, Any]:
+    text = files("provgrep").joinpath("corrections.json").read_text(encoding="utf-8")
+    data: dict[str, Any] = json.loads(text)
+    return data
+
+
+def load(index: Path) -> tuple[dict[str, list[Correction]], int]:
+    """The corrections of an index, by repository, and how many functions they must find in it."""
+    manifest = (index / "manifest.json").read_bytes()
+    if "license_rules" in json.loads(manifest):
+        return {}, 0
+    data = _data()
+    if data["manifest"] != hashlib.sha256(manifest).hexdigest():
+        raise ValueError(
+            f"{index} was resolved with license rules that call some restricted code permissive,"
+            " and there are no corrections for it: build it again"
+        )
     licenses = data["licenses"]
     return {
         repo: [
             Correction(
                 repo,
                 entry["under"],
-                entry["was"][0],
-                entry["was"][1],
-                licenses[entry["was"][0]]["choices"],
+                (entry["was"][0], entry["was"][1]),
                 entry["license"],
+                entry["level"],
                 licenses[entry["license"]]["choices"],
                 licenses[entry["license"]]["shareable"],
                 entry["conflict"],
-                known["read"],
-                entry.get("license_files", {}),
+                entry["evidence"],
+                entry["words"],
+                entry.get("terms", []),
+                entry.get("notices"),
             )
-            for entry in known["files"]
+            for entry in entries
         ]
-        for repo, known in data["repos"].items()
-    }
+        for repo, entries in data["repos"].items()
+    }, data["functions"]
