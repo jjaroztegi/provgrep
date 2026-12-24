@@ -103,12 +103,25 @@ def test_attribution(index: search.Index) -> None:
 
 def test_attribution_is_a_comment_in_every_language(index: search.Index) -> None:
     picture = index.search("picture").results[0]
-    for language, spec in chunks.LANGUAGES.items():
-        snippet = reuse_snippet(replace(picture, language=language, code=""))
+    hostile = ["Acme *) let x = 1 (*", "Acme (*", 'Acme "', "Acme {|", "(*) Acme *", "A\nlet x = 1"]
+    hostile.append("Acme\u2028let x = 1")  # a line break in JavaScript
+    license = replace(picture.location.license, notices=hostile)
+    location = replace(picture.location, license=license)
+
+    def parsed(language: str, code: str) -> list[tuple[str, str]]:
+        snippet = reuse_snippet(replace(picture, language=language, code=code, location=location))
         assert snippet is not None
-        parser = Parser(get_language(spec.grammar))
-        kinds = {n.type for n in parser.parse(snippet.encode()).root_node.children}
+        parser = Parser(get_language(chunks.LANGUAGES[language].grammar))
+        root = parser.parse(snippet.encode()).root_node
+        assert not root.has_error, (language, snippet)
+        return [(n.type, (n.text or b"").decode()) for n in root.children]
+
+    for language in chunks.LANGUAGES:
+        kinds = {kind for kind, _ in parsed(language, "")}
         assert all("comment" in kind for kind in kinds), (language, kinds)
+    # The code between the comments is all that is left when they are taken out.
+    for language, code in (("ocaml", "let x = 1"), ("lua", "x = 1"), ("javascript", "let x = 1;")):
+        assert [t for k, t in parsed(language, code) if "comment" not in k] == [code]
 
 
 def test_public_serving_guards(index: search.Index, monkeypatch: pytest.MonkeyPatch) -> None:

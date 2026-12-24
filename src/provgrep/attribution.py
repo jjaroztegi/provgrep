@@ -19,6 +19,9 @@ _COMMENT = {
     "fortran": "!",
 }
 _BLOCK = {"ocaml": ("(* ", " *)")}  # no line comments: each line is a comment of its own
+# What ends or opens something inside an OCaml comment: its own marks, and strings, which are read
+# in comments too ("..." and {|...|}).
+_INSIDE = {"ocaml": (("(*", "( *"), ("*)", "* )"), ('"', "'"), ("{", "{ "))}
 _PREFIX = re.compile(r"^\s*(copyright\b\s*)?((\(c\)|©)\s*)?", re.IGNORECASE)
 
 
@@ -38,5 +41,8 @@ def reuse_snippet(result: Result) -> str | None:
         f"SPDX-License-Identifier: {loc.license.expression}",
         f"Source: {loc.url}",
     ]
-    head = "\n".join(f"{opening}{line}{closing}" for line in lines)
+    for mark, harmless in _INSIDE.get(result.language, ()):
+        lines = [line.replace(mark, harmless) for line in lines]
+    # Any line break in a notice, those that only JavaScript takes for one too, would end a comment.
+    head = "\n".join(f"{opening}{' '.join(line.split())}{closing}" for line in lines)
     return f"{head}\n{result.code.rstrip()}\n{opening}SPDX-SnippetEnd{closing}\n"
