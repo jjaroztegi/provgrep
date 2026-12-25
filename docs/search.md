@@ -24,8 +24,8 @@ disagreement and leaves it there.
 ## The license filter
 
 - `permissive` (the default): the copy shown is under a permissive or public-domain license, at
-  level A, B or C. Against Debian's records, level C was as reliable as A: provgrep was wrong for
-  none of the files at any level ([results](results.md#licenses-against-debians-records)).
+  level A, B or C. How the three compare with Debian's records, and what that does not show:
+  [results](results.md#licenses-against-debians-records).
 - `any`: no filter. Code is still shown only under a license that lets it be shared (permissive,
   copyleft, public domain): every license an `AND` asks for, or one choice of an `OR`. With no
   license found, or with proprietary, source-available or unknown terms beside a free license, the
